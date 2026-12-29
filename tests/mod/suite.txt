@@ -1,0 +1,11 @@
+# The whole mod without the game, the panel over it and the sheet at the doors to a score. Files named *_android.cpp are empty here.
+src/base
+src/mod
+src/game/panel
+-src/game/panel/glue
+src/game/scores
+-src/game/scores/glue
+src/net
+src/rep
+src/il2/guard.cpp
+define COOP_RUNTIME_MUT=1

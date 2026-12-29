@@ -1,0 +1,14 @@
+# The sheet before the leaderboards and the words after them, without the game; the rule, the book and the gate are the mod's own.
+src/base
+src/game/scores
+-src/game/scores/glue
+src/game/panel/layout.cpp
+src/game/panel/text.cpp
+src/game/panel/view_model.cpp
+src/il2/guard.cpp
+src/mod/files.cpp
+src/mod/rest.cpp
+src/mod/score_book.cpp
+src/mod/score_gate.cpp
+src/mod/settings.cpp
+define COOP_RUNTIME_MUT=1

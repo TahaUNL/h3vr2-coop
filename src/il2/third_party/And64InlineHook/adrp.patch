@@ -1,0 +1,24 @@
+--- a/And64InlineHook.cpp
++++ b/And64InlineHook.cpp
+@@ -359,7 +359,8 @@
+         {
+             current_idx           = ctxp->get_and_set_current_index(*inpp, *outpp);
+             int64_t lsb_bytes     = static_cast<uint32_t>(ins << 1u) >> 30u;
+-            int64_t absolute_addr = reinterpret_cast<int64_t>(*inpp) + (((static_cast<int32_t>(ins << msb) >> (msb + lsb - 2u)) & ~3u) | lsb_bytes);
++            // The offset is signed: with ~3u and without the cast it became a large positive number for lower addresses.
++            int64_t absolute_addr = reinterpret_cast<int64_t>(*inpp) + ((static_cast<int64_t>(static_cast<int32_t>(ins << msb) >> (msb + lsb - 2u)) & ~3ll) | lsb_bytes);
+             int64_t new_pc_offset = static_cast<int64_t>(absolute_addr - reinterpret_cast<int64_t>(*outpp));
+             bool special_fix_type = ctxp->is_in_fixing_range(absolute_addr);
+             if (!special_fix_type && llabs(new_pc_offset) >= (max_val >> 1)) {
+@@ -392,8 +393,9 @@
+     case op_adrp:
+         {
+             current_idx           = ctxp->get_and_set_current_index(*inpp, *outpp);
+-            int32_t lsb_bytes     = static_cast<uint32_t>(ins << 1u) >> 30u;
+-            int64_t absolute_addr = (reinterpret_cast<int64_t>(*inpp) & ~0xfffll) + ((((static_cast<int32_t>(ins << msb) >> (msb + lsb - 2u)) & ~3u) | lsb_bytes) << 12);
++            int64_t lsb_bytes     = static_cast<uint32_t>(ins << 1u) >> 30u;
++            // Signed and in 64 bits: 32 bits lost the sign, a page below the code came out 4 GB too high.
++            int64_t absolute_addr = (reinterpret_cast<int64_t>(*inpp) & ~0xfffll) + (((static_cast<int64_t>(static_cast<int32_t>(ins << msb) >> (msb + lsb - 2u)) & ~3ll) | lsb_bytes) * 4096);
+             A64_LOGI("ins = 0x%.8X, pc = %p, abs_addr = %p",
+                      ins, *inpp, reinterpret_cast<int64_t *>(absolute_addr));
+             if (ctxp->is_in_fixing_range(absolute_addr)) {

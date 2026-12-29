@@ -1,0 +1,8 @@
+# The layer against a made-up runtime (fake_runtime.hpp); the arm64 and Android files are left out.
+src/base/hash.cpp
+src/base/log.cpp
+src/il2
+-src/il2/hook_arm64.cpp
+-src/il2/start_android.cpp
+-src/il2/third_party
+define COOP_RUNTIME_MUT=1

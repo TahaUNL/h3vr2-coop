@@ -1,0 +1,362 @@
+# broken variant                  test that must fail with it
+sends_not_finite                  Fields_MotionIsNeverNonsense
+noise_counts                      Payload_WhatHasNotChangedIsTheSame
+extras_do_not_count               Payload_WhatHasChangedIsNot
+
+# one picture of everything
+real_stays_with_ghost             Take_FromTheGround
+ghost_stays_with_real             Take_FromTheGround
+loser_keeps_it                    Take_TwoAtOnce
+lost_object_counts_as_new         Machines_UseThingsUpOnlyWhenAllAreMine
+loose_things_fall                 Rails_WhatTheGameLetsGoOfStaysOnThem
+
+# whose it is
+takes_without_claim               Take_TwoAtOnce
+approves_everything               Host_DoesNotGiveAwayWhatIsHeld
+does_not_wait_for_answer          Races_IntoTheStashBeforeTheAnswer
+secure_without_asking             Rounds_IntoAMagazineThatLiesThere
+own_things_are_safe               Bags_SomebodyTakesTheBagWhileIFillIt
+own_things_can_wait               Races_LostAndGotBackAndLostAgain
+one_claim_until_the_answer        Races_TouchedThenGrippedThenUsedUp
+each_round_asks_for_all           Stacks_AreAskedForOnce
+it_is_looked_at_without_end       Frame_ASightGoesOntoAGunThatIsJustMade
+the_game_is_always_right          Stacks_AFriendTakesOneThatTheGameNamesWrongly
+falls_out_unasked                 Races_ItFallsOutOfTheHolster
+comes_off_unasked                 Races_ItSlidesOutWhileSomebodyTakesTheGun
+all_that_came_out_goes_back       Races_ARoundOutOfWhatHasSlidOut
+half_an_answer_will_do            Races_AMachineWantsTwoThingsAndLosesOne
+it_waits_for_all_the_answers      Races_ARoundOutOfOneOfTwoThatAMachineWants
+cleared_things_come_back          Clear_ManyThingsAtOnce
+cleared_at_once                   Clear_ManyThingsAtOnce
+cleared_things_are_missed         Clear_ManyThingsAtOnce
+guests_keep_what_they_left_outside Clear_WhatSomebodyHasLockedAndLeftOutside
+guests_clear_what_nobody_knows    Clear_EachButtonTakesWhatItIsFor
+
+# in which state
+lets_go_without_content           Take_WhatIsChangedArrivesChanged
+gives_old_state                   Take_OutOfAFriendsHandWithWhatHeHasDone
+keeps_outdated_object             Races_ChangedWhileSomebodyTakesIt
+keeps_what_came_out               Races_OutOfWhatIsOutdated
+he_does_not_know_his_own_hand     Groups_TheHostClipsAFriendsMagazineToHisOwn
+
+# what comes out of things
+births_do_not_wait                Races_ARoundOutOfAGunThatIsNotMine
+births_stay                       Races_ABoxIsOpenedTwice
+births_inherit_nothing            Races_ARoundOutOfAMagazineOutOfABag
+sources_are_forgotten             Races_TheRightGunIsBlamed
+what_he_takes_off_is_not_looked_at Races_ARoundOutOfWhatHeHasTakenOffIt
+whatever_comes_out_counts         Races_ARoundPulledOutOfWhatLiesThere
+what_falls_out_is_wanted          Rails_WhatFallsOutOfThemIsNothing
+own_guns_are_not_asked_for        Races_ARoundFallsOutWhileSomebodyTakesIt
+gives_away_what_is_not_settled    Races_ARoundFallsOutOfWhatAnEnemyDrops
+stands_there_without_it           Rails_WhatHasLostSomethingThereIsNotGivenAway
+nobody_waits_for_his_word         Rails_WhatFallsOutEverywhereIsBuiltOnce
+old_pauses_count                  Trouble_WhatIsNewIsNotMadeToWait
+parts_of_parts_are_missing        Trouble_JoinedToSomethingBeforeItIsWhole
+my_own_waits_too                  Take_ToAndFroAgainAndAgain
+leftovers_are_plundered           World_WhatFallsOutOfWhatStaysBehindStaysBehind
+own_copies_have_children          Races_ARoundOutOfWhatOnlyHisLevelHasMade
+remains_are_plundered             Explosions_NothingComesOutOfWhatIsStillSeen
+
+parts_of_parts_are_forgotten      Groups_WhatHasComeOffHereAloneStandsForItself
+
+# bags
+bag_is_not_asked                  Bags_TwoTakeTheSameThing
+bag_keeps_what_came_out           Bags_InAndOut
+it_is_still_said_to_be_in_there   World_IntoABagThatIsNobodysYet
+magazines_stay_in_the_bag         World_AGunIntoABagThatIsReplaced
+bag_forgets_what_went_in          Bags_WhatGoesInIsInThereForEverybody
+bag_first                         Races_TheBagIsPutDownWithSomethingNewInIt
+only_the_first_is_asked_for       Bags_AHandfulGoesInAtOnce
+told_before_the_answer            Bags_NothingIsSaidOfThemBeforeTheAnswer
+names_what_is_not_settled         Bags_ABeltWithPockets
+pouches_are_told_as_they_are      Bags_APouchGoesIntoAHolsterWithSomethingUndecidedInIt
+any_bag_will_do                   Bags_AnOldOneIsReplacedWhileIEmptyIt
+other_bags_do_not_matter          Bags_OutOfOneAndIntoAnother
+hanging_bags_change_hands         Bags_OneThatHangsInTheAirStaysWhereItIs
+a_touch_brings_it_down            Bags_OneThatHangsInTheAirStaysWhereItIs
+bags_are_shut_when_they_go_back   Bags_OneAfterTheOtherOutOfAFriendsBag
+
+# the card on which the way out hangs
+the_card_goes_with_him            Kept_TheCardIsThereWhenItsCarrierGoes
+the_card_is_told_later            Kept_FromTheFirstMomentOn
+who_leaves_says_nothing_new       Kept_FromTheFirstMomentOn
+it_lies_where_he_took_it          Kept_ItLiesWhereSheWasLastOnHerFeet
+friends_reach_into_my_bag         Kept_AFriendAsksForItTooLate
+
+# before the session
+he_comes_empty_handed             Scene_WhatHeHasTakenBeforeHeJoins
+
+# on somebody
+holsters_without_a_body           Death_WhatHangsOnHimGoesWithHisBody
+
+# the hub
+a_touch_is_a_grip                 Hub_ATouchIsNotEnough
+nobody_knows_who_has_had_it       Touch_WhoHasHadItInHisHandLast
+nobody_knows_who_had_what_has_ended Touch_WhoHasHadItInHisHandLast
+keeps_what_was_lent               Hub_WhatIsPutIntoAFriendsThingIsHis
+goes_back_at_once                 Hub_OneMoreRoundInTheMomentInWhichItGoesBack
+nobody_else_has_had_it            Races_GoneAndBackWhileHeHearsNothing
+old_ones_are_plundered            Races_ARoundOutOfWhatIsStillBeingMadeForHer
+back_again_is_won                 Races_WhatHeDidWhileItWasAwayDoesNotCount
+a_gift_is_an_answer               Hub_ItGoesBackWhileSheTakesARoundOutOfIt
+stacks_are_lost_as_a_whole        Model_RandomPlayers
+the_last_moment_is_not_seen       World_OutOfAFriendsBagInTheLastMoment
+
+# what never comes to rest
+every_tremble_is_told             Rest_WhatTremblesIsNotWorthAWord
+almost_there_will_do              Rest_WhatTremblesIsNotWorthAWord
+
+# gifts, enemies, explosions
+what_sticks_in_him_is_solid       Enemies_WhatSticksInOneDoesNotPushHim
+only_items_are_given              Enemies_ClothesGoToWhoHasPulledThemOff
+gifts_into_open_hands             Take_OutOfAFriendsHand
+he_answers_himself                Take_WithBothHandsAndTwice
+it_falls_through_closed_hands     Take_WhileTheOtherOneLetsGo
+my_open_hand_takes_it_back        Take_WhileTheOtherOneLetsGo
+both_hands_have_their_own         Take_WithOneHandWhileTheOtherPullsARoundOut
+enemies_keep_what_is_taken        Races_AnEnemyLosesWhatAGuestWasFasterToTake
+a_touch_disarms_him               Take_AnEnemyKeepsWhatIsOnlyTouched
+far_enemies_cost_as_much          Enemies_WhatTheyHaveIsSentAsSeldomAsTheyAre
+vanishes_at_its_end               Explosions_AreSeenWhereTheThingWas
+
+# the end of a world, of a session
+the_scene_goes_with_the_host      Session_WhoKeepsWhat
+friends_take_it_along             Session_WhoKeepsWhat
+only_what_is_here_stays           Session_WhoKeepsWhat
+the_old_one_stays_in_my_hand      Session_EndsWhileTheHostGripsWhatHasFallenApartHere
+his_own_goes_with_it              Session_EndsWhileTheHostClipsHisMagazineToHers
+everything_comes_back_twice       Session_OnlyTheFeatureIsSwitchedOff
+it_lies_at_the_origin             Kept_WhileTheFeatureIsOffSomewhere
+his_own_level_vanishes            Session_EndsBeforeItHasBegunForHim
+left_bags_take_what_is_mine      World_IntoAFriendsBagInTheDark
+carries_what_is_not_his           World_TheHostGoesToAnotherScene
+bags_are_emptied_later            World_WhatIsInABagThatStaysCannotBeTaken
+own_copies_swallow                World_IntoABagThatIsNobodysYet
+forgets_where_it_was_born         World_IntoABagThatIsNobodysYet
+leaver_takes_what_he_never_had    Leaving_WhatSheHasJustGrippedIsNotGone
+he_does_not_know_his_own_things   Leaving_WhatSheHasJustGrippedIsNotGone
+remembers_the_dead                Session_AloneNothingIsRemembered
+
+# whose it is when it ends, by the host's last word
+he_believes_what_he_has_done      World_AGiftIsUnderWayWhenTheHostGoesOn
+gifts_are_lost_on_the_way         World_AGiftIsUnderWayWhenTheHostGoesOn
+closed_hands_wait_in_vain         World_AGiftIsUnderWayWhenTheHostGoesOn
+he_has_only_two_hands             World_AGiftIsUnderWayWhenTheHostGoesOn
+one_try_at_the_end                World_AGiftIsUnderWayWhenTheHostGoesOn
+what_is_joined_stays_joined       World_TwoMagazinesInOneHand
+what_he_has_let_go_of_is_forgotten World_TwoMagazinesInOneHand
+open_hands_lose_it                Session_EndsWhenHerHandsAreFull
+what_lies_there_is_gone           Session_WhatHeHasJustGivenAwayIsStillHis
+nobody_looks_after_the_end        Session_EndsWhenHerHandsAreFull
+he_never_gets_rid_of_it           Session_EndsWhenHerHandsAreFull
+he_gets_it_back_out_of_his_stash  World_PutAwayInTheDark
+out_of_the_bag_it_falls           World_IntoAFriendsBagInTheLastMoment
+one_of_a_stack_is_enough          World_IntoAFriendsBagInTheLastMoment
+out_of_what_is_gone_it_is_mine    World_OutOfWhatHasEndedAlready
+what_was_a_part_is_lost           World_TakenOffAndGivenBackWhenTheHostGoesOn
+what_was_joined_is_a_new_one      World_JoinedToHersWhileNothingGetsThrough
+he_goes_with_what_he_had          World_AFriendHasBeenAtHerBagMeanwhile
+he_goes_with_what_is_left_of_it   World_ARoundOutOfWhatSheHasJustGivenAway
+nobody_was_at_it_meanwhile        World_AFriendHasBeenAtHerMagazineMeanwhile
+it_waits_for_its_turn             Races_OutOfABagThatHasJustGoneBack
+
+things_hang_where_the_game_has_them  Hanging_TouchesHisClothes
+rifles_hang_beside_his_head       Hanging_OnTheShoulderItIsAtHisShoulder
+balls_have_corners                Hanging_AnEmptyPocketTouchesHisClothes
+large_circles_stand_off           Hanging_AnEmptyPocketTouchesHisClothes
+circles_jump                      Hanging_ACircleGlidesToItsPlace
+locked_pockets_look_like_others   Hanging_ThePaintOfAPocket
+pockets_stay_behind               Holsters_ThingsTouchTheBodyOfAFriend
+who_is_away_is_robbed             Holsters_NobodyRobsWhoIsAway
+it_waits_below_the_tube           Holsters_WhoComesOutOfATube
+parts_keep_their_handles          Groups_MagazineAndSight
+old_pairs_stay                    Groups_APairOfWhichOnlyOneWasSeen
+
+# what is locked to a holster
+locked_things_have_a_handle       Locked_NobodyElseGetsIt
+locked_things_lie_about           Locked_NobodyElseGetsIt
+he_claims_what_is_locked          Locked_AChipInASocket
+he_gives_what_he_has_locked       Locked_HeWasAskedForIt
+the_host_does_not_look_at_the_lock  Locked_BothAtOnce
+a_plugged_chip_is_a_picture       Locked_AChipInASocket
+a_plugged_chip_answers_hands      Locked_AChipInASocket
+out_of_reach_for_ever             Locked_AChipInASocket
+the_lock_outlives_its_owner       Locked_TheFeatureIsSwitchedOff
+blue_holsters_are_shut            Locked_ABlueHolsterGivesCopies
+a_hand_opens_the_lock             Locked_HisHolsterLooksLocked
+it_flies_after_him                Locked_SheGoes
+it_hangs_before_the_slot          Take_OutOfASlotWhatIsSomebodyElsesByNow
+it_is_home_at_once                Locked_ItFliesHome
+what_he_let_go_of_waits_for_him   Locked_InATerminalWhileHeIsBornAgain
+he_believes_that_he_has_it        Locked_AnEnemySnatchesTheHostsOwn
+
+# the pictures of the other players
+he_kicks_what_lies_there          Passing_WhatLiesThereIsKickedByNobody
+it_was_in_his_hand_once           Passing_WhatHePutDownWhileHeWasAlone
+it_waits_for_its_next_look        Passing_WhatHePutDownWhileHeWasAlone
+who_is_alone_has_company          Passing_WhatLiesThereIsKickedByNobody
+he_is_shot_at_by_a_machine        Passing_WhatIsBornBesideHim
+all_of_it_at_once                 Passing_ALevelFullOfThings
+clubs_go_through_him              Passing_WhatIsInAHandStrikesHim
+what_is_thrown_goes_through_him   Passing_WhatIsThrownStrikesHimUntilItLies
+he_kicks_what_was_thrown          Passing_WhatIsThrownStrikesHimUntilItLies
+it_is_shot_out_of_him             Passing_LetGoOfInsideOfHim
+a_part_waits_for_the_answer       Passing_APartBeforeTheHostHasAnswered
+what_he_takes_over_is_kicked      Passing_WhatIsLeftToSomebody
+what_comes_flying_goes_through_him Passing_WhatIsLeftToSomebody
+what_he_threw_once_still_flies    Passing_WhatHeHadBeforeSomebodyElseIsLeftToHim
+what_is_left_waits_its_turn       Passing_AllThatIsLeftAtOnce
+clubs_of_enemies_go_through_him   Passing_WhatAnEnemyHas
+his_first_blow_goes_through_him   Passing_WhatAnEnemyHas
+he_is_led_by_the_knife            Passing_WhatSticksInSomebody
+alone_nobody_meets_them           Passing_AfterwardsEverythingIsAsTheGameHasMadeIt
+
+open_bags_look_empty              Inside_WhatLiesInWhichPocket
+the_card_goes_with_the_watcher Cards_LieWhereHeDied
+everything_is_left_behind     Cards_LieWhereHeDied
+a_locked_pouch_keeps_its_card Cards_OutOfWhatIsLockedToHim
+who_watches_gets_it_as_it_comes Cards_WhoWatchesGetsWhatIsNearSomebody
+
+# the goods of a store
+unpaid_is_not_said                Store_TheSameBoxesForEverybody
+goods_of_his_own_are_shown        Store_TheSameBoxesForEverybody
+guests_put_out_goods              Store_AGuestHasNoneThatTheHostDoesNotKnow
+he_says_later_that_he_has_paid    Store_PaidForInTheHandAndOnTheShelf
+a_guest_ends_the_goods            Store_WhatAGuestCannotHaveIsTheHostsAgain
+an_empty_box_is_paid_for          Store_WhatAGuestCannotHaveIsTheHostsAgain
+goods_stay_with_him_who_had_them  Store_ItEndsAroundThePayment
+he_takes_goods_along              Store_ItEndsAroundThePayment
+paid_things_go_back               Store_ItEndsAroundThePayment
+paid_things_vanish_with_their_entity Store_ItEndsAroundThePayment
+a_leaver_takes_the_goods          Store_WhoGoesLeavesItAndTakesWhatHeHasPaidFor
+the_shelf_gives_way_to_nobody     Store_TakenHandedOverAndThrown
+his_knife_hangs_in_the_air        Enemies_WhatSticksInAStranger
+nobody_says_where_it_sticks       Enemies_WhereAFriendsHandIsAtAStranger
+his_scene_has_one_more            Enemies_WhatHasStoodInTheSceneSticksInAStranger
+goods_stand_in_a_shut_store       Store_OfAMerchantWhomHeHasNotFound
+what_is_paid_for_hangs_in_the_air Store_PaidForOnAShelfThatHeDoesNotSee
+nobody_says_that_it_came_by_itself Store_HowItHasBecomeMine
+only_told_boxes_are_for_sale      Store_WhatThereIsForSale
+buried_boxes_are_for_sale         Store_WhatThereIsForSale
+
+# a bag that stands here for somebody else, and one that he holds open
+bags_are_built_anew               Changed_OnlyWhatHasComeOrGone
+it_goes_with_what_changes         World_IntoABagThatIsJustComingBack
+what_is_out_is_put_back           Open_TheBagIsHisBeforeTheThing
+shut_bags_are_thrown_away         Open_ShutAndOpenedAgain
+it_vanishes_unfolded              Open_ShutAndOpenedAgain
+open_bags_are_pictures            Open_TheySeeWhatIsInIt
+it_is_said_with_the_content       Open_TheySeeWhatIsInIt
+open_bags_are_soft                Open_HeLetsGoOfIt
+open_bags_strike                  Open_NobodyIsStruckByIt
+the_beam_reaches_in               Open_WhoCannotReachIt
+locked_pouches_answer             Open_ALockedPouch
+it_is_nowhere_for_a_moment        Open_NothingIsNowhereForAMoment
+it_is_taken_unasked               Open_OutOfHisHand
+what_was_asked_for_is_built_twice Open_OutOfHisHand
+the_bag_is_told_later             Open_OutOfHisHand
+it_stands_in_his_bag_in_full_size Open_OutOfHisHand
+he_waits_for_the_no               Open_BothReachForIt
+nobody_says_no                    Open_NobodyHearsHim
+a_refused_thing_stays             Open_NobodyHearsHim
+old_questions_are_answered        Open_NobodyHearsHim
+the_question_crosses_the_claim    Open_HeThrowsIt
+he_gives_out_of_a_shut_bag        Open_AQuestionAboutAShutBag
+it_is_lost_with_the_world         Open_ItEndsMeanwhile
+he_takes_nothing_in_his_hand      Open_IntoHisHand
+what_did_not_go_in_stays          Model_HandsInOpenBags --first 20 --seeds 1
+it_lies_the_wrong_way_round       Inside_WhatIsTheSame
+sights_that_were_never_seen_are_others Payload_WhatSleepsInABagIsTheSame
+the_order_of_joining_counts       Payload_WhatSleepsInABagIsTheSame
+what_he_has_given_stays_in_his_bag Model_HandsInOpenBags
+what_has_stayed_outside_goes_in_as_well Open_OffAGunAndIntoIt
+all_goes_in_that_it_was_joined_to Open_OffAGunAndIntoIt
+it_is_filled_before_he_is_seen    Open_ABoxThatIsUsedUpAtOnce
+what_comes_into_it_is_met_later   Open_InAndOutAtOnce
+nothing_goes_in_on_its_way        Open_OnItsWayFromHandToHand
+nothing_comes_out_on_its_way      Open_OnItsWayFromHandToHand
+it_goes_into_a_shut_bag           Open_IntoItLongAfterItWasShut
+it_falls_before_the_bag_is_there  Open_OnItsWayFromHandToHand
+it_does_not_go_after_the_bag      Open_WhateverHeDoesWithItMeanwhile
+it_goes_in_without_a_sound        Open_WhateverHeDoesWithItMeanwhile
+it_is_lost_on_its_way_into_the_bag Open_ItHasToBeMadeFirst
+the_buttons_reach_into_his_bag    Open_TheClearButtons
+nobody_knows_how_it_was           Open_SomethingNewInTheSameFrame
+the_other_shell_goes_along        Open_TwoShellsOutOfAHolster
+open_bags_are_led                 Open_WhoLooksIntoItStrikesNobody
+it_lies_there_in_his_hand         Open_BackIntoHisOwnWithSomethingThatLayThere
+his_own_come_out_with_it          Open_AFriendGetsTheShellThatHePutsOnHis
+# each of these needs a moment that comes once in some hundred evenings: in this one it does. When the players of the model do something new it can be another one: --seeds 4000 --bad 1 finds it
+he_takes_back_what_he_has_given   Model_HandsInOpenBags --first 58 --seeds 1
+it_is_in_the_new_one_as_well      Model_HandsInOpenBags --first 8 --seeds 1
+it_stays_as_he_had_it             Model_HandsInOpenBags --first 924 --seeds 1
+the_box_is_in_it_again            Model_HandsInOpenBags --first 394 --seeds 1
+a_bag_that_is_mine_had_it         Model_HandsInOpenBags --first 6 --seeds 1
+it_goes_in_once_more              Model_HandsInOpenBags --first 67568 --seeds 1
+a_card_in_doubt_is_kept           Open_ACardIntoTheBagOnHisBack
+he_gives_what_he_has_only_asked_for Model_HandsInOpenBags --first 5018 --seeds 1
+he_gets_his_own_shells_once_more  Open_OntoAStackInHisBag
+his_shells_go_with_it             Model_HandsInOpenBags --first 1741 --seeds 1
+his_own_goes_as_well              Model_HandsInOpenBags --first 16447 --seeds 1
+stacks_come_out_as_a_whole        Model_HandsInOpenBags --first 143 --seeds 1
+he_takes_them_all_along           Model_HandsInOpenBags --first 4803 --seeds 1
+he_gets_empty_shells              Model_HandsInOpenBags --first 79332 --seeds 1
+what_he_has_joined_to_it_is_lost  Model_HandsInOpenBags --first 15342 --seeds 1
+they_wait_for_each_other          Model_HandsInOpenBags --first 10137 --seeds 1
+he_does_not_see_what_went_through_his_hands Model_HandsInOpenBags --first 1140 --seeds 1
+
+half_a_gun_is_led                 Led_AllOfAGunIsThere
+a_new_magazine_is_a_new_gun       Led_TheNextMagazineMakesNoOtherGunOfIt
+he_strikes_with_two_magazines     Led_TheNextMagazineMakesNoOtherGunOfIt
+a_grip_ends_the_leading           Led_AGripThatIsRefusedDoesNotEndIt
+his_magazine_stays_in_his_hand    Led_TheNextMagazineMakesNoOtherGunOfIt
+it_is_seen_in_him_and_not_in_the_holster Led_WhatIsInHisHolsterIsSeenThere
+it_is_torn_out_of_his_hand        Led_HerHandDrivesItInToTheEnd
+nobody_knows_what_he_brings       Led_WhatHeBringsIsHereBeforeHim
+a_led_knife_meets_players         Led_OneSeesTheCopyOnlyWhereItHasMetSomebody
+blades_come_loose_in_other_hands  Led_WhatSticksInHimStaysWhoeverGripsIt
+a_far_hand_waits_for_him           Led_TheHostKnowsWhomAHandHoldsByABlade
+the_copy_is_missing_and_nothing_counts Led_ItStandsHereBeforeHeStrikes
+the_cut_ends_with_the_owner       Led_WhatSticksInHimStaysWhoeverGripsIt
+he_is_stabbed_once_more           Led_WhoIsSoonerThanTheCopyHasItInHimAlready
+he_bleeds_when_it_changes_hands     Led_WhoLosesItLeavesItInHimForTheNextOne
+the_meat_falls_off_the_knife       Led_WhatIsOnTheBladeComesAlong
+a_blade_is_in_bodies_only          Led_WhatIsOnTheBladeComesAlong
+he_leads_me_by_the_knife           Led_WhatSomebodyElseTakesComesOffMyBlade
+he_is_undressed_with_the_knife     Led_WhatAnEnemyHasStaysWithHim
+who_comes_first_waits_for_nobody   Led_ItStaysOnTheBladeWhenHeGoes
+he_gives_the_knife_alone           Led_WhatIsOnTheBladeComesOutOfHisHandWithIt
+a_merchant_keeps_the_knife        Led_InTheHubItStaysHis
+it_strikes_out_of_a_stranger      Led_OutOfSomebodyOfHerOwnNobodyIsStruck
+what_lay_under_it_goes_as_well    Model_HandsInOpenBags --first 3403 --seeds 1
+the_bag_names_what_is_an_item     Model_HandsInOpenBags --first 5701 --seeds 1
+his_own_comes_out_from_under_it   Model_HandsInOpenBags --first 64907 --seeds 1
+what_waits_for_its_own_goes_as_well Model_HandsInOpenBags --first 106755 --seeds 1
+the_knife_falls_out_of_the_bag    Open_AKnifeInTheBagThatLiesThere
+the_knife_goes_back_alone         Open_AKnifeInTheBagThatLiesThere
+the_bag_goes_with_the_knife       Open_WhoTakesTheKnifeOutOfTheBag
+his_knife_stays_in_what_stays     Led_HisKnifeComesOutOfWhatStays
+a_led_one_is_found_on_its_way     Led_NoHandFindsItWhileItChangesHands
+he_gets_what_he_has_put_it_on     Open_HePutsHisOnHersWhileTheNextLevelLoads
+what_is_put_away_is_joined        Model_KnivesInOpenBags --first 9000021 --seeds 1
+his_own_go_with_what_has_ended    Model_KnivesInOpenBags --first 10000331 --seeds 1
+
+# what one of them has out of a pack that not everybody has
+it_goes_with_the_bag              OnlyHere_InABagThatEverybodySees
+it_goes_with_the_gun              OnlyHere_TheGameDoesNotLetThemApart
+it_goes_back_in_with_the_rest     OnlyHere_NorInABag
+his_sight_draws_it_back_in        OnlyHere_HisGunComesBackOutOfABagThatSomebodyElseGets
+he_gives_what_nobody_can_have     OnlyHere_InAFriendsBag
+he_asks_for_what_nobody_knows     OnlyHere_OutOfHisOwnBag
+his_own_goes_with_a_lost_claim    OnlyHere_BornWhileTheSceneGoes
+the_card_goes_with_a_bag_that_nobody_sees OnlyHere_TheCardInHisOwnBagStaysInTheLevel
+what_he_clips_to_his_own_is_his   OnlyHere_AFriendsMagazineThatSheClipsToHersIsNotHersYet
+his_own_has_always_lain_there     OnlyHere_ClippedToHisAndPutAwayWhileNothingGetsThrough
+he_leaves_it_to_nobody            OnlyHere_WhoLeavesTheLevelHasItWithHim
+what_is_caught_is_forgotten       OnlyHere_ItEndsBeforeTheGameHasLetThemApart
+nobody_finds_the_bag_that_he_has_put_down OnlyHere_WhoIsOutLeavesHisCardsWhereverTheyAre
+an_enemy_has_empty_hands          OnlyHere_WhatAnEnemyOfHersHolds
+it_stays_what_it_was_told_as      OnlyHere_WhatAnEnemyOfHersHolds
+what_lies_in_his_bag_stands_for_it Open_WhatTheLevelHasMadeGoesInAndItEnds
+his_round_comes_out_with_hers     OnlyHere_HisRoundLiesInHisBagAsBefore

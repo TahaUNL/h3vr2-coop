@@ -1,0 +1,9 @@
+/target
+/gen
+/dist
+/assets/*.exe
+/assets/*.dll
+/assets/*.so
+/assets/NOTICE.txt
+/assets/LICENSES.txt
+/assets/VENTURE.txt

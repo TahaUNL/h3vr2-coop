@@ -1,0 +1,55 @@
+# broken variant                 test that must fail with it
+others_things_are_told           Gate_WhateverHappensIsHeardOnceEverywhere
+level_is_told                    Gate_WhateverHappensIsHeardOnceEverywhere
+menus_are_told                   Gate_WhateverHappensIsHeardOnceEverywhere
+enemies_suffer_in_silence        Party_GoodNetwork
+he_talks_for_all                 Gate_WhateverHappensIsHeardOnceEverywhere
+new_things_rattle                Party_GoodNetwork
+two_owners_two_sounds            Party_GoodNetwork
+my_hands_are_somebody_elses      Gate_WhateverHappensIsHeardOnceEverywhere
+bullets_hit_twice                Memory_ABulletThatHitsAPlayerIsHeardWhereItIsSeen
+the_place_is_forgotten           Party_GoodNetwork
+a_friends_thing_silences_me      Core_APlaceWithoutAnObjectBelongsToWhatIsNear
+
+friends_fire_in_my_hand          Others_WhatStandsInForWhat
+his_pain_is_mine                 Core_WhatIsForHisOwnEars
+cries_at_every_pellet            Cries_AsOftenAsAFigureOfTheGame
+cries_to_himself                 Cries_TheOthersHearMineAndIDoNot
+cries_twice                      Cries_OneMouthSaysOneThing
+
+plays_at_once                    Core_IsHeardWhenItsMakerIsSeenDoingIt
+unknown_for_ever                 Core_WhatWasUnknownIsAskedAgainInTheNextWorld
+late_ones_are_played             Core_WhatComesTooLateIsLeftOut
+no_limits                        Limits_ALoopThatHasGoneWildIsHeldBack
+standing_ones_step               Steps_WhoStandsMakesNone
+his_head_walks                   PlayerSteps_WhoOnlyMovesHisHeadMakesNone
+friends_sound_like_enemies       PlayerSteps_AFriendIsNoEnemy
+a_drum_roll_after_a_pause        PlayerSteps_CatchingUpIsNoDrumRoll
+one_step_is_no_step              PlayerSteps_WhoGoesStepByStepIsHeard
+bends_down_with_a_step           PlayerSteps_WhoOnlyMovesHisHeadMakesNone
+his_feet_stay_behind             PlayerSteps_WhoOnlyMovesHisHeadMakesNone
+
+strangers_stay_strangers         Long_ADroneHumsBeforeItIsKnown
+what_runs_is_not_told            Long_WhatGoesOnBeforeAnybodyListens
+falls_silent_without_a_word      Long_OnlyThisFeatureStops
+what_runs_is_heard_twice         Long_WhatMyGameHasBegunForSomebodyElseMeanwhile
+long_ones_are_said_once          Long_MineIsSpokenOfAsLongAsItGoesOn
+waits_for_ever                   Long_WithoutAWordItEnds
+begins_what_is_over              Long_BeginningAndEndArriveTogether
+the_end_overtakes                Long_TheOrderIsThatOfTheSender
+the_last_turn_is_lost            Long_TurnsAreToldWithTheTick
+nobody_ends_what_is_put_away     Long_NobodyIsLeftWhoWouldEndIt
+silent_ones_go_on                Long_NothingIsHeardOfHim
+cut_is_not_heard                 Party_LongOnesAreHeardExactlyAsLongAsTheyGoOn
+newcomers_hear_nothing           Long_ANewcomerIsToldWhatGoesOn
+leavers_go_on_honking            Long_HeLeaves
+things_sound_after_their_end     Long_HisThingIsNotHisAnyMore
+lost_things_go_on_here           Party_LongOnesAreHeardExactlyAsLongAsTheyGoOn
+
+the_diary_repeats_itself         Diary_OneLineForEachEvent
+every_voice_is_a_player          Diary_WhoIsHeardToCry
+
+he_says_two_things_at_once       Voices_WhoeverSpeaksWithMeBearsItInSilence
+strangers_are_heard              Voices_NothingIsHeardOfWhoIsNotHere
+boxes_are_heard_and_not_seen     Store_NothingIsHeardOfWhatHeDoesNotSee
+everybody_hears_his_own_people   Store_WhatIsToldOfOne

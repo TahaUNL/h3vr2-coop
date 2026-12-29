@@ -1,0 +1,12 @@
+# broken variant                      test that must fail with it
+all_twins_at_once                     Twins_ComeAFewInAFrameTheLargestFirst
+the_smallest_come_first               Twins_ComeAFewInAFrameTheLargestFirst
+everything_is_read_in_every_frame     Twins_WhatAFrameCosts
+nobody_sees_what_was_joined           Twins_WhatIsJoinedIsSeenAtOnce
+nobody_looks_again                    Twins_WhatIsJoinedIsSeenAtOnce
+twins_keep_their_clothes              Twins_FollowInTheSameFrame
+things_come_out_of_the_mirror         Twins_NothingComesOutOfTheGlass
+what_is_dropped_stays_in_the_glass    Twins_NothingIsLeftOver
+twins_never_go                        Twins_NothingStaysWhenHeGoes
+all_go_at_once                        Twins_NothingStaysWhenHeGoes
+every_screw_is_seen                   Twins_WhatIsTooSmallIsLeftOut

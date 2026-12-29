@@ -1,0 +1,20 @@
+# sources: src/game/scores
+# broken variant                test that must fail with it
+the_sheet_comes_always          Sheet_NothingWhenItCounts
+without_it_on_a_day_that_was_played  Sheet_EveryReasonAndEveryButton
+he_reads_it_at_every_start      Sheet_OncePerVisit
+the_other_range_is_this_one     Sheet_EveryReasonAndEveryButton
+the_box_is_for_the_sheet_alone  Sheet_TheBoxIsForAll
+held_up_without_a_sheet         Sheet_ItCannotBeBuilt
+the_door_stays_open             Sheet_TheTerminalIsNotReadyAnyMore
+the_sheet_stays_as_it_was       Sheet_FollowsWhoComes
+the_buttons_close_up            Sheet_NothingMovesUnderHisRay
+told_at_another_door            Sheet_FromADoorThatLedNowhere
+an_old_no_holds_for_ever        Sheet_FromADoorThatLedNowhere
+a_press_waits_for_the_next_sheet  Sheet_FromADoorThatLedNowhere
+the_box_comes_back_without_a_word  Sheet_TheBoxThatCannotBeKept
+the_page_of_the_day_knows_nothing  Words_AtTheResultsAndInTheHub
+it_is_his_first_run_of_today     Sheet_EveryReasonAndEveryButton
+nobody_else_has_an_attempt      Sheet_EveryReasonAndEveryButton
+begun_is_as_good_as_had         Sheet_EveryReasonAndEveryButton
+a_yes_for_any_day               Sheet_TheDayChangesWhileHeReads

@@ -1,0 +1,7 @@
+# The hand of a guest in the host's game, as numbers: figures of the size of an enemy, and the mod's own playback between the two machines.
+src/base
+src/rep/interp.cpp
+src/game/puppet/figure.cpp
+src/game/led
+define COOP_RUNTIME_MUT=1
+-src/game/led/glue

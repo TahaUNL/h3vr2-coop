@@ -1,0 +1,17 @@
+# Generated from the owner's own copy of the game: never committed.
+/src/gen/
+/build/
+/dist/
+*.o
+*.obj
+*.pdb
+__pycache__/
+
+# The mod, the loader and what is made of them are the files of a release.
+*.so
+*.exe
+*.zip
+# The game itself. It is nobody's but its makers'.
+*.apk
+*.obb
+*.hdog

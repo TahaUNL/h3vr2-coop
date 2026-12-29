@@ -1,0 +1,9 @@
+# sources: src/game/letters
+# broken variant                    test that must fail with it
+no_hint_which_font                  Fonts_ThePlainOneFirst
+every_file_is_opened                Fonts_ManyLettersInVain
+coarse_pictures_first               Fonts_PicturesThatCanBeDrawn
+nobody_hears_what_is_said           Fonts_WhoseShapesAreSaid
+hong_kong_is_always_there           Fonts_WhoseShapesAreSaid
+one_file_for_all_countries          Fonts_AFileForEachCountry
+only_the_usual_kana                 Fonts_WhatElseStandsInTheName

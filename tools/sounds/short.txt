@@ -1,0 +1,4 @@
+# The game keeps hold of these after they have begun, but it never ends them with Stop: they fade out or come to their
+# end by themselves. They go over as short ones.
+SosigBody.cutStartSound
+SoundPlayer.sound

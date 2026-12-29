@@ -1,0 +1,8 @@
+# The core with a made-up game, on the replication core.
+src/base
+src/game/enemies
+-src/game/enemies/glue
+src/game/puppet/figure.cpp
+src/game/puppet/marks.cpp
+src/rep
+define COOP_RUNTIME_MUT=1

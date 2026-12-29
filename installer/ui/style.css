@@ -1,0 +1,586 @@
+/* The window is a sheet of paper from a snack stand, and nothing else: around it the desktop is seen. What lies on the sheet may be longer than it. */
+:root {
+  --ink: #261d1b;
+  --soft: #5f5148;
+  --red: #b92a1f;
+  --blue: #2c4190;
+  --pen: #2a3d9b;
+  --leaf: #41652a;
+  --card: #fffefa;
+  --print: Bahnschrift, "Segoe UI", sans-serif;
+  --hand: "Segoe Print", "Segoe Script", cursive;
+  --lifted: 0 1px 1px #3b160850, 3px 6px 12px #3b160838;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { overflow: hidden auto; scrollbar-width: none; scrollbar-color: #8d8078 #0000; forced-color-adjust: none; } /* the paper is painted: a contrast theme of Windows would only change the colour of what is written on it */
+html.cut { scrollbar-width: thin; } /* something that is needed is out of sight */
+body {
+  position: relative; width: 1000px; height: var(--floor, 700px); overflow: clip;
+  font: 400 15px/1.4 var(--print); color: var(--ink); cursor: default; user-select: none;
+}
+canvas { position: absolute; display: block; pointer-events: none; }
+h1, h2, b { font-weight: 700; }
+fieldset { min-width: 0; padding: 0; border: 0; }
+ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.note { font-size: 14px; color: var(--soft); }
+.note.wrong { color: var(--red); }
+.note.right { color: var(--leaf); }
+.row { display: flex; align-items: center; gap: 12px; }
+
+.link { padding: 2px 0; border: 0; background: none; color: var(--blue); text-decoration: underline 1px; text-underline-offset: 3px; }
+.link:hover:enabled { text-decoration-thickness: 2px; }
+.link:disabled { color: var(--soft); text-decoration-color: #0000; }
+.link:focus-visible { border-radius: 3px; }
+/* enamel, as the ruler */
+.plate {
+  flex: none; padding: 8px 17px 9px; border: 0; border-radius: 7px; font: 600 16px/1.2 var(--print); color: var(--blue);
+  background: linear-gradient(#fff, #f4f3ee 55%, #e4e2db); box-shadow: inset 0 0 0 2px var(--blue), 0 1px 1px #2008, 0 3px 6px #3b160838;
+}
+.plate:hover:enabled { background: #fff; }
+.plate:active:enabled { transform: translateY(1px); box-shadow: inset 0 0 0 2px var(--blue), 0 1px 1px #2008; }
+.plate.main { color: #fff; background: linear-gradient(#d3402f, #bb2b20 50%, #a11f15); box-shadow: inset 0 0 0 1.5px #ffffff30, 0 1px 1px #2008, 0 3px 6px #3b160848; }
+.plate.main:hover:enabled { background: #c9382a; }
+.plate.small { padding: 5px 11px 6px; font-size: 14px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--blue), 0 1px 1px #2006; }
+.plate:is(:disabled, .early) { opacity: .5; }
+.plate.early { cursor: default; } /* it has just come to where he has pressed something else */
+[tabindex="-1"]:focus { outline: none; }
+:is(button, #lines):focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* What somebody marks with a pen: a round one is one out of several, a square one is for itself. */
+input:is([type="radio"], [type="checkbox"]) { position: absolute; opacity: 0; }
+:is(.box, .mark) { position: absolute; overflow: visible; }
+:is(.box, .mark) .printed { fill: #fbfdf9; stroke: #4d7040; stroke-width: 1.5; }
+:is(.box, .mark) .pen { opacity: 0; fill: none; stroke: var(--pen); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.mark .pen { fill: var(--pen); }
+:checked + svg .pen { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .2s; }
+:focus-visible + svg .printed { stroke: var(--blue); stroke-width: 3; }
+label:has(:focus-visible) { outline: 2.5px solid var(--blue); outline-offset: 1px; border-radius: 3px; }
+
+/* ---------------------------------------------------------------- the sheet and what is printed at its top */
+#sheet { position: absolute; z-index: 1; left: 56px; top: 92px; width: 888px; height: 602px; }
+#sheet canvas { left: -56px; top: -92px; }
+header { position: absolute; left: 82px; right: 70px; top: 107px; height: 580px; display: flex; align-items: flex-start; pointer-events: none; }
+header > div { position: sticky; top: 8px; z-index: 1; height: 30px; display: flex; align-items: center; gap: 10px; } /* it stays in sight when a low window is scrolled */
+header > div > * { pointer-events: auto; }
+#logo svg { display: block; pointer-events: none; } /* so that the window can be taken by it */
+#version { padding-top: 4px; font-size: 14px; color: var(--soft); }
+#news { display: flex; align-items: baseline; gap: 10px; padding: 4px 0 0 8px; font-size: 14px; }
+#news b { font-weight: 600; }
+#news span { min-width: 80px; color: var(--soft); font-variant-numeric: tabular-nums; }
+#news span:empty, #news:not([data-now="out"]) [data-do], #news[data-now="comes"] [data-open], #news:not([data-now="comes"]) #halt { display: none; }
+[data-view="start"] header > div { z-index: 2; } /* the end of that line lies where the place of the bottle begins, and a click there is not meant for that */
+#frame { z-index: 9; margin-left: auto; gap: 4px; } /* nothing may lie on these two */
+#frame button { width: 32px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--soft); }
+.deep #frame { margin-right: 25px; padding: 1px 5px; border-radius: 7px; background: #fcfbf7; box-shadow: var(--lifted); } /* a low window is scrolled so far that they come to lie over the bun: there beside his glasses */
+#frame button:hover { background: #2c41901c; color: var(--ink); }
+#frame svg { display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.8; }
+[data-view="done"] :is(#logo, #version), .covered { visibility: hidden; }
+
+/* ---------------------------------------------------------------- he, and the bottle: both stand behind the bun */
+#back { position: absolute; z-index: 1; left: 0; top: 0; width: 1000px; height: 446px; clip-path: inset(0); pointer-events: none; }
+#guy { position: absolute; left: 696px; top: 48px; width: 180px; height: 360px; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+#guy[data-pose="half"] { transform: translateY(130px); }
+#guy[data-pose="peeps"] { transform: translateY(236px); }
+#guy:is([data-pose="away"], [data-pose="gone"]) { transform: translateY(420px); transition-timing-function: ease-in; }
+#guy[data-pose="gone"] { transition: none; }
+#guy > div, #guy > div > div { position: absolute; inset: 0; transform-origin: 50% 100%; }
+#guy > div { transition: rotate .5s cubic-bezier(.3, 0, .3, 1); }
+#stand { position: absolute; left: 536px; top: 80px; width: 140px; height: 310px; pointer-events: auto; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); }
+#stand.high { transform: translateY(-36px); }
+#stand.away { transform: translateY(340px); visibility: hidden; transition: transform .45s ease-in, visibility 0s .45s; }
+#stand > div { position: absolute; inset: 0; transform-origin: 50% 96%; transition: transform .28s cubic-bezier(.3, 1.7, .5, 1); }
+#stand.meant > div { transform: rotate(3.2deg) scale(.985, 1.008); } /* it leans over to where its label lies */
+#stand.shaken > div { animation: shake .9s ease-in-out infinite; }
+@keyframes shake {
+  0%, 62%, 100% { transform: none; }
+  10% { transform: translateY(-9px) rotate(-5deg); }
+  20% { transform: translateY(1px) rotate(4deg); }
+  30% { transform: translateY(-9px) rotate(-4deg); }
+  40% { transform: translateY(1px) rotate(4deg); }
+  50% { transform: translateY(-5px) rotate(-2deg); }
+}
+#stand i {
+  position: absolute; left: 65px; top: -5px; width: 10px; height: 11px; border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(circle at 36% 30%, #fff3c4 8%, #ffcb45 30%, #f0a118 62%, #bf7506);
+  transform: translateY(7px) scale(.3); transition: transform .2s cubic-bezier(.3, 1.6, .5, 1);
+}
+#stand.meant i { transform: none; }
+#stand span {
+  position: absolute; left: 22px; top: 177px; width: 96px; height: 92px; display: grid; place-items: center;
+  font: 700 30px/1.02 var(--print); font-stretch: 84%; text-align: center; text-wrap: balance; color: #fff; text-shadow: 0 1px 1px #5a0f08;
+}
+#stand:not(.labelled) :is(.labelled, span), #stand.labelled .bare { visibility: hidden; }
+/* Where the label belongs four corners are marked. They light up when somebody is about to press it. */
+.marks { position: absolute; left: 0; top: 0; overflow: visible; fill: none; stroke: #a5650ab0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .15s, stroke-width .15s, filter .15s; }
+.meant .marks { stroke: #fff; stroke-width: 3.4; filter: drop-shadow(0 0 1px #7a4500) drop-shadow(0 0 5px #fff); }
+#stand:is(.labelled, .away) .marks { visibility: hidden; }
+
+/* ---------------------------------------------------------------- the label on its paper: what can be pressed lies here, on every page */
+#tag { position: absolute; z-index: 6; left: 0; top: 0; width: 0; height: 0; }
+#tag[inert] { z-index: 4; } /* below what has to be answered or put away first */
+#leaf { left: 0; top: 0; will-change: transform; }
+#go, #tag > i { position: absolute; left: calc(var(--x) - var(--w) / 2); top: calc(var(--y) - var(--h) / 2); width: var(--w); height: var(--h); rotate: var(--turn); }
+#go { padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; }
+#go:is(:disabled, .early) { cursor: default; }
+#go > * { position: absolute; opacity: 0; } /* the letters are printed on it */
+#go:focus-visible { outline: 3.5px solid var(--blue); outline-offset: 5.5px; border-radius: 2px; }
+/* the paper from which it comes off: a little larger, waxed, and where the label was one sees its outline */
+#tag > i { margin: -5px; width: calc(var(--w) + 10px); height: calc(var(--h) + 10px); border-radius: 6px; transition: opacity .2s, translate .3s;
+  pointer-events: none; /* when the label is gone it still lies there for a moment, above "Stop" */
+  background: linear-gradient(115deg, #fff0 40%, #ffffffb0 50%, #fff0 60%), #f3e8d2; box-shadow: 0 1px 1px #3b160860, 2px 4px 6px #3b160838; }
+#tag > i::before { content: ""; position: absolute; inset: 5px; border-radius: 4px; box-shadow: inset 0 0 0 1px #cbb592; background: #ffffff70; }
+#tag.empty > i { opacity: 0; translate: 0 14px; }
+#tag.empty > :is(#go, #leaf) { visibility: hidden; }
+#tag.flies > #go { pointer-events: none; }
+.puff { position: absolute; z-index: 5; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 38% 32%, #fff3c4, #ffdc7a 42%, #ffcf5a 58%, #ffcf5a00 72%); }
+
+/* ---------------------------------------------------------------- the hot dog and the ruler */
+#counter { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+/* What comes and goes does not end in the middle of the air: there it fades. */
+@property --fade { syntax: "<length>"; inherits: false; initial-value: 56px; }
+#counter.passes { mask-image: linear-gradient(90deg, #0000, #000 var(--fade), #000 calc(100% - var(--fade)), #0000); }
+#dog { position: absolute; left: 0; top: 0; width: 1000px; height: 300px; transition: transform .5s cubic-bezier(.4, 0, .2, 1); }
+#dog[data-at="start"] { transform: translateY(378px); }
+#dog[data-at="high"] { transform: translateY(342px); }
+#dog[data-at="work"] { transform: translateY(238px); } /* so high that there is air between the longest flags and what stands below them */
+#dog[data-at="done"] { transform: translateY(calc(189px + var(--down))); }
+#upper { transition: transform .5s; }
+#dog[data-at="done"] #upper { transform: translateY(16px); } /* the bun is closed a little: so there is more room for what comes now */
+#lower { position: absolute; inset: 0; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+#dog:not(.full) #lower { transform: translateY(-36px); }
+#him { position: absolute; inset: 0; transform-origin: 931px 117px; }
+#dog:not(.full) #him:not(.leaps) { visibility: hidden; }
+#him.leaps .shadow { visibility: hidden; }
+#ruler { position: absolute; left: 14px; top: 258px; width: 890px; height: 36px; }
+#inches { clip-path: inset(0 100% 0 0); }
+
+/* His face: two eyes that look, two lids, and the glasses over them. */
+.face { position: absolute; width: 0; height: 0; }
+#guy .face { left: 90px; top: 84px; }
+#him .face { left: 931px; top: 117px; transform: rotate(90deg) scale(.742); }
+.eye { position: absolute; left: -23px; top: -18.5px; width: 46px; height: 37px; border-radius: 9px; overflow: hidden; background: #6e211018; }
+.eye:first-child { margin-left: -36px; }
+.eye:nth-child(2) { margin-left: 36px; }
+.eye i { position: absolute; display: block; }
+.ball { left: 4px; top: 1px; width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #fff 45%, #e9e2d8 72%, #b49c8c); }
+.pupil { left: 14px; top: 11px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fff 0 12%, #1b1211 17%); transition: transform .09s; }
+.lid {
+  left: -4px; top: -37px; width: 54px; height: 37px; border-radius: 0 0 50% 50% / 0 0 5px 5px; box-shadow: 0 2px 2px #40120640; transform: translateY(12px); transition: transform .13s;
+  background: linear-gradient(#b8452a, #de6d49 78%, #b04226 91%, #5f1a0b);
+}
+.lid.low { top: 37px; border-radius: 50% 50% 0 0 / 5px 5px 0 0; background: linear-gradient(#6e2110, #d05a38 16%, #c04a2b); box-shadow: none; transform: translateY(-5px); }
+.eye::after { content: ""; position: absolute; inset: 0; background: linear-gradient(118deg, #fff0 26%, #ffffff4d 27% 38%, #fff0 39% 44%, #ffffff30 45% 50%, #fff0 51%); }
+[data-mood="wide"] .lid { transform: translateY(1px); }
+[data-mood="wide"] .lid.low { transform: none; }
+[data-mood="wary"] .lid { transform: translateY(7px); }
+[data-mood="wary"] .lid.low { transform: translateY(-7px); }
+:is([data-mood="shut"], .blinks, .dozes) .lid { transform: translateY(27px); }
+:is([data-mood="shut"], .blinks, .dozes) .lid.low { transform: translateY(-12px); }
+.blinks .lid { transition-duration: .06s; }
+.dozes .lid { transition-duration: .9s; }
+
+/* ---------------------------------------------------------------- the steps: flags on toothpicks, each at its inch */
+#steps li { position: absolute; top: 300px; min-height: 68px; padding: 7px 10px 9px 21px; font-size: 14px; line-height: 17px; color: var(--soft); transform-origin: 100% -46px; }
+#steps .paper { position: absolute; inset: 0; z-index: -1; filter: drop-shadow(0 1px 1px #3b160850) drop-shadow(2px 5px 5px #3b160830); }
+#steps .paper::before {
+  content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%); transition: background .2s;
+  background: linear-gradient(90deg, #0000 calc(100% - 26px), #40200a1c), var(--card);
+}
+#steps .stick {
+  position: absolute; right: -2px; top: calc(0px - var(--stick)); bottom: -6px; width: 4px; border-radius: 40% 40% 2px 2px / 7px 7px 2px 2px;
+  background: linear-gradient(90deg, #b98549, #f3d9a8 45%, #c1904f 70%, #9a6a35);
+}
+#steps .stick::before {
+  content: ""; position: absolute; left: -3px; top: -2px; width: 10px; height: 6px; z-index: -1; border-radius: 50%;
+  background: radial-gradient(#5b2a0cd0 25%, #7a3b1255 60%, #7a3b1200 72%);
+}
+#steps p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+#steps b { font-weight: inherit; }
+#steps .now { color: var(--ink); font-weight: 700; }
+#steps.many li { padding: 7px 6px 9px 17px; font-size: 13px; }
+#steps .over { color: var(--ink); }
+#steps .past .paper::before { background: linear-gradient(90deg, #0000 calc(100% - 26px), #40200a1c), #ffd978; }
+#steps svg { display: none; margin: 0 4px -1px 0; overflow: visible; }
+#steps .over svg { display: inline; }
+#steps path { fill: none; stroke: var(--leaf); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .25s; }
+#steps .past path { stroke-dashoffset: 0; }
+
+/* ---------------------------------------------------------------- a leaf of the pad on which orders are taken */
+#order { --rule: #9dbb8f; --tie: #7da26c; position: absolute; z-index: 3; left: 76px; top: 142px; width: 440px; max-height: 494px; display: flex; flex-direction: column; padding: 26px 18px 12px 24px; }
+#order::before { /* its paper: that gets longer and shorter softly, whatever stands on it ("What changes on the pad" in main.js) */
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 100%; box-shadow: var(--lifted);
+  background: linear-gradient(#ffffff38, #fff0 5px, #0000 9px, #2f4d2250 11px, #0000 11px), linear-gradient(#5d8549 0 11px, #0000 0), radial-gradient(circle at 4px 15.5px, #a3be95 1.3px, #0000 1.9px) 0 0 / 8px 100%, linear-gradient(100deg, #fff6, #0000 22% 70%, #41652a12), linear-gradient(#0000 calc(100% - 60px), #41652a16), #e2edd9; }
+h2 { font-size: 26px; line-height: 1.15; text-wrap: balance; }
+h2.long { font-size: 20px; line-height: 1.25; }
+#says { margin-top: 2px; }
+#says:empty { display: none; }
+#says.counts { font-variant-numeric: tabular-nums; } /* else what stands behind the number moves with it */
+#anyway { margin-top: 4px; }
+#turn-on { margin-top: 7px; }
+#how { margin-top: 8px; font-size: 16px; }
+#how .note { margin-top: 3px; }
+.how { counter-reset: n; }
+:where(.how, #next) li { counter-increment: n; position: relative; padding: 3px 0 3px 23px; } /* where: so that whatever is said below about one of them counts */
+:where(.how, #next) li::before { content: counter(n); position: absolute; left: 0; font-weight: 700; color: var(--red); }
+#how .link { padding: 0; }
+.name { position: relative; margin-top: 11px; }
+.name label { display: block; }
+#name { display: block; width: 100%; height: 34px; padding: 0 3px; border: 0; border-bottom: 1.5px solid var(--rule); background: none; font: 22px/34px var(--hand), var(--signs, cursive); text-align: left; color: var(--pen); user-select: text; }
+#name::placeholder { font: 14px/34px var(--print); color: var(--soft); opacity: 1; }
+#name:focus-visible { outline: none; border-bottom: 2px solid var(--blue); }
+#name-note.wrong { color: var(--red); }
+/* Whose shapes the Chinese signs in his name have: both ways are printed beside it, and the one that is shown is ringed with the pen. The name ends before them. Without such a sign none of it is there. */
+#name:has(+ #turn:not([hidden])) { padding-right: calc(32px * var(--sides) + 9px); }
+#turn { position: absolute; right: -1.2px; bottom: 4px; width: calc(32px * var(--sides)); height: 28px; display: flex; padding: 0; border: 0; border-radius: 5px; background: none; animation: appears .15s; }
+.gone #turn { animation: none; }
+@keyframes appears { from { opacity: 0; } }
+#turn span { position: relative; flex: 1; font: 500 13px/28px var(--print); text-align: center; color: var(--soft); }
+#turn i { position: relative; top: 1.6px; font-style: normal; }
+#turn svg { position: absolute; left: .5px; top: 1.5px; overflow: visible; }
+#turn .printed { fill: #fbfdf9; stroke: #4d7040; opacity: .62; }
+#turn .pen { fill: none; stroke: var(--pen); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+#turn .on { color: var(--ink); }
+#turn .on .printed { stroke-opacity: 0; }
+#turn .on .pen { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .28s; }
+#turn:enabled span:not(.on):hover { color: var(--pen); }
+#turn:enabled span:not(.on):hover .printed { fill: #fff; opacity: 1; }
+/* Only the shapes change between the ways. These fonts of Windows are alike but for one: that of mainland China is larger, lower and much bolder. Its light cut is as heavy as the others, and in a
+   name of nothing but such signs (.pure, drawName in main.js) it is made smaller there, and set wider and higher by as much, so that each sign stands where it stood. */
+#name:lang(ja) { --signs: "Yu Gothic Medium", "Yu Gothic UI", Meiryo; }
+#name:lang(ko) { --signs: "Malgun Gothic"; }
+#name:is(:lang(zh-TW), :lang(zh-HK)) { --signs: "Microsoft JhengHei UI", "Microsoft JhengHei"; }
+#name:lang(zh-CN) { --signs: "Microsoft YaHei UI", "Microsoft YaHei"; font-weight: 300; }
+#name.pure:is(:lang(zh-TW), :lang(zh-HK)) { padding-top: 1.2px; -webkit-text-stroke: .004em; }
+#name.pure:lang(ja):has(+ #turn :nth-child(3)) { -webkit-text-stroke: .004em; } /* that of Korea is a little bolder on a fine screen */
+#name.pure:lang(zh-CN) { padding: 0 calc(32px * var(--sides) + 8.5px) 1.4px 3.5px; letter-spacing: .0504em; -webkit-text-stroke: .008em; }
+/* A line of letters stands on whole points of the screen, so on some scales it takes another push than on the others, or the name hops when he presses, or what is ringed isn't in the middle.
+   (1.92: a screen of 1920 points at 200 percent, on which the window has room for no more.) */
+@media (resolution: 1dppx) { #name.pure:lang(zh-CN) { padding-bottom: 0; } #name.pure:lang(ko) { padding-top: 2px; } }
+@media (resolution: 1.25dppx) { #name.pure:lang(zh-CN) { padding-bottom: 3.3px; } }
+@media (1.9dppx < resolution < 1.95dppx) { #name.pure:lang(zh-CN) { padding-bottom: 1px; } }
+@media (resolution: 2dppx) { #turn i { top: .6px; } }
+#choices { margin-top: 13px; }
+.name:not([hidden]) + #choices { margin-top: 5px; }
+.name:not([hidden]) + #choices > .choice:first-of-type { border-top-color: #0000; } /* the line for his name is there already */
+.rule { border-top: 1.5px solid var(--rule); }
+.choice { position: relative; display: block; padding: 7px 0 7px 32px; border-top: 1.5px solid var(--rule); }
+/* An installation that was cut off goes on: there is nothing to choose, only the addition. */
+#choices.alone { padding-top: 8px; border-top: 1.5px solid var(--rule); }
+.alone > .choice, .alone .tied::before { display: none; }
+.alone .tied { margin-left: 0; }
+.choice .mark { left: 2px; top: 10px; }
+.choice b { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; }
+small { display: block; font-size: 14px; color: var(--soft); }
+small strong { font-weight: 700; color: var(--ink); }
+/* What belongs to a choice stands below it, and it is there only as long as that is chosen. An addition is tied to its mark; the files have lines of their own on the slip. */
+.below:not(.open) { display: none; }
+.below > div { overflow: hidden; }
+.choice:has(+ #extra.open)::after { content: ""; position: absolute; left: 10px; top: 31px; bottom: 0; border-left: 1.5px solid var(--tie); }
+.tied { position: relative; display: block; margin-left: 32px; font-size: 14.5px; }
+.tied::before { content: ""; position: absolute; left: -22px; top: 0; width: 16px; height: 13px; border: solid var(--tie); border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 7px; }
+.tied:not(:last-child)::after { content: ""; position: absolute; left: -22px; top: 0; bottom: 0; border-left: 1.5px solid var(--tie); }
+.tied b { font-weight: 600; }
+#extra .tied { padding: 2px 0 9px 27px; }
+#extra b { font-weight: 500; }
+#extra .box { left: 1px; top: 6px; }
+#extra small { font-size: 13.5px; }
+.ruled { padding: 7px 0 8px; border-top: 1.5px solid var(--rule); font-size: 14.5px; }
+.ruled b { font-weight: 600; }
+.pick { position: relative; display: inline-block; padding: 1px 0 1px 20px; white-space: nowrap; }
+.pick + .pick { margin-left: 6px; }
+.pick .mark { left: 0; top: 3px; }
+.ruled[role] > b { margin-right: 6px; }
+.ruled.three > b { display: block; }
+.ruled.three > b + .pick + .pick, .ruled.three > .pick:last-of-type { margin-left: 12px; }
+.ruled.three > b + .pick { margin-left: 0; }
+.folder { display: flex; align-items: center; gap: 11px; padding: 8px 0 0; line-height: 1.25; }
+.folder > div { min-width: 0; }
+.folder .note { overflow-wrap: anywhere; }
+.ruled .how { padding-top: 3px; font-size: 14px; line-height: 17px; }
+.ruled :is(.how, .offer):empty { display: none; }
+.ruled .offer { padding-top: 6px; line-height: 1.25; }
+.ruled .how li { padding: 1px 0 1px 16px; }
+.ruled .how.one { color: var(--leaf); }
+.ruled .how.one li { padding-left: 0; }
+.ruled .how.one li::before { content: none; }
+.path { overflow: hidden; white-space: nowrap; user-select: text; }
+#to { display: flex; gap: 10px; }
+#to b { flex: none; }
+#to .path { flex: 1; }
+#to button { flex: none; align-self: start; padding: 0; }
+#order input:disabled ~ * { opacity: .45; }
+#order > * { flex: none; }
+#order > #message { flex: 0 1 auto; min-height: 30px; margin-right: -8px; padding: 8px 8px 0 0; font-size: 14.5px; overflow: hidden auto; scrollbar-width: thin; overflow-wrap: anywhere; } /* the pad ends above the links */
+#message:empty { display: none; }
+/* A message needs the room: first what stands below the choice that is not taken goes. Without a message everything has room, in every state. */
+:is(#order.close .choice:not(:has(:checked)), #order.tight #choices) small { display: none; }
+
+/* ---------------------------------------------------------------- what he should know before he signs in at Meta: a slip that lies on the bun, below the bottle */
+#account { position: absolute; z-index: 3; left: 526px; top: 394px; width: 418px; padding: 12px 17px 17px 18px; font-size: 14px; line-height: 17.5px; }
+#account.high { top: 358px; width: 374px; } /* he lies in the bun, and looks out beside it */
+#account .paper { position: absolute; inset: 0; z-index: -1; filter: drop-shadow(0 1px 1px #3b160855) drop-shadow(3px 6px 8px #3b160838); }
+#account .paper::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--blue) 5px, #0000 0), var(--card); mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 11px 100%; }
+#account h2 { font-size: 17px; line-height: 22px; }
+#account p { margin-top: 3px; text-wrap: pretty; }
+#account .link { padding: 0; }
+body:not([data-view="start"]) #account { display: none; }
+
+/* ---------------------------------------------------------------- a word from the program: a large flag, stuck in where the mustard has stopped */
+#flag { --band: var(--blue); position: absolute; z-index: 5; top: 104px; max-height: 586px; display: flex; flex-direction: column; padding: 13px 34px 16px 30px; }
+[data-view="work"] #flag { max-height: min(528px, 100vh - 28px); } /* it never covers "Stop", nothing of it lies under the label, and all of it is in sight on a low screen: a longer text has a bar */
+#flag > * { flex: none; }
+#flag .paper { position: absolute; inset: 0; z-index: -1; filter: drop-shadow(0 1px 1px #3b160855) drop-shadow(4px 8px 9px #3b160838); }
+#flag .paper::before {
+  content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, var(--band) 11px, #0000 0), linear-gradient(90deg, #40200a24, #0000 30px), var(--card);
+}
+#flag .stick {
+  position: absolute; left: -5px; top: -8px; width: 6px; height: var(--stick); border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(#0000 calc(100% - 7px), #6b2a10a0), linear-gradient(90deg, #b98549, #f3d9a8 45%, #c1904f 70%, #9a6a35);
+}
+#flag.left { padding: 13px 30px 16px 34px; }
+#flag.left .paper::before {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 18px 50%);
+  background: linear-gradient(270deg, var(--band) 11px, #0000 0), linear-gradient(270deg, #40200a24, #0000 30px), var(--card);
+}
+#flag.left .stick { left: auto; right: -5px; }
+#flag.bad { --band: var(--red); }
+#flag h2 { font-size: 22px; }
+#flag > #flag-text { flex: 0 1 auto; min-height: 0; max-height: 440px; margin-right: -10px; padding-right: 10px; overflow: auto; scrollbar-width: thin; }
+#flag-text p { margin-top: 5px; overflow-wrap: anywhere; }
+/* What he loses: each thing in a line of its own, in the red of the label. A whole save is the largest thing in the window. How large that is says asLargeAsItFits in main.js. */
+#flag-text .loses { margin-top: 10px; font: 700 var(--some, 21px)/1.1 var(--print); font-stretch: 84%; text-transform: uppercase; text-wrap: balance; color: var(--red); }
+#flag-text .whole { font-size: var(--whole, 40px); line-height: 1; }
+#flag-text .loses + :not(.loses) { margin-top: 3px; }
+#flag.crowded #flag-text { font-size: 14px; line-height: 18.5px; }
+#flag.crowded #flag-text p { margin-top: 3px; }
+#flag.crowded #flag-text .loses { margin-top: 6px; }
+#flag.crowded #flag-text .loses + :not(.loses) { margin-top: 1px; }
+#flag.across .paper::before { clip-path: none; }
+#flag.across .stick { left: calc(var(--at) - 3px); z-index: -2; }
+#flag .row { flex-wrap: wrap; margin-top: 13px; }
+#flag .saves { display: grid; grid-template-columns: max-content 1fr; gap: 9px 14px; }
+#flag .saves > div { display: contents; }
+#flag .saves p { font-size: 14px; line-height: 18px; color: var(--soft); white-space: pre-line; }
+.tick { position: relative; display: block; margin-top: 10px; padding: 2px 0 2px 26px; font-weight: 600; }
+.tick .box { left: 1px; top: 5px; }
+
+/* ---------------------------------------------------------------- the lowest part of the sheet */
+/* A flag has up to four lines. So that the title is as far from them at every step it does not move: it has one line, and what stands below it comes and goes. */
+#along { position: absolute; z-index: 3; left: 82px; right: 72px; top: 637px; height: 45px; display: flex; align-items: center; gap: 18px; }
+#along > div { flex: 1; min-width: 0; align-self: flex-start; }
+/* It has ended, and there is only the title: then the links stand on its line. */
+#along:has(#stop[hidden]) { align-items: baseline; }
+#along:has(#stop[hidden]) > div { align-self: auto; }
+#along:has(#stop[hidden]) > .link { padding: 0; line-height: 24px; }
+#now { display: flex; gap: 14px; height: 24px; line-height: 24px; white-space: nowrap; }
+#now b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#now span { flex: none; font-variant-numeric: tabular-nums; }
+#cable { line-height: 21px; font-variant-numeric: tabular-nums; }
+#cable .link { padding: 0; }
+#along .plate { min-width: 78px; }
+body:not(:has(#tag.empty)) #along { right: calc(1016px - var(--x) + var(--w) / 2); }
+/* The other answer to a question lies beside the label, where "Stop" is while it works: that would be the same. */
+#along > .no { order: 1; align-self: center; }
+#along > .no, #along.asks > #stop { translate: 0 var(--low, 0px); } /* on a low screen it goes up with the label */
+#along:has(.no) #stop { display: none; }
+#along > .no:is(:disabled, .early) { opacity: 1; --pale: color-mix(in srgb, var(--blue) 45%, #f4f3ee); color: var(--pale); box-shadow: inset 0 0 0 2px var(--pale), 0 1px 1px #2006; } /* on a low screen something else is written below it */
+#next { position: absolute; z-index: 3; left: 78px; right: 66px; top: calc(484px + var(--down, 0px)); max-height: 204px; padding: 4px 6px 2px 4px; overflow: auto; scrollbar-width: thin; }
+#next > div { display: flex; align-items: center; justify-content: space-between; min-height: 34px; }
+#next .plate { padding: 5px 13px 6px; }
+#next ol { counter-reset: n; }
+/* the lowest lines end before the label */
+#next.told ol::before { content: ""; float: right; width: calc(944px - var(--x) + var(--w) / 2); height: 162px; shape-outside: inset(calc(var(--y) + var(--higher, 0px) - var(--h) / 2 - 530px - var(--down, 0px)) 0 0 0); }
+#next li { padding: 0 0 0 21px; line-height: 20px; overflow-wrap: anywhere; }
+/* The two slips lie under the ruler and their lower ends look out below it: pressed, one is drawn up, comes out at the upper edge of the ruler and lies above everything there.
+   What does something at once is a flag on a toothpick, as every step of the work is. No z-index for all of it: the ends lie below the ruler (2), the flag before it, and what has
+   come out of the slips above everything. */
+#foot { position: absolute; left: 66px; right: 72px; top: 636px; height: 54px; display: flex; align-items: flex-start; gap: 12px; }
+#foot > div { position: relative; }
+#foot :is(.end, p) { z-index: 1; }
+#foot :is(.end, .does) { position: relative; isolation: isolate; display: flex; align-items: center; border: 0; background: none; font: 600 15px/20px var(--print); color: var(--blue); }
+/* All of it but the small print belongs to the ruler. As long as none lies there the ends and the toothpick would stand bare: they go with it, and are there again when the next one is
+   (serve and comesDown in main.js). Only a slip that is out keeps the ends. */
+#foot.bare .does:not(.gone), #foot.bare:not(:has(.slip.out), :has(~ #copies.out)) .end { opacity: 0; pointer-events: none; }
+@property --yellow { syntax: "<color>"; inherits: true; initial-value: #ffe19a; }
+#foot .end { height: 41px; padding: 0 15px 0 18px; transition: transform var(--slides), translate var(--slides), --yellow .15s, opacity .15s; } /* one curve for both: let go, it does not go down before it goes up */
+#foot :is(.end, .does) .paper { pointer-events: none; filter: drop-shadow(0 1px 1px #3b160868) drop-shadow(2px 4px 4px #3b160840); }
+#foot .end .paper { top: -32px; } /* drawn up, it reaches as far as the slip above the ruler */
+#foot .end .paper::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #fff6, #fff0 40%, #b0700014), var(--yellow); mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 11px 100%; }
+#foot .end::before { content: ""; position: absolute; inset: -5px 0 0; } /* it moves when it is touched: at its edge it would come and go */
+#foot .end:hover:enabled { --yellow: #ffd05e; transform: translateY(3px); }
+#foot .end:active:enabled { transform: translateY(1px); }
+#foot .end:active::before { bottom: -3px; } /* it goes up under the pointer: a press at its very edge counts, too */
+#foot .end:focus-visible { outline: none; }
+#foot .end:focus-visible::after { content: ""; position: absolute; inset: 8px 4px 8px; border: 2.5px solid var(--blue); border-radius: 6px; } /* above the torn edge */
+#foot .up { margin-left: 9px; }
+#foot .end[aria-expanded="true"] { --yellow: #ffd05e; translate: 0 -4px; }
+/* the flag */
+#foot > .does { z-index: 2; height: 30px; margin: 6px 0 0 56px; padding: 0 17px 1px 25px; transform-origin: 100% -49px; transition: opacity .15s; }
+#foot > .does .paper { filter: drop-shadow(0 0 .7px #3b1608b0) drop-shadow(0 1px 1px #3b160870) drop-shadow(2px 5px 5px #3b160848); }
+#foot > .does .paper::before { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%); background: linear-gradient(90deg, #0000 calc(100% - 26px), #40200a24), var(--card); transition: background-color .15s; }
+#foot > .does:hover:enabled .paper::before { background-color: #ffe9ae; }
+#foot > .does .stick { position: absolute; right: -2px; top: -75px; bottom: -6px; width: 4px; border-radius: 40% 40% 2px 2px / 7px 7px 2px 2px; background: linear-gradient(90deg, #b98549, #f3d9a8 45%, #c1904f 70%, #9a6a35); }
+#foot > .does .stick::before { content: ""; position: absolute; left: -3px; top: -2px; width: 10px; height: 6px; z-index: -1; border-radius: 50%; background: radial-gradient(#5b2a0cd0 25%, #7a3b1255 60%, #7a3b1200 72%); }
+#foot.bare .stick::before { opacity: 0; } /* without a bun there is no hole that it could stick in */
+#foot > .does svg { margin-right: 8px; }
+#foot > .does:hover:enabled { animation: waves .42s ease-out; }
+#foot > .does::after { content: ""; position: absolute; inset: -4px -4px -5px; }
+#foot > .does:active:enabled { transform: rotate(-1.2deg); }
+#foot > .does:disabled { color: var(--soft); }
+#foot > .does:focus-visible { outline: none; }
+#foot > .does:focus-visible::after { inset: 3px 5px 3px 14px; border: 2.5px solid var(--blue); border-radius: 5px; } /* on it: above it lies the ruler, which is as blue */
+@keyframes waves { 30% { transform: rotate(-3deg); } 65% { transform: rotate(1.8deg); } }
+#foot svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; overflow: visible; transition: rotate .25s, translate .2s; }
+#foot .up { transition: rotate var(--slides); }
+#foot [aria-expanded="true"] .up { rotate: 180deg; } /* the next time it goes down again */
+/* Whole pixels, so that their edges are sharp at 100 %. */
+#foot [data-slip="save-slip"] { min-width: 118px; }
+#foot [data-slip="more-slip"] { min-width: 88px; }
+#foot > [data-do] { min-width: 214px; }
+#foot > p { margin: 8px calc(var(--w) / 2 + 940px - var(--x)) 0 auto; font-size: 13.5px; line-height: 17px; text-align: right; text-wrap: balance; color: var(--soft); }
+#foot > .does:not([hidden]) ~ p { font-size: 13px; } /* in two lines between the flag and the label */
+
+/* ---------------------------------------------------------------- the slips that lie above it: what somebody can do with his save, what else there is, and the copies of the save */
+.paper { position: absolute; inset: 0; z-index: -1; }
+:is(.slip, #copies) .paper { filter: drop-shadow(0 1px 1px #3b160855) drop-shadow(3px 6px 8px #3b160838); }
+:is(.slip, #copies) .paper::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--blue) 5px, #0000 0) no-repeat, var(--card); }
+/* All of them come out from under the ruler, whose upper edge is at 600: the box stands on it and shows nothing below it, and in the box the paper slides up and back. */
+:root { --slides: .22s cubic-bezier(.25, .1, .25, 1); }
+:is(.slip, #copies) { position: absolute; left: 0; clip-path: inset(-40px -40px 0); }
+:is(.slip, #copies) > div { position: relative; transition: transform var(--slides); }
+:is(.slip, #copies):not(.out) > div { transform: translateY(calc(100% + 8px)); } /* and its shadow */
+:is(.slip, #copies)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(#3b160800, #3b160830); pointer-events: none; transition: opacity var(--slides); } /* where the ruler lies on it */
+:is(.slip, #copies):not(.out)::after { opacity: 0; }
+/* The ruler begins with a whole pixel of the screen, the paper ends where it ends (at 1.366, say, which is a screen of 1366 x 768): in the row between them it goes on under the ruler.
+   A pixel narrower at each side, and there only after the paper has come out: it is never seen by itself. Where the slips lie and how wide they are stands here in numbers; the
+   story lowest-line says when that fits no more. */
+#ruler::before { content: ""; position: absolute; left: var(--at, 53px); top: -1px; width: var(--wide, 328px); height: 3px; background: var(--card); visibility: hidden; }
+#counter:not(.passes):has(~ #foot .slip.out, ~ #copies.out) #ruler::before { visibility: visible; }
+#counter:has(~ #foot .slip.out, ~ #copies.out) #ruler::before { transition: visibility 0s .05s, left 0s .05s, width 0s .05s; }
+#counter:has(~ #foot #more-slip.out) { --at: 183px; }
+#counter:has(~ #copies.out) { --wide: 494px; }
+/* With another version of the game the pad is so long that its end lies on the ruler, and so does that of the slip about his account. As long as one of these is out they go under it, too:
+   else it came out of a line in the middle of the pad. */
+#order, #account { --long: 520px; clip-path: inset(-40px -40px calc(100% - var(--long)) -40px); transition: clip-path .12s; }
+#order:has(~ #foot .slip:not([hidden]), ~ #copies:not([hidden])) { --long: 458px; }
+#account:has(~ #copies:not([hidden])) { --long: 206px; }
+#account.high:has(~ #copies:not([hidden])) { --long: 242px; }
+.slip { z-index: 3; bottom: calc(100% + 36px); width: 330px; }
+.slip > div { padding: 14px 0; }
+.slip button { display: block; width: 100%; padding: 8px 18px 9px; border: 0; background: none; text-align: left; }
+.slip button:not([hidden]) ~ button { background: linear-gradient(#ddd5c6 0 0) 50% 0 / calc(100% - 36px) 1.5px no-repeat; }
+.slip b { display: block; font-size: 16px; font-weight: 600; line-height: 21px; color: var(--blue); text-decoration: underline 1px; text-underline-offset: 3px; }
+.slip small { line-height: 18px; }
+.slip button:hover:enabled { background-color: #2c41900f; }
+.slip button:hover:enabled b { text-decoration-thickness: 2px; }
+.slip button:disabled b { color: var(--soft); text-decoration-color: #0000; }
+#foot .slip button:focus-visible { outline-offset: -4px; border-radius: 6px; } /* #foot: or the rule for all buttons weighs more */
+#copies { z-index: 5; left: 66px; bottom: calc(100% - 600px); width: 496px; } /* it ends before the toothpick, which is stuck in above the ruler */
+body:has(> #copies.out) .covered { transition: visibility 0s .2s; } /* only when the list has got there */
+#copies > div { max-height: min(496px, 100vh - 110px); /* on a low screen he sees all of it, too */ display: flex; flex-direction: column; padding: 16px 18px 14px 20px; }
+#copies-text { margin-top: 1px; }
+#copies ol { --rule: #ddd5c6; min-height: 0; margin: 9px -12px 0; padding: 0 0 2px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  mask: linear-gradient(#000 0 0) 100% 0 / 12px 100% no-repeat, linear-gradient(#0000, #000 var(--above, 0px), #000 calc(100% - var(--under, 0px)), #0000) 0 0 / calc(100% - 12px) 100% no-repeat; }
+#copies li { padding: 0 12px; }
+#copies li button { display: grid; grid-template-columns: auto auto 1fr; gap: 0 12px; align-items: baseline; width: 100%; padding: 7px 4px 8px; border: 0; border-top: 1.5px solid var(--rule); background: none; text-align: left; }
+#copies li:last-child button { border-bottom: 1.5px solid var(--rule); }
+#copies li b { font-size: 16.5px; font-weight: 600; line-height: 22px; color: var(--blue); text-decoration: underline 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+#copies li i { font-style: normal; font-size: 14px; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+#copies li small, #copies li em { grid-column: 1 / -1; font-size: 14px; line-height: 18px; text-wrap: pretty; }
+#copies li em { font: 14.5px/20px var(--hand); color: var(--pen); }
+#copies li [data-fit="fits"] small { color: var(--leaf); }
+#copies li small.wrong { color: var(--red) !important; }
+#copies li button:hover:enabled { background: #2c41900f; }
+#copies li button:hover:enabled b { text-decoration-thickness: 2px; }
+#copies li button:disabled b { color: var(--soft); text-decoration-color: #0000; }
+#copies li button:focus-visible { outline-offset: -3px; border-radius: 6px; }
+#copies .row { justify-content: space-between; margin-top: 10px; }
+#copies-says { margin-top: 8px; }
+:is(#copies-says:empty, #copies.none ol) { display: none; }
+
+/* ---------------------------------------------------------------- the bottle in a hand, its tip at 0 0; and what it writes at the end */
+#hand { position: absolute; z-index: 4; left: 0; top: 0; width: 0; height: 0; pointer-events: none; will-change: transform; }
+#hand.naked .labelled, #hand:not(.naked) :is(.bare, .marks), #hand.naked span { visibility: hidden; }
+#hand.naked .hull { pointer-events: auto; } /* who presses the bottle sees where its label is */
+#hand .lies { transform-origin: 150px 0; transition: transform .28s cubic-bezier(.3, 1.7, .5, 1); }
+#hand.meant .lies { transform: rotate(3.2deg); }
+#hand span { position: absolute; width: 100px; font: 700 30px/24px var(--print); font-stretch: 85%; text-align: center; color: #fff; text-shadow: 0 1px 1px #5a0f08; }
+#hand .stands span { left: -48px; top: 175px; width: 96px; height: 92px; display: grid; place-items: center; line-height: 1.02; font-stretch: 84%; text-wrap: balance; } /* as it stands on the shelf */
+#hand .pours span { left: -5px; top: -208px; transform: rotate(13deg); }
+#hand .lies span { left: 151px; top: -12px; transform: rotate(-90deg); }
+#hand.squeezed .pours canvas:not(.shadow, .bare) { transform-origin: 36px 292px; animation: squeeze 1.15s ease-in-out infinite; }
+@keyframes squeeze { 45% { transform: rotate(13deg) scale(.955, 1.012) rotate(-13deg); } }
+#word { position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none; }
+
+.crumb { position: absolute; z-index: 4; border-radius: 40% 60% 55% 45%; pointer-events: none; }
+.hull { position: absolute; pointer-events: none; }
+.waits { visibility: hidden; }
+
+/* He is busy with another window: the work is still seen to go on, but nothing moves smoothly. An animation that only pauses would go on costing half as much. */
+.away #hand canvas { animation: none !important; }
+
+/* ---------------------------------------------------------------- below the sheet: two slips that hang behind it and come out at its lower end */
+#slips { position: absolute; z-index: 0; left: 0; top: 660px; width: 1000px; pointer-events: none; --under: linear-gradient(#3b160840 28px, #0000 40.5px); } /* so high up that nobody sees where they begin */
+#slips > div { position: absolute; isolation: isolate; top: 0; display: flex; flex-direction: column; pointer-events: auto; transition: transform .3s cubic-bezier(.2, .8, .3, 1); }
+#slips:not(.out) > div { transform: translateY(-100%); visibility: hidden; transition: transform .3s cubic-bezier(.5, 0, .6, 1), visibility 0s .3s; }
+#slips.near > div { visibility: visible; will-change: transform; transition: transform .3s cubic-bezier(.2, .8, .3, 1); } /* they are about to come */
+/* The order: the same pad as before, and every step is an entry on it. It lies on the receipt, also while both move. */
+#bill {
+  --rule: #9dbb8f; z-index: 1; left: 74px; width: 366px; max-height: calc(var(--below) + 18px); padding: 40px 6px 7px 18px; border-radius: 0 0 2px 2px; box-shadow: var(--lifted);
+  background: var(--under), linear-gradient(100deg, #fff6, #0000 22% 70%, #41652a12), linear-gradient(#0000 calc(100% - 60px), #41652a16), #e2edd9;
+}
+#slips.tight #bill { max-height: calc(var(--below) + 26px); padding-bottom: 4px; }
+#bill > p { flex: none; display: flex; justify-content: space-between; padding: 0 12px 6px 0; font-size: 17px; line-height: 22px; }
+#bill span { font-variant-numeric: tabular-nums; }
+#bill ol { position: relative; min-height: 0; padding: 0 12px 3px 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+#bill li { position: relative; display: flex; gap: 10px; padding: 4px 0 4px 25px; border-top: 1.5px solid var(--rule); font-size: 14px; line-height: 17px; color: var(--soft); }
+#bill li p { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#bill li b { font-weight: inherit; text-wrap: pretty; }
+#slips.tight .over b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* on a low screen; all of it stands on the receipt */
+#bill small { color: inherit; }
+#bill small:empty { display: none; }
+#bill small.pen { font: 14.5px/19px var(--hand); color: var(--pen); }
+#bill li > i { position: absolute; left: 1px; font-style: normal; }
+#bill li > svg { position: absolute; left: 0; top: 5px; overflow: visible; }
+#bill path { fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; visibility: hidden; }
+#bill :is(.over path:first-child, .broken path:last-child) { stroke-dashoffset: 0; visibility: visible; transition: stroke-dashoffset .25s; }
+#bill .failed path { stroke: var(--red); }
+#bill :is(.over, .now, .broken) { color: var(--ink); }
+#bill :is(.over, .now, .broken) > i { visibility: hidden; }
+#bill :is(.now, .broken) b { font-weight: 700; }
+#bill .failed small { color: var(--red); }
+/* The drop at the tip of the bottle, and below it the mustard as far as this one step is. */
+#bill .now::before {
+  content: ""; position: absolute; left: 1px; top: 7px; width: 11px; height: 11px; border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff3c4 8%, #ffcb45 30%, #f0a118 62%, #bf7506); box-shadow: 0 1px 2px #3b160860;
+}
+#bill .now::after {
+  content: ""; position: absolute; z-index: 1; left: 0; bottom: -3px; width: calc(100% * var(--part, 0)); height: 4.5px; border-radius: 3px;
+  background: linear-gradient(#ffd35a, #f2a61a 45%, #d98a10); box-shadow: 0 1px 1.5px #3b160870;
+}
+/* The receipt: it gets longer with every line until there is no more room. */
+#tape { left: 426px; width: 504px; min-height: 126px; max-height: calc(var(--below) + 28px); padding: 38px 8px 14px 24px; }
+#tape > i { position: absolute; inset: 0; z-index: -1; filter: drop-shadow(0 1px 1px #3b160855) drop-shadow(4px 8px 9px #3b160838); }
+#tape > i::before { content: ""; position: absolute; inset: 0; background: var(--under), var(--card); mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 11px 100%; }
+#tape > p { flex: none; display: flex; justify-content: space-between; padding: 3px 14px 0 8px; font-size: 13.5px; line-height: 19px; }
+#tape .link { padding: 0; }
+#copy { margin-left: auto; }
+#lines { flex: 1; min-height: 0; padding: 4px 6px 4px 8px; overflow: auto; overscroll-behavior: contain; font: 13px/19px Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; cursor: text; scrollbar-width: thin; }
+/* Where there are more lines above or below, they fade; the bar to scroll with does not. */
+#lines { mask: linear-gradient(#000 0 0) 100% 0 / 12px 100% no-repeat, linear-gradient(#0000, #000 var(--above, 0px), #000 calc(100% - var(--under, 0px)), #0000) 0 0 / calc(100% - 12px) 100% no-repeat; }
+#lines:focus-visible { outline-width: 2.5px; outline-offset: -2.5px; border-radius: 3px; mask: none; }
+#lines > * { padding-left: 6ch; text-indent: -6ch; }
+#lines > .head { padding-left: 7ch; text-indent: -7ch; font-weight: 700; }
+#lines > .head:not(:first-child) { margin-top: 5px; }
+#lines > .run { color: var(--blue); }
+#lines > .adb { color: var(--soft); }
+#lines > .good::first-letter { color: var(--leaf); }
+#lines > .careful { color: var(--red); }
+#lines > .ask { color: var(--pen); }
+#lines > .cut { height: 11px; margin-bottom: 10px; border-bottom: 1.5px dashed #b9aea2; }
+.away .pupil { transition: none; }
+.calm *, .calm *::before, .calm *::after { transition: none !important; animation: none !important; } /* one by one: :is() takes no ::before */

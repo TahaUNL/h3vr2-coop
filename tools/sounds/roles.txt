@@ -1,0 +1,142 @@
+# What kind of sound it is when this field of the game's content is played: the decisions of docs/SOUND.md. An event
+# gets the letters of all fields that use it; where it comes from decides between them (src/game/sound/gate.cpp).
+#
+#   R  a player or a thing of his does something            told
+#   B  a weapon meets a body                                told, by the machine on which the game makes it
+#   C  two things collide                                   told by the owner of the thing
+#   H  an enemy: his voice, his decisions                   told by the host, nobody else has them
+#   M  made only on the machine where somebody works it     told, from its place
+#   W  something of the level, on every machine             not told
+#   E  the body of an enemy, on every machine               not told
+#   S I X  the shot, the bullet, the explosion makes it     not told
+#   L  menus, music, lessons                                not told
+#
+# One rule per line: letters, field, and for a field that plays different events the event it is about. * and ? are
+# wildcards. The first rule that fits counts. Every field must have one, and every rule must be needed.
+
+# ---- hands and items
+S  AudioProfileGunShot.*
+C  AudioProfileObject._impactEvents*
+B  AudioProfileMeleeBlade.*
+R  AudioProfile*
+R  Airhorn.*
+R  Bag.*
+R  FivR.*                              # a hand on the wall terminal
+R  ConfirmHandMeatCoordinationQuest.*  # the same hand
+R  HandGrenade.*
+R  InteractionHand.*
+R  Mapr.*
+R  NaniteGrenade.*
+L  Player._sfxHurt                     # these two are only for his own ears: how he cries is told in another way
+L  Player._sfxDeath
+R  Player.*
+R  PowerupCapsule.*
+R  Scanr.*
+R  StoreBox.*
+R  SoundPlayer.sound      */intr_CardboardBox_Open    # of the box that falls apart in the hand
+R  TechGrenade.*
+S  SimpleGun.*                         # the toy gun of the hub: its shots go over like all others
+
+# ---- weapons and bodies
+B  AIManager.defaultMeleeBluntSounds.*
+B  SosigBody.bluntHitSound*
+B  SosigBody.cut*
+B  WeenieMeathack.*                    # each machine finds out for its own player whether the saw has him
+
+# ---- enemies
+S  SosigGun.ShotSound
+H  SosigGun.reloadSound
+H  SosigVoiceLine.*
+L  SosigNPCConversation.*              # everybody has his own people to talk to
+E  SosigBody.*
+E  TurretFloorCeiling.*
+H  Weenie._EMPSound
+H  Weenie._audioFlyingLoop             # its thinking starts and ends the engine
+H  Weenie._audioOnAggro
+H  Weenie._audioOnDeAggro
+E  Weenie.*                            # what breaks off, breaks off the picture too
+H  WeenieModuleSec.*
+H  WeenieModuleShrieker.*
+H  SimpleFlyingRobit.*
+H  SosigExtruder.extrudeSoundLoop      # an enemy comes out of a tube: elsewhere he is just there
+W  SosigExtruder.*
+HW SosigGrinder.grindSoundLoop         # an enemy goes into a grinder; and players, whom everybody sees go
+E  PulseMine.audOnGlitchDie
+H  PulseMine.*
+
+# ---- bullets and explosions
+I  SurfaceMaterialDef.*
+X  *Explosion.*
+
+# ---- things that one player works
+M  ATM.*
+M  DoorControlButton.*                 # the others see the door move; that he has pressed leaves no trace
+M  FacilityCampaignScreen.*
+M  FacilityPanel.*
+M  FixedVendOSSlider._change*
+M  FreeVendOSSlider._change*
+M  InVentO.*
+M  ItemSpawner.*
+M  PhysicsButton.*
+M  PneumaticStation.leaveSound         # everybody has his own tube, and sends it off himself
+M  PneumaticStation.errorSound
+M  RecyclR.*
+M  RoundSpawnerMPOC.*                  # these two run at the host only
+M  SimpleGunSpawner_Hub.*
+M  SandboxPanel.*
+M  SecCardSlot.*                      # also the answer: a card that is refused leaves no trace elsewhere
+M  ContainerHingedLid.unlatchSound     # the others are shown an open latch, without the way there
+M  SingleDestinationPanel.*
+M  SosigGrinder.playerErrorSound
+M  StoreCheckOut.*
+M  TippyTerminal.*
+M  UpgradR.*
+M  Vendo.chuteSound*
+M  Vendo.shelfSound*
+M  VendOSSlider._change*
+ML ReactiveButton._clickEvent          # on the screen of a machine, but also in my menus
+
+# ---- the level itself
+W  BreakableProp.*
+W  CHIPSocket.*
+W  ContainerHingedLid.*
+W  DoorAnimated.*
+W  DoorSliding*
+W  ItemDestroyerGate.*
+W  KnockOutBar.*
+W  LaserGrid.*
+WM LeverAphysical.*                    # those of tubes and ammunition terminals are moved by their user alone
+W  NaniteCube.*
+W  PneumaticContainer.*
+W  PneumaticStation.arriveSound
+W  RetractableLever.*
+W  SecurityNode.*
+W  SecuritySoundSensor.*
+W  SecuritySystem.*
+W  Vendo._chipSocketLockSound
+W  SoundPlayer.sound      */imp_Bullet_armorHard       # a tube arrives
+W  SoundPlayer.sound      */int_Gunomatic_Dispense     # a box returns to its shelf, on the machine of who had it. A machine has the same sound (M), so the others hear it too
+L  SoundPlayer.sound      event:/Music/*
+W  *Target.On*
+W  *Bullseye.On*
+W  CallEventWhenHit.*
+
+# ---- my own menus, music, lessons, challenges
+L  *VendOSSlider._hoverEvent
+L  Certification*
+L  Challenge*
+L  Facility.titleCard.sound
+L  FacilityLevel.music
+L  FacilityScoreboard.*
+L  GridStorage.hoverSound
+L  Lesson*
+L  LinkedObjectMenu_*
+L  MenuLinkedObjectController.*
+L  MusicController.*
+L  PracticalShootingChallenge.*
+L  ReactiveButton.*
+L  RewardPopup.*
+L  SL_Manager.*
+L  Toast.*
+L  UploadPanel.*
+L  WristMenuManager.*

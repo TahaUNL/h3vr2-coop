@@ -1,0 +1,9 @@
+# The panel without the game. What connects it with the mod is tested in the suite "mod".
+src/base/letters.cpp
+src/base/log.cpp
+src/net/endpoint.cpp
+src/net/names.cpp
+src/game/panel
+-src/game/panel/glue
+-src/game/panel/mod_link.cpp
+define COOP_RUNTIME_MUT=1

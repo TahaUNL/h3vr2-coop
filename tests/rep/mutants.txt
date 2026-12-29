@@ -1,0 +1,65 @@
+# broken variant             test that must fail with it       games that a model test has to play
+# What only a long chain of coincidences shows is found by the model; everything else by a story.
+
+# Who may do what, and when a request counts
+surprises_ignored            Race_TwoClaimTheSameThing
+refusal_is_no_surprise       Race_WhatIsBuiltOnAClaimSharesItsFate
+refused_values_stay          Race_WhatIsBuiltOnAClaimSharesItsFate
+claimed_back_at_once         Race_WhatIsBuiltOnAClaimSharesItsFate
+confirmation_wins            Model_InMemory                    2000
+despawned_stays_hidden       Race_ClaimAndTheEntityEnds
+a_walk_meets_what_it_makes   Basic_AListCanChangeWhileItIsVisited
+speaks_of_what_is_gone       Model_InMemory                    5000
+old_requests_count           Race_ARepairWithPredictionsUnderWay
+ids_start_again              Race_HeComesBackUnderTheSameNumber
+leaver_keeps_things          Race_GiftToAPlayerWhoLeaves
+forgets_him_first            Basic_WhatALeaverHasNotHeard
+
+# Which streams count, and that nothing is lost
+old_frames_count             Race_LateFramesOfARefusedClaim
+any_request_will_do          Race_LateFramesOfAnEarlierOwnership
+older_frame_wins             Race_FramesInAnyOrder
+frame_numbers_forgotten      Race_AnOldFrameAfterTheOwnerHasClaimedAgain
+streams_go_ahead             Race_AFrameOvertakesWhatItNeeds
+early_values_forgotten       Race_AFrameOvertakesWhatItNeeds
+contents_without_streams     Basic_SpawnedStateStreamsAndTheEndReachEverybody
+streams_are_not_passed_on    Race_WhatIsBuiltOnAClaimSharesItsFate
+last_values_stay_behind      Give_PassesOnWhatTheGiverHasWritten
+taken_silently               Claim_BringsWhatTheFormerOwnerHadStreamedLast
+tells_later                  Basic_NewValuesFollowANewThingAtOnce
+acks_ignored                 Basic_TheLastValuesAreThereSoon
+losses_ignored               Basic_TheLastValuesAreThereSoon
+says_nothing_at_rest         Playback_WhoRestsIsHeardAllTheSame
+
+# Events, worlds, repair
+loose_never_waits            Race_ALooseEventOvertakesWhatItIsAbout
+old_events_in_a_new_world    Model_InMemory                    5000
+digest_ignored               Repair_KeepsWhatGoesOn
+
+# Playback
+a_frame_begins_with_the_flush  Basic_TheNetworkTickAtAnyFrameRate
+time_goes_on_between_ticks   Watch_WhoMovesEvenlyIsSeenToMoveEvenly
+holes_are_not_noticed        Playback_ATickIsKnownWhenAllOfItIsHere
+says_that_it_is_all          Playback_ATickIsKnownWhenAllOfItIsHere
+relays_more_than_it_has      Playback_ATickIsKnownWhenAllOfItIsHere
+says_it_again                Playback_ATimeIsPassedOnOnce
+others_are_not_heard         Playback_WhoRestsIsHeardAllTheSame
+late_frames_set_the_clock    Playback_ALateFrameDoesNotSetTheClockBack
+longer_way_is_jitter         Playback_FollowsAWayThatChangesAndNeverRunsBack
+time_that_never_was          Standstill_IsOverAfterASecond
+a_heap_of_old_frames         Playback_AfterAHoleOldFramesComeFirst
+things_of_the_future         Standstill_IsOverAfterASecond
+nobody_may_be_wrong          Standstill_NothingIsSaidOfALaterTime
+never_waits                  Playback_PausesOfTheNetworkAreNotSeen
+gaps_are_rests               Playback_PausesOfTheNetworkAreNotSeen
+no_list_is_a_pause           Track_LiesStillUntilItMoves
+snaps_back                   Playback_PausesOfTheNetworkAreNotSeen
+shows_it_again               Playback_ASilenceThatLasts
+waits_for_ever               Playback_ASilenceThatLasts
+bends_while_it_is_seen       Playback_NothingJumpsWhateverTheWay
+cut_is_blended               Track_JumpsWhereTheOwnerSaysSo
+jumps_are_late               Track_JumpsWhereTheOwnerSaysSo
+creeps_after_a_rest          Playback_ARestIsNotAPoorConnection
+slow_ones_stutter            Track_SlowerStreamsAreEvenToo
+overdue_stays_there          Track_WhatIsOverdueGoesOnALittleAndComesBack
+curve_overshoots             Blend_StaysBetweenItsSamples

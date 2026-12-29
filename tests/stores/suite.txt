@@ -1,0 +1,15 @@
+# The stores of the hub over the real items, the real registry and a made-up game: their core, that of the items, and the party of tests/items.
+src/base
+src/rep
+src/game/items/fields.cpp
+src/game/items/hanging.cpp
+src/game/items/payload.cpp
+src/game/items/inside.cpp
+src/game/items/core.cpp
+src/game/items/watch.cpp
+src/game/items/show.cpp
+src/game/items/led.cpp
+src/game/stores/core.cpp
+tests/items/party.cpp
+tests/items/made_up_world.cpp
+define COOP_RUNTIME_MUT=1

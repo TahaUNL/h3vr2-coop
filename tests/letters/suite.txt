@@ -1,0 +1,5 @@
+# Which font file of the system has the letters of a word, on files made here; and the data file for the engine's shaper.
+src/base
+src/game/letters/font_files.cpp
+src/game/letters/text_data.cpp
+define COOP_RUNTIME_MUT=1

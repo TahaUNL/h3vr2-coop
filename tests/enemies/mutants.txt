@@ -1,0 +1,75 @@
+# broken variant             test that must fail with it
+posture_true_origin          PostureKeepsEveryLinkWithinFiveMillimetresAndOneDegree
+blend_opens_joints           JointsStayClosedBetweenTwoSamples
+no_dead_zone                 Load_WhoLiesOrStandsStillCostsNothing
+pace_no_budget               Pace_NeverMoreThanTheBudget
+
+each_stops_where_it_is       Turrets_OneThatStandsStillStandsTheSameForAll
+nobody_hears_that_it_moves   Turrets_OneThatStandsStillStandsTheSameForAll
+comes_out_of_its_box         Turrets_ArePutWhereTheHostsStandsWhenNothingMovesThem
+pushes_against_the_game      Turrets_OneThatStandsStillStandsTheSameForAll
+what_was_said_is_known       Turrets_OneThatStandsStillStandsTheSameForAll
+
+host_compares_with_the_last_look  Story_SlowDriftIsNotLost
+who_is_led_is_told_seldom    Story_WhoIsLedByABladeIsToldAsOftenAsWhoFights
+host_keeps_killer            Story_KillsOfSomebodyWhoHasLeftAreNobodys
+host_tells_only_changes      Story_TheItemsWereAwayForAWhile
+guns_without_limit           Story_SpawnerGunsHaveALimit
+no_last_words                Story_KilledAndGoneInTheSameFrame
+tells_every_drop             Story_BleedingIsToldOnceAndRunsDryEverywhere
+growth_hits_are_lost         Model_NothingLost
+guests_hold_nobody           Story_AGuestTakesHoldOfABody
+guests_tear_nobody           Story_TornBetweenTwoHands
+one_lets_go_for_all          Story_TwoAtOneBody
+the_absent_hold_on           Story_TwoAtOneBody
+late_hands_hold_on           Story_ALateWordHoldsNothing
+they_get_hold_of_him_again_at_once Story_OutOfAHandThatIsStillShut
+they_reach_where_he_was      Story_OutOfAHandThatIsStillShut
+hands_move_in_steps          Story_AHandPullsEvenly
+held_beyond_the_end          Story_TheEndFindsHimInTheirHands
+
+counts_found_corpses         Story_WhoComesLateSeesItSilently
+forgets_last_kills           Story_KilledInTheLastFrameOfAWorld
+bursts_before_paint          Story_AStumpIsPaintedBeforeItIsOne
+bursts_twice                 Story_OneBurstKillsOnceHoweverTheCallsAreNested
+always_loud                  Story_WhatIsLongPastMakesNoBang
+pieces_blink                 Model_NothingLost
+hand_waits_forever           Story_NotEverythingCanBeTaken
+own_paint_twice              Story_MyOwnPaintIsNotPaintedTwice
+no_body_is_an_error          Story_TheirBodiesAreSwitchedOffAndOnAgain
+
+ai_body_goes_at_once         Players_ComeAndGoInAnyOrder
+own_player_stays_target      Players_OurOwnIsLeftAloneWhileHeIsDead
+host_stays_after_the_session Players_WhenTheSessionOfAGuestEndsNobodyStays
+head_moves_in_steps          Players_HeadsFollowAtOnceAndTheAiWorldIsToldTwentyTimesASecond
+always_the_first_halls       More_OneInEveryHallThenASecondOne
+the_same_luck_for_all        More_EveryOneHasLuckOfHisOwn
+does_not_count_the_games_own More_UntilThereAreEnough
+civilians_are_nobody         More_StopsBeforeItIsTooMuch
+one_luck_for_all_halls       More_EveryHallHasLuckOfItsOwn
+drones_are_nobody            More_NoMoreDronesThanEnough
+nobody_in_the_middle_of_his_sight Eyes_WithoutAHoleEverybodyIsNoticed
+he_sees_less_at_the_edge     Eyes_WithoutAHoleEverybodyIsNoticed
+who_watches_sees_it_where_he_died Story_WhoWatchesSeesItLikeWhoIsThere
+
+guests_tear_merchants        People_AGuestNeitherTearsAMerchantNorTakesHimAway
+a_guests_gun_takes_a_merchant_away People_AGuestNeitherTearsAMerchantNorTakesHimAway
+
+he_is_told_while_he_stands   People_WhileTheyStandNothingIsSaid
+whoever_stands_is_taken_over_first People_HurtWhileNobodyWasTold
+he_falls_a_moment_late       People_WhoIsFarAwayFallsAtOnceToo
+he_stays_on_rails            People_OneWhoFallsLiesAndGetsUpLikeTheHosts
+who_comes_late_meets_him_alive People_TakenAwayWithoutADeath
+who_was_dead_before_is_alive People_WhatHasHappenedBeforeAnybodyWasThere
+the_old_one_takes_the_new_body People_ADeadQuestGiverBesideTheNewOne
+the_dead_one_is_not_seen     People_ADeadQuestGiverBesideTheNewOne
+dazed_he_counts_as_lying     People_OneWhoHasFallenAndStaggersStands
+he_is_taken_away_with_a_bang People_TakenAwayWithoutADeath
+he_stays_as_he_was_hurt_alone People_HurtWhileNobodyWasTold
+the_hub_tells_of_everybody   People_TheHubTellsOfNobodyElse
+a_dead_one_is_given_back     People_ADeadOneIsNobodysForNoMoment
+the_gone_stay_gone_after_the_session People_TheEndInTheHub
+the_wounded_stay_after_the_session People_TheEndInTheHub
+whole_ones_are_exchanged     People_TheEndInTheHub
+all_look_ahead               People_LookTheSameWayEverywhere
+he_looks_back                People_DoNotTurnBackWhenTheClockIsPutRight

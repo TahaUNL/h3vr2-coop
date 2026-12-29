@@ -1,0 +1,4 @@
+# What is seen in the mirror, against a made-up scene.
+src/base
+src/game/mirror/twins.cpp
+define COOP_RUNTIME_MUT=1

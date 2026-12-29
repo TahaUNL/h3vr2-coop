@@ -1,0 +1,25 @@
+# broken variant                    test that must fail with it
+only_my_own_places                  Open_WhereAnybodyWentIsOpenForAll
+one_sum_for_each_place              Open_LateJoinerInOneGo
+told_in_every_frame                 Open_SaidOnce
+opens_before_he_is_out              Open_NotBeforeHeIsOut
+deaf_in_the_tube                    Open_TheHostIsStillInHisTube
+forgets_what_he_found_alone         Open_BringsAlongWhatHeFoundAlone
+the_next_level_is_open              Open_NextLevelIsClosed
+another_plan_is_opened              Open_AnotherPlan
+never_asks_again                    Open_AskedAgain
+goes_without_a_word                 Open_OffAndOnAtTheHost
+counts_only_where_it_was_shared     Open_LostBeforeTheWorldWasOpen
+the_last_word_is_not_heard          Open_WhoComesLaterToTheEndOfTheLevel
+the_last_word_waits_for_a_frame     Open_WhoComesLaterToTheEndOfTheLevel
+tries_only_once                     Open_OnceMoreAfterAFailure
+
+marks_at_the_head                   Marks_PlaceAndSize
+marks_on_one_floor                  Marks_PlaceAndSize
+marks_keep_their_size               Marks_PlaceAndSize
+marks_outside_of_the_window         Marks_Window
+marks_go_out_at_half_light          Marks_Window
+the_dead_stand                      Marks_Lying
+the_silent_shine                    Marks_WhoIsSeen
+one_colour_for_all                  Marks_TheSameForEverybodyWhoeverComesAndGoes
+colours_by_order_of_coming          Marks_TheSameForEverybodyWhoeverComesAndGoes

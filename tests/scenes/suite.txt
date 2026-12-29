@@ -1,0 +1,10 @@
+src/base
+src/net
+src/rep
+src/game/scene
+src/game/run
+src/game/panel/text.cpp
+-src/game/scene/glue
+-src/game/run/glue
+src/mod/session_control.cpp
+define COOP_RUNTIME_MUT=1

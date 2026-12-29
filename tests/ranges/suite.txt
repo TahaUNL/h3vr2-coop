@@ -1,0 +1,6 @@
+# The core against a made-up range, over the real registry. The glue needs the game: lab/ranges.
+src/base
+src/rep
+src/game/ranges
+-src/game/ranges/glue
+define COOP_RUNTIME_MUT=1

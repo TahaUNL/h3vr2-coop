@@ -1,0 +1,77 @@
+# broken variant             test that must fail with it
+ghosts_hurt_me               Table_EveryHitCountsOnceWhereItIsDecided
+shared_shots_hurt_all        Table_EveryHitCountsOnceWhereItIsDecided
+pictures_cannot_be_shot      Table_EveryHitCountsOnceWhereItIsDecided
+ghosts_open_doors            Battle_GoodNetwork
+forgets_too_soon             Projectiles_AWholeLoadOfBirdshotEverySecond
+leaves_holes                 Projectiles_AgainstAMapOverALongFight
+
+damage_is_rounded            Messages_EverythingComesBackBitByBit
+takes_any_number             Messages_NumbersThatAreNoneAreRefused
+
+strongest_contact_counts     Claims_TheWeakestContactNamesTheRound
+each_contact_alone           Claims_AllContactsOfAFrameWithOnePartAreOneHit
+every_touch_is_a_blow        Blows_OneSwingOneBlow
+a_swing_hits_him_again       Core_OneSwingHitsAnEnemyOnce
+a_point_goes_in_a_dozen_times Core_APointThatIsPushedOutHasGoneInOnce
+a_stab_that_bounces_is_lost  Core_AStabThatBouncesAtFirstIsAStab
+repeats_count_again          Battle_BadNetworkAndEverythingTwice
+
+hits_from_afar               Limits_WhatIsRefusedAndWhy
+no_rate_limit                Core_ALoopThatShootsEndsAtTheHost
+host_believes_everything     Core_TheHostLooksAtAClaimAndPassesItOn
+guests_say_who_they_are      Core_TheHostLooksAtAClaimAndPassesItOn
+counts_arrivals              Core_AfterAHoleInTheNetworkEverythingCounts
+
+shows_at_once                Battle_GoodNetwork
+shows_everything             Battle_BadNetwork
+every_shot_is_written_down   Log_SaysOnceHowAShotIsHeard
+pictures_without_tag         Core_APictureIsKnownEvenWhenTheHookIsSilent
+late_damage_is_dropped       Core_DamageIsNeverTooLate
+blasts_get_lost              Core_AThingExplodesOnce
+explodes_twice               Core_AThingExplodesOnce
+grenades_fly_alone           Core_WhatAnEnemyHasThrown
+grenades_are_only_the_hosts  Core_ALaunchedGrenadeGoesFromHandToHand
+a_caught_grenade_is_still_the_enemys Core_ALaunchedGrenadeGoesFromHandToHand
+nobody_asks_whose_hand_it_was Core_InWhoseHandItHasBeenIsAskedInTime
+hands_push_it_away           Core_ALaunchedGrenadeGoesFromHandToHand
+shots_at_the_past            Core_WhatIsMeantForMeFliesToWhereIAm
+shots_around_corners         Core_OnlyWhoIsMeantSeesAnotherShot
+
+failed_claim_comes_again     Core_AFailureOfTheGameCostsOneClaim
+dead_ones_are_hit            Core_ADeadOneIsNotHit
+counts_by_the_height_above_the_floor  Core_WhatMeetsMyBodyIsToldAsAHitOnABox
+a_bullet_counts_for_every_link  Core_OneBulletIsOneHit
+his_throat_is_a_head         Place_AtEveryHeightWhatTheGameGivesHimThere
+all_have_the_same_legs       Place_SmallAndTallAreCountedAlike
+clubs_meet_only_the_body     Core_ABlowMeetsTheBodyOrTheBox
+explosions_wait_for_him      Core_WhoWasAwayHasMissedWhatHappened
+knows_the_time_of_the_last_session  Core_ANewSessionHasItsOwnTime
+links_count_one_by_one       Core_PelletsInSeveralLinksAreOneDamage
+protection_is_ignored        Core_AProtectedEnemyTakesLess
+weapons_stay_in_their_hands  Core_AWeaponIsShotOutOfAHand
+grenades_of_others_hurt_my_people  Core_MyPeopleAreSafeFromTheOthers
+kill_counts_twice            Core_AKillCountsOnceOnOneMachine
+damage_after_the_kill        Core_DamageIsCreditedBeforeTheKill
+he_is_dead_before_he_is_hurt  Core_WhatHasKilledHimIsToldBeforeHisDeath
+strain_after_death           Core_TheVictimOfABlow
+swing_hits_all_the_time      Core_AnEnemysBlowLandsOnce
+blade_jumps                  Core_AFastWeaponDoesNotJumpOverMe
+
+bullets_know_no_friends      Core_WithFriendlyFireOffIMakeNoClaim
+clubs_know_no_friends        Core_WithFriendlyFireOffIMakeNoClaim
+host_passes_on_what_is_forbidden  Core_WithFriendlyFireOffTheHostPassesNothingOn
+what_is_on_its_way_hurts     Core_WhatIsOnItsWayWhenItIsSwitchedOffDoesNothing
+pressure_knows_no_friends    Core_WhatExplodesAsksWhoseItIs
+nobody_hurts_himself         Core_WhatExplodesAsksWhoseItIs
+enemies_are_friends          Core_EnemiesHurtEverybodyAllTheTime
+marks_of_no_claim_stay       Core_WhatIsPaintedForNothingGoesAgain
+who_stabs_sees_no_hole       Core_CutsLeaveMarksWithoutDamage
+a_claw_is_pushed_in          Core_WhatIsPushedOnAfterABlow
+explosions_of_others_are_old Core_AnExplosionOfAnotherFeatureIsNow
+bullets_push_nobody          Core_MyBulletsPushWhomTheyMeet
+a_guest_scares_nobody        Core_EnemiesHearWhatAFriendsBulletStrikes
+strokes_name_no_thing             Core_AStrokeNamesWhatHasStruck
+what_he_has_lost_strikes_on       Core_AStrokeNamesWhatHasStruck
+a_punch_counts_for_the_score      Core_WhatABareHandDoesNoScoreCounts
+what_he_has_done_alone_is_lost    Core_WhatTheCopyDoesTheStrokeDoesNot

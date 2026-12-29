@@ -1,0 +1,48 @@
+FOR TESTS ONLY. What is built with this never goes out, and it is not in the source package.
+
+The tool asks fixed addresses of Meta over https, and nobody may ask Meta for a test. With this patch every connection
+that it opens goes to one port of this PC, whatever host is asked for, and only the certificate of the tests is trusted.
+Addresses, host names, https, requests and answers stay what they are. Without the two variables it ends at once.
+
+Changed by: the H3VR2 Co-op project, 25 and 27 December 2026. Licence: GPL-3.0-or-later, as Venture itself.
+
+diff --git a/src/common/http/client.cpp b/src/common/http/client.cpp
+index d1cf6a1..70f3d96 100644
+--- a/src/common/http/client.cpp
++++ b/src/common/http/client.cpp
+@@ -2,6 +2,7 @@
+ #include <algorithm>
+ #include <cctype>
+ #include <cerrno>
++#include <cstdio>
+ #include <cstdlib>
+ #include <curl/curl.h>
+ #include <format>
+@@ -148,6 +149,27 @@ void use_system_ca(void *curl) {
+   // cannot be reached (a blocked or filtered network); a certificate that is
+   // known revoked is still refused.
+   curl_easy_setopt(static_cast<CURL *>(curl), CURLOPT_SSL_OPTIONS, long(CURLSSLOPT_REVOKE_BEST_EFFORT));
++  // FOR TESTS ONLY (venture/tests/own-server.patch). Every handle of this program comes by here. Whatever host it asks
++  // for, the connection goes to this one port of this PC, past any proxy, and only the tests' own certificate is trusted.
++  const char *port = std::getenv("COOP_TEST_PORT"), *ca = std::getenv("COOP_TEST_CA");
++  if (!port || !ca) {
++    std::fputs("venture-cli for tests: it speaks only to a server of its own on this PC, and none is named.\n", stderr);
++    std::_Exit(90);
++  }
++  static curl_slist *const here = curl_slist_append(nullptr, (std::string("::127.0.0.1:") + port).c_str());
++  // As long as this file is there no name is found, as when DNS is gone: a name that is longer than any may be, so Windows
++  // asks nobody for it.
++  static curl_slist *const nowhere = curl_slist_append(nullptr, ("::" + std::string(70, 'x') + ".test:" + port).c_str());
++  const char *no_names = std::getenv("COOP_TEST_NO_NAMES");
++  std::error_code ec;
++  static const std::string root = [&] {
++    std::ifstream in(ca, std::ios::binary);
++    return std::string((std::istreambuf_iterator<char>(in)), {});
++  }();
++  curl_blob trusted{const_cast<char *>(root.data()), root.size(), CURL_BLOB_NOCOPY};
++  curl_easy_setopt(static_cast<CURL *>(curl), CURLOPT_CONNECT_TO, no_names && fs::exists(no_names, ec) ? nowhere : here);
++  curl_easy_setopt(static_cast<CURL *>(curl), CURLOPT_PROXY, "");
++  curl_easy_setopt(static_cast<CURL *>(curl), CURLOPT_CAINFO_BLOB, &trusted);
+ #endif
+ }
+ namespace {

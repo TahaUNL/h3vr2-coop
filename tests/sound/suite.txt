@@ -1,0 +1,14 @@
+# The core with a made-up game, over the real registry (without what connects that with the real network). The glue is
+# tested with the game's own code: lab/sound.
+src/base
+src/rep/client.cpp
+src/rep/core.cpp
+src/rep/host.cpp
+src/rep/interp.cpp
+src/rep/lane.cpp
+src/rep/record.cpp
+src/rep/streams.cpp
+src/rep/wire.cpp
+src/game/sound
+-src/game/sound/glue
+define COOP_RUNTIME_MUT=1

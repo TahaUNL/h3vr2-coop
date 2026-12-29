@@ -1,0 +1,14 @@
+src/base
+src/rep
+src/game/puppet/figure.cpp
+src/game/puppet/marks.cpp
+src/game/puppet/recorder.cpp
+src/game/combat
+-src/game/combat/glue
+# The battle goes over the real transport with the simulated network, and over the real registry.
+src/net/endpoint.cpp
+src/net/rate_control.cpp
+src/net/reliable.cpp
+src/net/sim_network.cpp
+src/net/transport.cpp
+define COOP_RUNTIME_MUT=1

@@ -1,0 +1,49 @@
+# broken variant               test that must fail with it
+bind_ignores_ordinal           Template_BindFindsEveryPart
+bind_ignores_movers            Template_BindFindsEveryPart
+
+loose_parts_stay               Item_LooksTheSame_GoodNetwork
+closed_magazines_are_full      Capture_ClosedMagazinesShowTheNextRounds
+seats_of_what_is_drawn         Item_LooksTheSame_GoodNetwork
+always_through_the_world       Capture_LoosePartsDoNotTremble
+
+steps_lose_a_bit               Codec_PartsComeBackWithinTheirError
+hidden_parts_slide             Reader_NothingHappensBeforeItsTime
+
+writer_trusts_nothing_is_there Writer_NewOwnerCorrectsWhatTheLastOneLeft
+late_values_are_not_noticed    Writer_CorrectsWhatTheLastOwnerSaysTooLate
+writer_trusts_its_own_look     Writer_NoticesThatTheRegistrySaysSomethingElse
+dead_zone_against_last_tick    Writer_SlowMovementIsNoticed
+never_quite_at_rest            Writer_ComesBackToRestExactly
+swinging_parts_in_every_tick   Writer_SwingingPartsAreSentSeldom
+swings_when_the_time_comes     Writer_SwingsOnWhenTheTimeGoesBack
+seats_with_every_look          Writer_SeatsAreSentOnce
+tables_without_end             Writer_ManyArrangements
+
+first_value_from_nowhere       Reader_NothingHappensBeforeItsTime
+complete_with_the_first_field  Reader_CompleteWithEverythingInAnyOrder
+any_look_will_do               Reader_CompleteWithEverythingInAnyOrder
+looks_come_at_once             Reader_LooksChangeAtTheSameMomentAsStreams
+look_is_forgotten              Picture_StaysWhenTheOwnerStopsOrChanges
+
+first_picture_wins             Picture_FirstPictureStaysUntilTheFieldsAreComplete
+shown_half_built               Picture_MakesFewObjectsAtOnce
+everything_in_one_frame        Picture_MakesFewObjectsAtOnce
+hidden_parts_are_made          Picture_NothingIsShownBeforeItIsKnown
+all_rounds_from_far_away       Picture_RoundsFarAwayAreLeftOut
+blinks_to_the_end              Item_LooksTheSame_GoodNetwork
+
+release_in_the_same_frame      Store_GivesBackOnceAndNeverWhatIsUsed
+release_while_used             Store_GivesBackOnceAndNeverWhatIsUsed
+release_twice                  Store_GivesBackOnceAndNeverWhatIsUsed
+waits_for_ever                 Store_InsistsWhenALoadNeverEnds
+
+case_leaves_with_every_step    Cases_LeaveOnce
+cases_leave_unseen             Cases_ThatLeaveBetweenTwoLooks
+nobody_counts                  Cases_EverybodySeesEach_GoodNetwork
+counts_anew                    Cases_EverybodySeesEach_AfterTheLastOwners
+his_last_cases_are_lost        Cases_OutOfTheHandThatFires_GoodNetwork
+a_step_back_is_a_burst         Cases_OutOfTheHandThatFires_GoodNetwork
+
+cells_stay_large               Frames_CellsAreSmallUnderWhatLiesThere
+every_pack_is_in_the_table        RefTable_KnowsNothingOfOtherPacks

@@ -1,0 +1,7 @@
+# The core of the ghosts against made-up prefabs, items, loaders and networks, and over the real registry. What talks to
+# the game (glue) runs in the lab: lab/ghost.
+src/base
+src/rep
+src/game/ghost
+define COOP_RUNTIME_MUT=1
+-src/game/ghost/glue

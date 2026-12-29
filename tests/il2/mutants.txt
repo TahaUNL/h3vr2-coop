@@ -1,0 +1,59 @@
+# broken variant             test that must fail with it
+null_passes                  ErrorsNameTheMember
+destroyed_passes             DestroyedObjectsRefuseCallsButKeepTheirFields
+newborn_is_dead              ConstructorsRunBeforeTheEngineKnowsTheObject
+wrong_class_passes           CallOnAnObjectOfAnotherClassIsRefused
+other_threads_pass           OtherThreadsAreRefused
+exception_dropped            ErrorsNameTheMember
+stack_not_asked              ErrorsNameTheMember
+stack_not_told               TheFeatureKeepsOneLineAndTheLogGetsAll
+no_dispatch                  CallDispatchesVirtualMethodsOnTheObject
+dispatch_as_before           CallDispatchesVirtualMethodsOnTheObject
+box_is_this                  CallThroughAnInterfaceReachesClassAndBoxedStruct
+empty_is_zero                NullableResultsKeepTheirEmptiness
+
+signature_ignored            ErrorsNameTheMember
+first_conversion_wins        ConversionsAreChosenByTheirResult
+field_type_ignored           ErrorsNameTheMember
+dumped_offset_used           FieldsUseTheOffsetsOfTheRunningGame
+layout_not_compared          StructsWithAnotherLayoutAreRefused
+member_type_ignored          FieldsAndMethodsWithAnotherStructAreRefused
+struct_in_field_ignored      FieldsAndMethodsWithAnotherStructAreRefused
+elements_not_compared        FieldsAndMethodsWithAnotherStructAreRefused
+constant_has_memory          FieldsAndMethodsWithAnotherStructAreRefused
+constants_not_compared       ResolveAllReportsAndNeverThrows
+new_fields_not_told          ResolveAllReportsAndNeverThrows
+lookup_starts_class          LookingSymbolsUpStartsNoClass
+class_not_started            FieldsUseTheOffsetsOfTheRunningGame
+
+no_write_barrier             EveryReferenceWriteTellsTheCollector
+handle_never_freed           HandlesHoldAndRelease
+freed_after_detach           AfterDetachNothingManagedIsTouched
+index_unchecked              ArraysCheckTheirBounds
+free_entries_shown           SkipsFree
+pairs_are_split              StringsSurviveTheTrip
+destroyed_parent_ignored     CopiesDoNotGoBelowADestroyedParent
+
+skip_ignored                 HookSkipReplacesTheOriginal
+failed_changes_stay          HookFailureOfOneSubscriberLeavesNoTrace
+failed_result_stays          HookFailureOfOneSubscriberLeavesNoTrace
+failed_after_changes_stay    HookFailureOfOneSubscriberLeavesNoTrace
+pointers_are_values          HookOriginalTakesAndReturnsWhatTheMethodDoes
+order_ignored                HookCallbacksRunInOrder
+same_code_twice              HookRefusesCodeOfTwoMethods
+off_limits_hooked            HookRefusesAnAssemblyThatIsOffLimits
+
+callables_leak               CollectedDelegatesFreeTheirCallables
+freed_while_running          CallablesLiveToTheEndOfTheirCall
+foreign_target               DelegatesAreCalledThroughReflectionToo
+stopped_still_runs           SubscriptionAddsAndRemoves
+destroyed_source_called      SubscriptionAddsAndRemoves
+off_feature_stays_subscribed SubscriptionAddsAndRemoves
+
+off_feature_runs             DelegateCallsTheCallable
+breaker_ignores_time         BreakerTripsOnlyWhenErrorsComeFast
+old_errors_count             BreakerTripsOnlyWhenErrorsComeFast
+running_not_restored         RunningNamesTheInnermostGuard
+
+the_bolt_is_open             Bolt_HooksGuardsAndDelegates
+delegates_stay_when_asleep   Bolt_UnsubscribesAsleep

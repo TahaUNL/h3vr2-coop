@@ -1,0 +1,19 @@
+# sources: src/base/l*.cpp
+# broken variant                test that must fail with it
+every_character_is_a_sign       Letters_WhatIsOneSign
+only_the_west_has_capitals      Letters_Capitals
+everything_begins_on_the_left   Letters_BothDirections
+names_mix_with_the_sentence     Letters_ANameInASentence
+hebrew_numbers_are_arabic       Letters_SignsBesideANumber
+ornaments_are_letters           Letters_OrnamentsHaveNoDirection
+mongolian_is_written_in_one     Letters_JoinersThatMeanSomething
+china_is_one_for_the_whole_line  Letters_FromTheLeftAsTheyAre
+brackets_are_no_pairs           Letters_BracketsArePairs
+a_mirror_gives_orders           Letters_AMirrorGivesNoOrders
+no_word_is_a_whole              Letters_WordsForTheShaper
+commas_are_of_whoever_came_first  Letters_WhoseShapesAreSaid
+foreign_texts_as_they_are       Log_ForeignTextsWithoutAPerson
+things_of_the_game_are_addresses  Log_ForeignTextsWithoutAPerson
+drawn_letters_stay              Log_ForeignTextsWithoutAPerson
+what_a_name_looks_like_counts_more  Log_NamesThatLookLikeSomethingElse
+a_name_in_a_sentence_is_forgotten  Log_NamesOfTheLastSentences

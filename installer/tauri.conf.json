@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "H3VR2 Co-op Installer",
+  "identifier": "coop.h3vr2.installer",
+  "build": { "frontendDist": "ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": { "active": false, "publisher": "H3VR2 co-op (unofficial)", "copyright": "The H3VR2 co-op authors. PolyForm Noncommercial 1.0.0", "license": "PolyForm-Noncommercial-1.0.0", "icon": ["icons/icon.ico"] }
+}

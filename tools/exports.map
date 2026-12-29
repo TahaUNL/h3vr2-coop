@@ -1,0 +1,10 @@
+/* Only the entry points of the mod loader are visible; everything else stays inside the library. */
+{
+  global:
+    setup;
+    load;
+    late_load;
+    unload;
+  local:
+    *;
+};

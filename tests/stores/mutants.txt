@@ -1,0 +1,23 @@
+# broken variant                  test that must fail with it
+he_draws_goods_of_his_own         Stores_WhoseGoodsStandThere
+the_host_opens_the_store_for_all  Stores_WhoseGoodsStandThere
+the_loan_is_written_down          Stores_WhoPaysAndWhatIsWrittenDown
+the_bit_comes_back                Stores_TheFieldIsLateOrNeverThere
+sold_and_not_written_down         Stores_WhoPaysAndWhatIsWrittenDown
+written_down_with_gaps            Stores_ABoxThatTheHostCannotShow
+the_list_ends_with_the_session    Stores_ABoxThatTheHostCannotShow
+a_dead_merchants_goods_are_kept   Stores_AMerchantDies
+nobody_mourns_the_merchant        Stores_AMerchantDies
+the_dead_of_all_is_mourned_late   Stores_AMerchantDies
+his_own_goods_stay_away           Stores_HerOwnComeBackWhenItIsOver
+goods_come_while_he_is_coming_back Stores_NothingComesWhileTheModTriesToGetBack
+the_shelves_are_still_full        Stores_HerOwnComeBackWhenItIsOver
+half_a_shelf_is_written_down      Stores_AStepThatFails
+earned_goods_are_forgotten        Stores_HerOwnComeBackWhenItIsOver
+paid_before_it_is_his             Stores_TwoScanTheSameBox
+parked_boxes_are_scanned          Stores_TheBeamIsForWhoBringsIt
+who_passes_by_pays                Stores_TheBeamIsForWhoBringsIt
+a_scan_outlives_its_store         Stores_OffAndOnAtHers
+what_he_buys_counts_for_his_own   Stores_WhatFindsNoPlaceIsNotLost
+what_falls_there_is_paid_for      Stores_WhatFallsOutOfAHandThatIsGone
+the_rest_stays_away               Stores_OffWhileHerGoodsComeOut

@@ -1,0 +1,6 @@
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[env]
+# Each test has a headset and a PC of its own, so they run beside each other. But not on all processors.
+RUST_TEST_THREADS = "4"

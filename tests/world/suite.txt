@@ -1,0 +1,17 @@
+# The core of the world feature over the real registry; the glue to the game (from the second stage on) is left out.
+src/base
+src/rep
+src/game/world/survey.cpp
+src/game/world/table.cpp
+src/game/world/messages.cpp
+src/game/world/props.cpp
+src/game/world/moved.cpp
+src/game/world/alarm.cpp
+src/game/world/beams.cpp
+src/game/world/airlock.cpp
+src/game/world/feed.cpp
+src/game/world/stock.cpp
+src/game/world/uploads.cpp
+src/game/world/vending.cpp
+src/game/world/core.cpp
+define COOP_RUNTIME_MUT=1

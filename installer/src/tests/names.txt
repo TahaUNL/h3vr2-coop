@@ -1,0 +1,476 @@
+// Names, and as the mod takes each of them: a tab stands between the two. The mod itself has said this (its clean_name, src/net/names.cpp), and nobody has written an answer
+// by hand. A new name comes in as a line with only the name in it; MOD_READS and MOD_SPEAKS let the mod answer to all of them once more: src/names.rs, like_the_mod_itself.
+// \u{...} is a character, and \x.. a byte of what is no UTF-8, as it can stand in a file.
+//
+// In a line with three columns every character that a rule could be about stands between the first and the second, one after the other, and the third is the SHA-256 of all
+// that the mod says to these names, each with a line end behind it.
+		032d1c584181bda08ddfad8ffb801d6731ad149a31263b3c16333e0596cc57ba
+a	b	ea74ff59419dc7c48265b7b5d0575f79edf9edde4bd76cacc5fbf1261220037b
+a 	b	b156ca2cf991e040db599fff44c066b6da7591213f393c372e2846058600bd44
+\u{628}	\u{628}	c9d4201a4a83918c5c054b5a866d4cc1600cfd877cba83bad21355a9d0732868
+\u{915}	\u{915}	6fc6ad0d8fde34400e91eb3f56df5c46a62739d0a4be089a88645e16336152ad
+\u{1820}	\u{1820}	b93ba175f67883dc50951caced5354eca96f1892e791fa6bc991b5b06653f726
+\u{1f680}	\u{1f680}	3afd8a69b169eff5635308ca96becdff5d7b1088d4e5b4ab4d32a817a4787ed9
+	\u{200c}\u{628}	6d94154ae8bf077f4939a5c202099516f956d8f38b812fb7cad27c9d50ec7abb
+\u{628}\u{200c}		6683a67eda293e48780fb3b94e9558d7a9f6b4df0ea3bb2929cb2660e50a1bb4
+	\u{200c}\u{915}	9457d8e9fcf0bc53e81adff2a46058e2430dbef135aac950402d3eab68a94b0e
+\u{915}\u{200c}		e79bca54beaed3c938196fb31b773ed7a2020b3e382420d1ecd9b05bbff53582
+	\u{200d}a	42cfca265ed42ec0892fd12384d3ff6ce65abaaab513c1751dc90be066b9cfe7
+	\u{200d}\u{1f680}	c3468111dcf8377c732dfe9cb4eb2da9f985e7e37e54b084941460ac99934f8e
+	\u{200d}\u{628}	595a401ba3d477dfd87bf85b1a45d421929f100ab939e6ec061fe8c7c552f051
+\u{1f680}\u{200d}		cff9b784896b56948df35aca0d78b69bf60847f9d4401c9474473cfc0d31b56d
+\u{628}\u{200d}		7eb142db177b30903d9b6a689a830bb3bfb70327fc24b16d270aecd99a17c1d0
+	\u{180e}\u{1820}	1d6a0ff1519fb298a017d59ed1315575e982a13bd86fee587d2f249479dd0794
+\u{1820}\u{180e}		a927c64d58d9fedf00679ae39a9c1e1851385d3361e337accdb465a55fd244d7
+	\u{fe0f}a	a48787670047f0f8929e4bace5920e7fa2a1cf288c9640675ee87ca96fc54c19
+	\u{fe0f}\u{20e3}	ff5ea3b38fa56818121a8072b89b31587d96e04c5a6ce7d929e0aac6ec893606
+1\u{fe0f}		fe6b359485790e0f6a99c1d6ead829ec7e6d7c50e170110f7e806cda1f9f3651
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaae		6726b1812b10394f7988b90ecff00e1c3a3f3409b77422e20c4b04c1e2cf8350
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1f680}\u{200d}		e97fb20620d27919d0e069d539d13cd7567e7074bd4f680d18308f1310e9e15d
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{915}\u{94d}		ea242e1aa2336e31cc61538f10d440ae178ae9f3bcfcfdc1197735da8d5c6663
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	\u{1f680}	1ff6e181a5e09eca37e40ab3f014bcd6577b228e1cbfd46fe1c3da88553e08ef
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	\u{301}	3ee9d7ccf609590daa6fa27d7007e04eb32d52cd71b47ceb406aa0e37396c416
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	\u{915}	11d2ce9405c6023385db41fb433f073d8206aa2854a03eebf3d7a440753e7c24
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	\u{200d}\u{1f680}	8013288b16275210c071469f71bd42d9ef479739b45b6f2be7ab92afa2d5834a
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	\u{1f1f7}	cffe1d34dd7719576349f6a3c13493aef4801ea43caf29496c7ce89222739a6d
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1f1f9}		b9f5013b63d7b0013811e63c351de2bca3313536d0499bcd1ae815bc3bb168ec
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1112}		64fca97321b17e88624acc78cc668810de887b931ec511f3354a8c6289fd1c02
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1161}		aec6fc4a1e54977eb1ee7cff64e05d562f236320c424f58304bb639c17d588fe
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	\u{1161}	3dcd7ad2434afab56ca8e914ccd561f51194b418c99d06b69d18a68e1a5c8c8c
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	\u{11ab}	c843dc4f57857d5f4710c8f645c9a244b416a85a333ec2714c0c8c07373302b0
+a\u{301}\u{301}\u{301}\u{301}	b	df7cf7970916fa6fac4d5c0369327f120072b440e33370348a0deed51198f11b
+a\u{301}\u{301}	\u{301}\u{301}\u{301}	b6fa159d99843eeb1185f52c89078056772ee97bfd45703045afbb67dea25b73
+\u{1f3f4}	\u{e007f}	7c48df859e02e1cae5c08a21270adb55085997f849f1d20445327b0871c0c8a4
+\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}	!	c9c8482c160509abe83d77a12555e84280e88bf96b4d561c42ba6d21b1b06edd
+\u{1f3f4}	\u{200d}\u{1f680}	be3461833adad2328b975a5f8ea391b36a5950c3a15b3ac9692c23e46176569d
+Ada	Ada
+I\u{15f}\u{131}l \u{c7}	I\u{15f}\u{131}l \u{c7}
+  Ada \u{9}  \u{dc} 	Ada \u{dc}
+\u{a0}Ada\u{3000}	Ada
+Ay\u{200b}\u{15f}e\u{feff}	Ay\u{15f}e
+\u{202e}adA	adA
+a\u{7}b\u{85}c\u{e0041}\u{1fffe}	abc
+a=b;c#d%,"\\n/	a=b;c#d%,"/n/
+\u{1f469}\u{200d}\u{1f680}	\u{1f469}\u{200d}\u{1f680}
+ \u{200b}\u{a}	
+   	
+\\	/
+#1	#1
+Ada #1	Ada #1
+C:\\new\\temp \\u003Cb>	C:/new/temp /u003Cb>
+Zo\u{eb} M\u{fc}ller	Zo\u{eb} M\u{fc}ller
+S\u{f8}ren \u{c6}r\u{f8}	S\u{f8}ren \u{c6}r\u{f8}
+\u{141}ukasz	\u{141}ukasz
+\u{218}tefan	\u{218}tefan
+\u{110}or\u{111}e	\u{110}or\u{111}e
+Nguy\u{1ec5}n Th\u{1ecb} \u{c1}nh	Nguy\u{1ec5}n Th\u{1ecb} \u{c1}nh
+Ne\u{302}\u{301}m	Ne\u{302}\u{301}m
+\u{1e9e}	\u{1e9e}
+\u{395}\u{3bb}\u{3ad}\u{3bd}\u{3b7}	\u{395}\u{3bb}\u{3ad}\u{3bd}\u{3b7}
+\u{395}\u{1f50}\u{3c1}\u{3c5}\u{3b4}\u{3af}\u{3ba}\u{3b7}	\u{395}\u{1f50}\u{3c1}\u{3c5}\u{3b4}\u{3af}\u{3ba}\u{3b7}
+\u{414}\u{43c}\u{438}\u{442}\u{440}\u{438}\u{439}	\u{414}\u{43c}\u{438}\u{442}\u{440}\u{438}\u{439}
+\u{490}\u{430}\u{43d}\u{43d}\u{430}	\u{490}\u{430}\u{43d}\u{43d}\u{430}
+\u{40b}\u{438}\u{440}\u{438}\u{45b}	\u{40b}\u{438}\u{440}\u{438}\u{45b}
+\u{540}\u{561}\u{575}\u{56f}	\u{540}\u{561}\u{575}\u{56f}
+\u{10d2}\u{10d8}\u{10dd}\u{10e0}\u{10d2}\u{10d8}	\u{10d2}\u{10d8}\u{10dd}\u{10e0}\u{10d2}\u{10d8}
+\u{1c92}\u{1c98}\u{1c9d}\u{1ca0}\u{1c92}\u{1c98}	\u{1c92}\u{1c98}\u{1c9d}\u{1ca0}\u{1c92}\u{1c98}
+\u{5e9}\u{5dc}\u{5de}\u{5d4}	\u{5e9}\u{5dc}\u{5de}\u{5d4}
+\u{5e9}\u{5b0}\u{5c1}\u{5dc}\u{5b9}\u{5de}\u{5b9}\u{5d4}	\u{5e9}\u{5b0}\u{5c1}\u{5dc}\u{5b9}\u{5de}\u{5b9}\u{5d4}
+\u{5d9}\u{5e9}\u{5e8}\u{5d0}\u{5dc} "\u{5d1}\u{5df}"	\u{5d9}\u{5e9}\u{5e8}\u{5d0}\u{5dc} "\u{5d1}\u{5df}"
+\u{645}\u{62d}\u{645}\u{62f}	\u{645}\u{62d}\u{645}\u{62f}
+\u{645}\u{64f}\u{62d}\u{64e}\u{645}\u{64e}\u{651}\u{62f}	\u{645}\u{64f}\u{62d}\u{64e}\u{645}\u{64e}\u{651}\u{62f}
+\u{645}\u{6cc}\u{200c}\u{62e}\u{648}\u{627}\u{647}\u{645}	\u{645}\u{6cc}\u{200c}\u{62e}\u{648}\u{627}\u{647}\u{645}
+\u{639}\u{644}\u{6cc}\u{200c}\u{631}\u{636}\u{627}	\u{639}\u{644}\u{6cc}\u{200c}\u{631}\u{636}\u{627}
+\u{639}\u{628}\u{62f}\u{627}\u{644}\u{644}\u{647}	\u{639}\u{628}\u{62f}\u{627}\u{644}\u{644}\u{647}
+\u{628}\u{633}\u{645}-\u{627}\u{644}\u{644}\u{647}	\u{628}\u{633}\u{645}-\u{627}\u{644}\u{644}\u{647}
+\u{67e}\u{631}\u{6cc}\u{633}\u{627}	\u{67e}\u{631}\u{6cc}\u{633}\u{627}
+\u{627}\u{64f}\u{631}\u{62f}\u{648} \u{646}\u{627}\u{645}	\u{627}\u{64f}\u{631}\u{62f}\u{648} \u{646}\u{627}\u{645}
+\u{72b}\u{720}\u{721}\u{710}	\u{72b}\u{720}\u{721}\u{710}
+\u{7d2}\u{7de}\u{7cf}	\u{7d2}\u{7de}\u{7cf}
+\u{78b}\u{7a8}\u{788}\u{7ac}\u{780}\u{7a8}	\u{78b}\u{7a8}\u{788}\u{7ac}\u{780}\u{7a8}
+\u{647}\u{200d}	\u{647}
+\u{200d}\u{647}\u{200d}\u{647}	\u{647}\u{200d}\u{647}
+\u{906}\u{936}\u{93e}	\u{906}\u{936}\u{93e}
+\u{915}\u{94d}\u{937}	\u{915}\u{94d}\u{937}
+\u{915}\u{94d}\u{200d}\u{937}	\u{915}\u{94d}\u{200d}\u{937}
+\u{915}\u{94d}\u{200c}\u{937}	\u{915}\u{94d}\u{200c}\u{937}
+\u{916}\u{93c}\u{94d}\u{930}\u{93f}\u{938}\u{94d}\u{924}\u{940}	\u{916}\u{93c}\u{94d}\u{930}\u{93f}\u{938}\u{94d}\u{924}\u{940}
+\u{930}\u{941}\u{200d}\u{915}	\u{930}\u{941}\u{200d}\u{915}
+\u{985}\u{9a8}\u{9bf}\u{9b0}\u{9cd}\u{9ac}\u{9be}\u{9a3}	\u{985}\u{9a8}\u{9bf}\u{9b0}\u{9cd}\u{9ac}\u{9be}\u{9a3}
+\u{9b0}\u{200d}\u{9cd}\u{9af}\u{9be}\u{9ac}	\u{9b0}\u{200d}\u{9cd}\u{9af}\u{9be}\u{9ac}
+\u{a17}\u{a41}\u{a30}\u{a2a}\u{a4d}\u{a30}\u{a40}\u{a24}	\u{a17}\u{a41}\u{a30}\u{a2a}\u{a4d}\u{a30}\u{a40}\u{a24}
+\u{aa8}\u{ab0}\u{ac7}\u{aa8}\u{acd}\u{aa6}\u{acd}\u{ab0}	\u{aa8}\u{ab0}\u{ac7}\u{aa8}\u{acd}\u{aa6}\u{acd}\u{ab0}
+\u{b13}\u{b21}\u{b3c}\u{b3f}\u{b06}	\u{b13}\u{b21}\u{b3c}\u{b3f}\u{b06}
+\u{ba4}\u{bae}\u{bbf}\u{bb4}\u{bcd}\u{b9a}\u{bcd}\u{b9a}\u{bc6}\u{bb2}\u{bcd}\u{bb5}\u{ba9}\u{bcd}	\u{ba4}\u{bae}\u{bbf}\u{bb4}\u{bcd}\u{b9a}\u{bcd}\u{b9a}\u{bc6}\u{bb2}\u{bcd}\u{bb5}\u{ba9}\u{bcd}
+\u{c36}\u{c4d}\u{c30}\u{c40}\u{c28}\u{c3f}\u{c35}\u{c3e}\u{c38}\u{c4d}	\u{c36}\u{c4d}\u{c30}\u{c40}\u{c28}\u{c3f}\u{c35}\u{c3e}\u{c38}\u{c4d}
+\u{c95}\u{ca8}\u{ccd}\u{ca8}\u{ca1}	\u{c95}\u{ca8}\u{ccd}\u{ca8}\u{ca1}
+\u{d28}\u{d4d}\u{200d}	\u{d28}\u{d4d}\u{200d}
+\u{d2e}\u{d32}\u{d2f}\u{d3e}\u{d33}\u{d02}	\u{d2e}\u{d32}\u{d2f}\u{d3e}\u{d33}\u{d02}
+\u{db4}\u{dca}\u{200d}\u{dbb}\u{dc3}\u{dcf}\u{daf}\u{dca}	\u{db4}\u{dca}\u{200d}\u{dbb}\u{dc3}\u{dcf}\u{daf}\u{dca}
+\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}	\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}
+\u{d9a}\u{dca}\u{200c}\u{dc2}	\u{d9a}\u{dca}\u{200c}\u{dc2}
+\u{e17}\u{e35}\u{e48}\u{e19}\u{e49}\u{e33}	\u{e17}\u{e35}\u{e48}\u{e19}\u{e49}\u{e33}
+\u{e19}\u{e49}\u{e33}\u{e1c}\u{e36}\u{e49}\u{e07}	\u{e19}\u{e49}\u{e33}\u{e1c}\u{e36}\u{e49}\u{e07}
+\u{eab}\u{ebc}\u{ec9}\u{eb2}	\u{eab}\u{ebc}\u{ec9}\u{eb2}
+\u{e99}\u{ec9}\u{eb3}	\u{e99}\u{ec9}\u{eb3}
+\u{101c}\u{103e}\u{102d}\u{102f}\u{1004}\u{1037}\u{103a}	\u{101c}\u{103e}\u{102d}\u{102f}\u{1004}\u{1037}\u{103a}
+\u{1000}\u{103b}\u{1031}\u{102c}\u{103a}	\u{1000}\u{103b}\u{1031}\u{102c}\u{103a}
+\u{1781}\u{17d2}\u{1798}\u{17c2}\u{179a}	\u{1781}\u{17d2}\u{1798}\u{17c2}\u{179a}
+\u{179f}\u{17d2}\u{179a}\u{17b8}\u{1793}\u{17b6}\u{1784}	\u{179f}\u{17d2}\u{179a}\u{17b8}\u{1793}\u{17b6}\u{1784}
+\u{f56}\u{f40}\u{fb2}\u{f0b}\u{f64}\u{f72}\u{f66}	\u{f56}\u{f40}\u{fb2}\u{f0b}\u{f64}\u{f72}\u{f66}
+\u{12a0}\u{1260}\u{1260}	\u{12a0}\u{1260}\u{1260}
+\u{182e}\u{1823}\u{1829}\u{182d}\u{1823}\u{182f}	\u{182e}\u{1823}\u{1829}\u{182d}\u{1823}\u{182f}
+\u{1830}\u{1820}\u{1837}\u{180e}\u{1820}	\u{1830}\u{1820}\u{1837}\u{180e}\u{1820}
+\u{1830}\u{1820}\u{180b}\u{180e}\u{1820}	\u{1830}\u{1820}\u{180b}\u{180e}\u{1820}
+\u{1828}\u{200d}\u{1820}	\u{1828}\u{200d}\u{1820}
+\u{1828}\u{180b}\u{1820}	\u{1828}\u{180b}\u{1820}
+\u{5f20}\u{4f1f}	\u{5f20}\u{4f1f}
+\u{5f35}\u{5049}	\u{5f35}\u{5049}
+\u{3055}\u{304f}\u{3089}	\u{3055}\u{304f}\u{3089}
+\u{30b5}\u{30af}\u{30e9}	\u{30b5}\u{30af}\u{30e9}
+\u{304c}	\u{304c}
+\u{304b}\u{3099}	\u{304b}\u{3099}
+\u{ff8a}\u{ff9d}\u{ff76}\u{ff78}	\u{ff8a}\u{ff9d}\u{ff76}\u{ff78}
+\u{ae40}\u{bbfc}\u{c900}	\u{ae40}\u{bbfc}\u{c900}
+\u{1100}\u{1175}\u{11b7}	\u{1100}\u{1175}\u{11b7}
+\u{1112}\u{1161}\u{11ab}\u{1100}\u{1173}\u{11af}	\u{1112}\u{1161}\u{11ab}\u{1100}\u{1173}\u{11af}
+\u{115f}\u{1161}	\u{1161}
+\u{3164}	
+\u{ffa0}a	a
+\u{ff21}\u{ff44}\u{ff41}\u{3000}\u{ff22}\u{ff4f}\u{ff42}	\u{ff21}\u{ff44}\u{ff41} \u{ff22}\u{ff4f}\u{ff42}
+\u{1f980}	\u{1f980}
+\u{1f980} Ada \u{1f980}	\u{1f980} Ada \u{1f980}
+\u{2764}\u{fe0f}	\u{2764}\u{fe0f}
+\u{2764}	\u{2764}
+\u{2764}\u{fe0e}	\u{2764}
+Ada \u{2764}\u{fe0f}	Ada \u{2764}\u{fe0f}
+\u{2764}\u{fe0f}\u{200d}\u{1f525}	\u{2764}\u{fe0f}\u{200d}\u{1f525}
+\u{1f469}\u{1f3fd}\u{200d}\u{1f680}	\u{1f469}\u{1f3fd}\u{200d}\u{1f680}
+\u{1f44d}\u{1f3ff}	\u{1f44d}\u{1f3ff}
+a\u{1f3ff}	a\u{1f3ff}
+\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}
+\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466} \u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466} \u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}
+\u{1f3f3}\u{fe0f}\u{200d}\u{1f308}	\u{1f3f3}\u{fe0f}\u{200d}\u{1f308}
+\u{1f3f4}\u{200d}\u{2620}\u{fe0f}	\u{1f3f4}\u{200d}\u{2620}\u{fe0f}
+\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}	\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}
+Ada \u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}!	Ada \u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}!
+\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}	\u{1f3f4}
+\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}a	\u{1f3f4}a
+\u{1f3f4}\u{e007f}	\u{1f3f4}
+\u{1f3f4}\u{e0061}\u{e0061}\u{e0061}\u{e0061}\u{e0061}\u{e0061}\u{e007f}	\u{1f3f4}\u{e0061}\u{e0061}\u{e0061}\u{e0061}\u{e0061}\u{e0061}\u{e007f}
+\u{1f3f4}\u{e0061}\u{e0061}\u{e0061}\u{e0061}\u{e0061}\u{e0061}\u{e0061}\u{e007f}	\u{1f3f4}
+\u{1f1f9}\u{1f1f7}	\u{1f1f9}\u{1f1f7}
+\u{1f1f9}\u{1f1f7}\u{1f1e7}\u{1f1f7}	\u{1f1f9}\u{1f1f7}\u{1f1e7}\u{1f1f7}
+\u{1f1f9}	\u{1f1f9}
+a\u{1f1f9}\u{1f1f7}\u{1f1e7}	a\u{1f1f9}\u{1f1f7}\u{1f1e7}
+1\u{fe0f}\u{20e3}	1\u{fe0f}\u{20e3}
+#\u{fe0f}\u{20e3}	#\u{fe0f}\u{20e3}
+*\u{fe0f}\u{20e3} x	*\u{fe0f}\u{20e3} x
+a\u{fe0f}\u{20e3}	a\u{20e3}
+1\u{20e3}	1\u{20e3}
+\u{a9}\u{fe0f}	\u{a9}\u{fe0f}
+\u{2122}\u{fe0f}	\u{2122}\u{fe0f}
+a\u{fe0f}	a
+\u{1f469}\u{200d}	\u{1f469}
+\u{1f469}\u{200d}a	\u{1f469}a
+\u{200d}\u{1f469}	\u{1f469}
+\u{1f469}\u{200d} \u{200d}\u{1f469}	\u{1f469} \u{1f469}
+\u{1f469} \u{200d}\u{1f469}	\u{1f469} \u{1f469}
+a\u{200d}b	ab
+a\u{200c}b	ab
+\u{628}\u{200c} a	\u{628} a
+\u{628}\u{200c}\u{61c}\u{628}	\u{628}\u{628}
+\u{628}\u{200d}\u{61c}x	\u{628}x
+\u{628}\u{200c}\u{61c}x	\u{628}x
+\u{628}\u{200c}\u{61c}a	\u{628}a
+\u{628}\u{61c}\u{200c}\u{628}	\u{628}\u{200c}\u{628}
+\u{628}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}	\u{628}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}
+\u{628}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}a	\u{628}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}a
+\u{628}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}a	\u{628}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}a
+\u{628}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{628}	\u{628}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{628}
+\u{628}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64f}\u{628}	\u{628}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{200c}\u{64e}\u{628}
+\u{e19}\u{e49}\u{301}\u{200c}\u{e49}\u{301}\u{200c}\u{e49}\u{301}\u{200c}\u{e49}\u{301}\u{200c}	\u{e19}\u{e49}\u{301}\u{e49}\u{301}
+\u{915}\u{94d}\u{200d}\u{94d}\u{200d}\u{94d}\u{200d}\u{94d}\u{200d}\u{94d}\u{200d}\u{94d}\u{200d}\u{937}	\u{915}\u{94d}\u{200d}\u{94d}\u{200d}\u{94d}\u{200d}\u{94d}\u{937}
+\u{915}\u{200c}\u{200d}	\u{915}\u{200d}
+\u{915}\u{200d}x	\u{915}\u{200d}x
+\u{915}\u{200d}\u{200d}	\u{915}\u{200d}
+\u{915}\u{200c}\u{200b}\u{915}	\u{915}\u{915}
+a\u{301}\u{301}\u{301}\u{301}	a\u{301}\u{301}\u{301}\u{301}
+a\u{301}\u{301}\u{301}\u{301}\u{301}	a\u{301}\u{301}\u{301}\u{301}
+a\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}	a\u{301}\u{301}\u{301}\u{301}
+\u{301}\u{301}\u{301}\u{301}\u{301}	\u{301}\u{301}\u{301}\u{301}
+a\u{301}\u{301}\u{301}\u{301}\u{200b}\u{301}b	a\u{301}\u{301}\u{301}\u{301}b
+\u{628}\u{651}\u{651}\u{651}\u{651}\u{200d}\u{651}x	\u{628}\u{651}\u{651}\u{651}\u{651}x
+\u{e19}\u{e49}\u{301}\u{e49}\u{301}\u{e49}\u{301}\u{e49}\u{301}	\u{e19}\u{e49}\u{301}\u{e49}\u{301}
+a\u{20dd}\u{20dd}\u{20dd}\u{20dd}\u{20dd}	a\u{20dd}\u{20dd}\u{20dd}\u{20dd}
+a\u{fe20}\u{fe20}\u{fe20}\u{fe20}\u{fe20}	a\u{fe20}\u{fe20}\u{fe20}\u{fe20}
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa yz	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{200b}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1f1e7}\u{1f1f7}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1f1e7}\u{1f1f7}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1f1e7}\u{1f1f7}
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}	aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaa\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}	aaaaaaaaaaaaaaaaaaaaaaaaa\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaae\u{302}\u{301}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaae\u{302}e\u{301}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaae\u{302}
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaae\u{301}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}	aaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaa\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}	aaaaaaaaaaaaaaaaaaaaaaaaa\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1f980}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1f980}
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{301}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{915}\u{94d}\u{915}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{915}\u{94d}\u{915}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{915}\u{94d}\u{915}
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{915}\u{200d}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{915}\u{200d}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{915}\u{200d}
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{e19}\u{e33}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{e19}\u{e33}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{e19}\u{e33}
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1112}\u{1161}\u{11ab}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1\u{fe0f}\u{20e3}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaa1\u{fe0f}\u{20e3}	aaaaaaaaaaaaaaaaaaaaaaaaaaaaa1\u{fe0f}\u{20e3}
+\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}	\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}
+\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}	\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}\u{1f980}
+\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}	\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}
+\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}	\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}\u{15f}
+\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}	\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}\u{5f20}
+\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}	\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}\u{200d}\u{1f469}
+\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f468}\u{200d}\u{1f469}
+\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}	\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}\u{915}\u{94d}
+a \u{200b} b	a b
+a\u{2028}\u{2029}b	a b
+a\u{3000}\u{3000}b	a b
+\u{fffd}	\u{fffd}
+\u{fffe}	
+a\u{ffff}b	ab
+\u{e000}\u{f8ff}	\u{e000}\u{f8ff}
+\u{10ffff}	
+\u{10fffd}	\u{10fffd}
+\u{2068}a\u{2069}	a
+\u{61c}\u{628}	\u{628}
+\u{628}\u{61c}\u{628}	\u{628}\u{628}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{15e}\u{651}\u{651}\u{651}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxx#\u{5f20}\u{9b0}\u{200d}\\	xxxxxxxxxxxxxxxxxxxxxxxxxx#\u{5f20}\u{9b0}\u{200d}/
+e\u{302}\u{628}\u{651}\u{64e}\u{a0}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}    	e\u{302}\u{628}\u{651}\u{64e} \u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{94d}\u{94d}\u{2068} 	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{94d}\u{94d}
+\u{5e9}\u{5c1}\u{5b8}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{e19}\u{e49}\u{628}\u{651}\u{64e}	\u{5e9}\u{5c1}\u{5b8}\u{94d}\u{94d}\u{e19}\u{e49}\u{628}\u{651}\u{64e}
+\u{a9}\u{fe0f}#\u{301}\u{301}	\u{a9}\u{fe0f}#\u{301}\u{301}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{2764}\u{2764}\u{fe0f}e\u{302}\u{301}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{2764}
+\u{2068}\u{d55c}#	\u{d55c}#
+\u{a9}\u{fe0f}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}	\u{a9}\u{fe0f}\u{94d}\u{94d}\u{94d}\u{94d}
+\u{2764}\u{fe0f}\u{200d}\u{1f525}1\u{fe0f}\u{20e3}\u{17a1}\u{17d2}\u{1780}\u{5f20}\u{a0}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}	\u{2764}\u{fe0f}\u{200d}\u{1f525}1\u{fe0f}\u{20e3}\u{17a1}\u{17d2}\u{1780}\u{5f20} \u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\\u{9b0}\u{200d}\u{9cd}\u{9af}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/
+\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{651}\u{651}\u{651}\u{651}\u{651}\u{651}\u{628}\u{651}\u{64e}\u{a9}\u{fe0f}	\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{651}\u{651}\u{651}\u{651}\u{628}\u{651}\u{64e}\u{a9}\u{fe0f}
+\u{94d}\u{94d}\u{94d}\u{94d}\u{e19}\u{e49}\u{e33}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{5f20}\u{5e9}\u{5c1}\u{5b8}	\u{94d}\u{94d}\u{94d}\u{94d}\u{e19}\u{e49}\u{e33}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{94d}\u{94d}\u{94d}\u{94d}\u{5f20}\u{5e9}\u{5c1}\u{5b8}
+\u{a9}\u{fe0f}    \u{628}\u{200d}\u{5f20}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{5e9}\u{5c1}\u{5b8}	\u{a9}\u{fe0f} \u{628}\u{5f20}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{5e9}\u{5c1}\u{5b8}
+\u{feff}a\u{1f1f9}\u{1f1f7}1\u{fe0f}\u{20e3}	a\u{1f1f9}\u{1f1f7}1\u{fe0f}\u{20e3}
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}    \u{9b0}\u{200d}\u{9cd}\u{9af}\u{e19}#	xxxxxxxxxxxxxxxxxxxxxxxxxx \u{9b0}\u{200d}\u{9cd}\u{9af}\u{e19}
+\u{9b0}\u{200d}\u{9cd}\u{9af}  	\u{9b0}\u{200d}\u{9cd}\u{9af}
+\u{1f1f9}\u{1f1f7}\u{1112}\u{1161}\u{11ab}\u{645}\u{6cc}\u{200c}\u{62e}\u{648}	\u{1f1f9}\u{1f1f7}\u{1112}\u{1161}\u{11ab}\u{645}\u{6cc}\u{200c}\u{62e}\u{648}
+\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}\u{94d}\u{94d}\u{94d}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{d55c}	\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}\u{94d}\u{94d}\u{94d}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{d55c}
+     \u{628}\u{651}\u{64e}	\u{628}\u{651}\u{64e}
+\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}#\u{15e}\u{a9}\u{fe0f}	#\u{15e}\u{a9}\u{fe0f}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{9b0}\u{200d}\u{9cd}\u{9af}\u{2068} \u{651}\u{651}\u{651}\u{651}\u{651}\u{651}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{915}\u{94d}\u{200d}\u{937}\u{628}\u{651}\u{64e}\u{915}\u{94d}\u{200d}\u{937}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{645}\u{6cc}\u{200c}\u{62e}\u{648}\u{1f1f9}\u{1f1f7}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{d55c}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{301}\u{301}	\u{645}\u{6cc}\u{200c}\u{62e}\u{648}\u{1f1f9}\u{1f1f7}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{d55c}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{301}\u{301}
+\u{5f20}#a	\u{5f20}#a
+\u{9b0}\u{200d}\u{9cd}\u{9af}\u{d55c}\u{200d}	\u{9b0}\u{200d}\u{9cd}\u{9af}\u{d55c}
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{182a}\u{180b}\u{1820}\\	xxxxxxxxxxxxxxxxxxxxxxxxxx\u{182a}\u{180b}\u{1820}/
+\u{5e9}\u{5c1}\u{5b8}\u{5e9}\u{5c1}\u{5b8}   \u{a9}\u{fe0f}\u{5e9}	\u{5e9}\u{5c1}\u{5b8}\u{5e9}\u{5c1}\u{5b8} \u{a9}\u{fe0f}\u{5e9}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{628}\u{651}\u{64e}     \u{131}\u{915}\u{94d}\u{200d}\u{937}\u{200d}\u{200d}\u{200d}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{2068}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}	\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}
+\u{e19}\u{e49}\u{e33}9\u{628}\u{200d}\u{17a1}\u{17d2}\u{1780}\u{1112}\u{1161}\u{11ab}Z	\u{e19}\u{e49}\u{e33}9\u{628}\u{17a1}\u{17d2}\u{1780}\u{1112}\u{1161}\u{11ab}Z
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{94d}Z\\\u{915}\u{94d}\u{200d}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{94d}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1\u{fe0f}\u{20e3}\u{628}\u{651}#	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{1112}\u{1161}\u{11ab}\u{200b}\u{1f468}\u{200d}\u{1f469}\u{1f469}\u{1f3fd}\u{200d}\u{1f680}	\u{1112}\u{1161}\u{11ab}\u{1f468}\u{200d}\u{1f469}\u{1f469}\u{1f3fd}\u{200d}\u{1f680}
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}\\\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}Z\u{200d}\u{200d}\u{200d}\u{200d}a	xxxxxxxxxxxxxxxxxxxxxxxxxx\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}/
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f1f9}\u{1f1f7}\u{dc1}\u{301}\u{301}	xxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f1f9}\u{1f1f7}\u{dc1}\u{301}\u{301}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{94d}\u{94d}#	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{15e}\u{651}\u{651} \u{9b0}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{15e}\u{651}\u{651}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{d55c}\u{d55c}\u{1112}\u{1161}\u{11ab}\u{1112}\u{1161}\u{11ab}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{d55c}
+\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{651}\u{651}\u{1112}\u{1161}	\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{651}\u{651}\u{1112}\u{1161}
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{a0}\\\u{301}\u{301}\u{301}\u{301}\u{301}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{628}\u{200d}	xxxxxxxxxxxxxxxxxxxxxxxxxx /\u{301}\u{301}\u{301}\u{301}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{a0}\u{915}\u{94d}\u{200d}\u{937}#\u{d55c}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{1f468}\u{200d}\u{200d}\u{200d}     \u{94d}\u{94d}\u{94d}\u{94d}	\u{1f468} \u{94d}\u{94d}\u{94d}\u{94d}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f1f9}\u{1f1f7}\u{301}\u{301}\u{301}\u{301}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{200b}\u{17a1}\u{17d2}\u{1780}\u{2068}\u{dc1}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{d55c}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{2068}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}\\\u{628}\u{651}\u{64e}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{628}\u{651}\u{64e}	\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}/\u{628}\u{651}\u{64e}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{628}\u{651}\u{64e}
+\u{a9}\u{fe0f}\\\u{651}\u{651}\u{651}\u{651}\u{651}\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{17a1}\u{17d2}\u{1780}	\u{a9}\u{fe0f}/\u{651}\u{651}\u{651}\u{651}\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{17a1}\u{17d2}\u{1780}
+\u{5e9}\u{5c1}\u{5b8}\u{628}\u{200d}\u{915}\u{94d}\u{200d}\u{937}	\u{5e9}\u{5c1}\u{5b8}\u{628}\u{915}\u{94d}\u{200d}\u{937}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{5f20}\u{651}\u{651}\u{651}\u{651}\u{651}\u{651}\u{1112}\u{1161}\u{11ab}9\u{200b}\u{628}\u{651}\u{64e}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{200b}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{2068}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{feff}	\u{9b0}\u{200d}\u{9cd}\u{9af}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}
+\u{feff}\u{15e}\u{94d}\u{915}\u{94d}\u{d55c}\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}	\u{15e}\u{94d}\u{915}\u{94d}\u{d55c}\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}
+\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}1\u{fe0f}\u{20e3}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}	\u{301}\u{301}\u{301}\u{301}1\u{fe0f}\u{20e3}\u{94d}\u{94d}\u{94d}
+\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{1f469}\u{1f3fd}\u{200d}	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{1f469}\u{1f3fd}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{131}e\u{302}\u{301}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{131}
+\u{5e9}\u{1f1f9}\u{645}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{feff} 	\u{5e9}\u{1f1f9}\u{645}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}\u{d55c}9\u{131}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{d55c}9\u{131}
+\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{feff}\u{15e}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{feff}\u{17a1}\u{17d2}\u{1780}	\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{15e}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{17a1}\u{17d2}\u{1780}
+\u{e19}\u{e49}\u{e33}#\\	\u{e19}\u{e49}\u{e33}#/
+\u{200d}\u{94d}\u{182a}#\u{94d}\u{94d}\u{94d}\u{94d}	\u{94d}\u{182a}#\u{94d}\u{94d}\u{94d}\u{94d}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{915}\u{94d}\u{200d}\u{937}\u{628}\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{94d}\u{94d}\u{94d}1\u{fe0f}\u{20e3}\u{94d}\u{94d}\u{94d}\u{131}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{94d}\u{94d}\u{94d}
+\u{e19}\u{e49}\u{e33}\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{301}\u{301}\u{301}\u{301}\u{301}\u{301}	\u{e19}\u{e49}\u{e33}\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{301}\u{301}\u{301}\u{301}
+\u{5f20}\u{15e}	\u{5f20}\u{15e}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{915}\u{94d}\u{200d}\u{937}\u{9b0}\u{200d}\u{15e} \u{17a1}\u{17d2}\u{1780}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{a9}\u{fe0f}\u{915}\u{94d}\u{628}\u{200d}\u{5f20}\u{9b0}\u{200d}\u{9cd}1\u{fe0f}\u{20e3}	\u{a9}\u{fe0f}\u{915}\u{94d}\u{628}\u{5f20}\u{9b0}\u{200d}\u{9cd}1\u{fe0f}\u{20e3}
+\u{1112}\u{1161}\u{11ab}e\u{302}\u{301}	\u{1112}\u{1161}\u{11ab}e\u{302}\u{301}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{15e}\u{a9}\u{fe0f}\u{5e9}\u{5c1}\u{5b8}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{15e}\u{a9}\u{fe0f}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\\u{628}\u{200d}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/
+\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}e\u{302}\u{301}\u{628}\u{200d}\u{200b}	\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}e\u{302}\u{301}\u{628}
+\u{628}\u{200d} 9\u{628}\u{200d}	\u{628} 9\u{628}
+\u{1f1f9}\u{1f1f7}\u{628}\u{915}a	\u{1f1f9}\u{1f1f7}\u{628}\u{915}a
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{645}\u{6cc}\u{200c}\u{62e}\u{648}\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{1f1f9}\u{1f1f7}\u{200b}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{645}\u{6cc}
+\u{131}\u{2068}\u{17a1}\u{17d2}\u{1780}	\u{131}\u{17a1}\u{17d2}\u{1780}
+\u{301}\u{301}\u{301}\u{301}e\u{302}\u{301}\u{d55c}1\u{fe0f}\u{20e3}\u{feff}	\u{301}\u{301}\u{301}\u{301}e\u{302}\u{301}\u{d55c}1\u{fe0f}\u{20e3}
+\u{d55c}#\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}\u{651}\u{651}\u{651}\u{651}\u{651}\u{200b}	\u{d55c}#\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}\u{651}\u{651}\u{651}
+\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{301}\u{200d}\u{200d}\u{200d}\u{200d}	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{301}
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{d55c}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{628}\u{628}\u{651}\u{64e}	xxxxxxxxxxxxxxxxxxxxxxxxxx\u{d55c}\u{94d}\u{94d}\u{94d}\u{94d}\u{628}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx#\u{200d}\u{200d}\u{200b}\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx#
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{628}\u{200d}  \\\u{d55c}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{628}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}#\\\u{628}\u{651}\u{64e}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxZ\u{e19}\u{e49}\u{e33}\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}\u{e19}\u{e49}\u{e33}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f} 	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxZ
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f468}\u{628}\u{200d}9\u{131}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f468}\u{628}9
+\u{651}\u{651}\u{651}\u{651}\u{651}\u{651}#\u{915}\u{94d}\u{200d}\u{937}\u{628}\u{200d}\u{1f1f9}\u{1f1f7}\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}	\u{651}\u{651}\u{651}\u{651}#\u{915}\u{94d}\u{200d}\u{937}\u{628}\u{1f1f9}\u{1f1f7}\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{17a1}\u{17d2}\u{1780}\u{2068}\u{651}\u{651}\u{651}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{17a1}\u{17d2}\u{1780}e\u{302}\u{301}\u{a9}\u{fe0f}\u{1f1f9}\u{5f20}\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{17a1}\u{17d2}\u{1780}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{645}\u{6cc}\u{200c}\u{62e}\u{648}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxZ\u{9b0}\u{200d}\u{9cd}\u{9af}\\\u{628}\u{651}\u{64e}\u{feff}\u{628}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxZ
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{200d}\u{131}9#\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{131}
+\u{645}\u{6cc}\u{200c}\u{62e}\u{648}a\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}e\u{302}\u{301}\u{2764}\u{fe0f}\u{200d}\u{1f525}	\u{645}\u{6cc}\u{200c}\u{62e}\u{648}a\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}e\u{302}\u{301}\u{2764}\u{fe0f}\u{200d}\u{1f525}
+1\u{fe0f}\u{20e3}\u{1f3f4}\u{e0067}	1\u{fe0f}\u{20e3}\u{1f3f4}
+      #\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{301}\u{301}\u{301}\u{301}	#\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{301}\u{301}\u{301}\u{301}
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{182a}\u{131}\u{200d}	xxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{182a}\u{131}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{feff}\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{1112}\u{1161}\u{11ab}\u{15e}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx9\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{628}\u{200d}\u{1f1f9}\u{1f1f7}\u{feff}\u{94d}\u{94d}\u{94d}\u{94d}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx9
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{5f20}\u{a9}\u{fe0f}a\u{94d}\u{651}\u{651}\u{651}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{5f20}\u{a9}\u{fe0f}
+\u{15e}9\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{301}\u{a0}	\u{15e}9\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{301}
+\u{feff}\u{17a1}\u{17d2}\u{a0}\u{1112}\u{1161}\u{11ab}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{15e}	\u{17a1}\u{17d2} \u{1112}\u{1161}\u{11ab}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{15e}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{1f1f9}\u{1f1f7}\u{301}\u{301}\u{301}\u{301}\u{301}\u{d55c}Z	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{feff}\u{2764}1\u{fe0f}\u{20e3}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{628}\u{200d}\u{651}\u{651}\u{651}\u{651}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{2764}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f468}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{feff}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f468}
+\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{131}\u{628}\u{651}\u{64e}\u{301}\u{301}	\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{131}\u{628}\u{651}\u{64e}\u{301}\u{301}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{651}\u{651}\u{651}\u{feff}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{182a}\u{180b}\u{1820}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{651}\u{651}\u{651}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{a9}\u{fe0f} \u{2764}\u{fe0f}\u{200d}\u{1f525}   	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{1112}\u{1161}\u{11ab}\u{a0}	\u{1112}\u{1161}\u{11ab}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f1f9}\u{1f1f7}a\u{2764}\u{fe0f}\u{200d}\u{1f525}\\	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f1f9}\u{1f1f7}a
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{15e}a\u{e19}\u{e49}\u{131}	xxxxxxxxxxxxxxxxxxxxxxxxxx\u{15e}a\u{e19}\u{e49}\u{131}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}\u{17a1}\u{17d2}\u{1780}\\\u{651}\u{651}\u{651}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{645}\u{6cc}\u{200c}\u{d55c}\u{1112}\u{1161}\u{11ab}	xxxxxxxxxxxxxxxxxxxxxxxxxx\u{645}\u{6cc}\u{d55c}\u{1112}\u{1161}\u{11ab}
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{dc1}\u{dca}\u{5f20}\u{915}\u{94d}\u{200d}\u{937}Ze\u{302}\u{301}    	xxxxxxxxxxxxxxxxxxxxxxxxxx\u{dc1}\u{dca}\u{5f20}
+\u{628}\u{200d}\u{a9}\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}e\u{302}\u{301}	\u{628}\u{a9}\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}e\u{302}\u{301}
+e\u{302}\u{301}\u{301}\u{301}	e\u{302}\u{301}\u{301}\u{301}
+a\u{d55c}\u{651}	a\u{d55c}\u{651}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}\u{200d}\u{200d}\u{200d}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{628}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{628}\u{200d}	\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{628}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{628}
+\u{a9}\u{fe0f}\u{651}\u{651}\u{651}\u{651}\u{e19}\u{e49}\u{e33}	\u{a9}\u{fe0f}\u{651}\u{651}\u{651}\u{651}\u{e19}\u{e49}\u{e33}
+ \u{17a1}\u{17d2}\u{a0}1\u{fe0f}\u{20e3}	\u{17a1}\u{17d2} 1\u{fe0f}\u{20e3}
+\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{651}\u{651}	\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{651}\u{651}
+\u{2068}\u{131}9	\u{131}9
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{651}\u{1f1f9}\u{1f1f7}Z\u{200d}\u{200d}\u{200d}\u{5e9}\u{5c1}\u{5b8}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{651}
+ 1\u{fe0f}\u{20e3}\u{2068}	1\u{fe0f}\u{20e3}
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{5e9}\u{5c1}\u{5b8}\u{1112}\u{1161}\u{11ab}	xxxxxxxxxxxxxxxxxxxxxxxxxx\u{5e9}\u{5c1}\u{5b8}\u{1112}\u{1161}\u{11ab}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{628}\u{200d}\u{200b}\u{a0}\u{d55c}\u{628}\u{651}\u{64e}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{628}
+\u{915}\u{94d}\u{200d}\u{937}9\u{feff}1\u{fe0f}\u{301}\u{301}\u{301}\u{301}\u{200b}	\u{915}\u{94d}\u{200d}\u{937}91\u{301}\u{301}\u{301}\u{301}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f3f4}\u{e0067}\u{e0062}\u{a0}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f3f4}
+\u{645}\u{6cc}\u{200c}\u{62e}\u{648}\u{301}\u{301}\u{5f20}	\u{645}\u{6cc}\u{200c}\u{62e}\u{648}\u{301}\u{301}\u{5f20}
+\u{a9}\u{fe0f}\u{5e9}\u{5c1}\u{5b8}	\u{a9}\u{fe0f}\u{5e9}\u{5c1}\u{5b8}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{94d}\u{94d}\u{94d}\u{94d}     \u{2764}\u{fe0f}\u{200d}\u{1f525}1\u{fe0f}\u{20e3}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{5e9}\u{5c1}\u{5b8}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{d55c}\u{131}e\u{302}\u{301}	\u{5e9}\u{5c1}\u{5b8}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{d55c}\u{131}e\u{302}\u{301}
+\u{915}\u{94d}\u{200d}\u{937}\u{a9}\u{fe0f}\u{5f20}	\u{915}\u{94d}\u{200d}\u{937}\u{a9}\u{fe0f}\u{5f20}
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{e19}\u{e49}\u{e33}\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{1f1f9}\u{1f1f7}#\\\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}	xxxxxxxxxxxxxxxxxxxxxxxxxx\u{e19}\u{e49}\u{e33}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{9b0}\u{200d}\u{9cd}\u{9af}\u{2764}\u{fe0f}\u{200d}\u{1f525}\u{628}\u{651}\u{64e}\u{15e}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{2068}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{301}\u{301}	xxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{94d}\u{94d}\u{94d}\u{94d}\u{9b0}\u{200d}\u{9cd}\u{9af}a\u{5e9}\u{5c1}\u{5b8}	\u{94d}\u{94d}\u{94d}\u{94d}\u{9b0}\u{200d}\u{9cd}\u{9af}a\u{5e9}\u{5c1}\u{5b8}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{628}\u{651}\u{64e}\u{5f20}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{feff}\u{e19}\u{e49}\u{e33}\u{645}\u{6cc}\u{200c}\u{62e}\u{648}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{e19}\u{e49}\u{e33}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \u{651}\u{17a1}\u{17d2}\u{182a}\u{180b}\u{1820}\u{301}\u{301}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{651}\u{651}\u{651}\u{651}\u{651}\u{651}ZZ\u{feff}\u{200b}	xxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{9b0}\u{200d}\u{9cd}\u{9af}\u{d55c}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{628}\u{651}\u{64e}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{2764}\u{fe0f}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}e\u{302}\u{301}\u{1f1f9}\u{1f1f7}	\u{2764}\u{fe0f}\u{200d}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}e\u{302}\u{301}\u{1f1f9}\u{1f1f7}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{feff}\u{1112}\u{1161}\u{11ab}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{651}\u{651}\u{651}\u{651}\u{651}\u{651}a\u{200b} \u{200d}\u{200d}\u{200d}	\u{651}\u{651}\u{651}\u{651}a
+\u{651}\u{651}\u{651}\u{651}#9e\u{302}\u{301}\u{1112}\u{1161}\u{11ab} 	\u{651}\u{651}\u{651}\u{651}#9e\u{302}\u{301}\u{1112}\u{1161}\u{11ab}
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{200d}\u{651}\u{651}\u{651}\u{651}\u{651}\u{651}\u{651}\u{1112}\u{1161}\u{11ab}\u{5e9}\u{5c1}\u{5b8}\u{94d}\u{94d}\u{94d}	xxxxxxxxxxxxxxxxxxxxxxxxxx\u{651}\u{651}\u{651}\u{651}
+\u{17a1}\u{17d2}\u{1780} \u{628}\u{200d}	\u{17a1}\u{17d2}\u{1780} \u{628}
+a\u{5e9}\u{5c1}\u{5b8}	a\u{5e9}\u{5c1}\u{5b8}
+\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{651}\u{651}\u{651}\u{651}\u{651}\u{651}	\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{651}\u{651}\u{651}\u{651}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{628}\u{651}\u{64e}\u{15e}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{628}\u{651}\u{64e}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{628}\u{651}\u{64e}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{301}\u{301}\u{1112}\u{1161}\u{11ab}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{301}\u{301}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{5e9}\u{5c1}\u{5b8}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{1f1f9}\u{1f1f7}\u{5f20}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{5f20}9	\u{5f20}9
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{200d}\u{200d}\u{200d}\u{200d}  \u{651}\u{651}\u{651}\u{651}\u{651}1\u{9b0}\u{200d}\u{9cd}\u{9af}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{a9}\u{fe0f}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{1112}\u{1161}\u{11ab}\u{17a1}\u{17d2}\u{1780}	\u{1112}\u{1161}\u{11ab}\u{17a1}\u{17d2}\u{1780}
+     \u{651}	\u{651}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{200d}\u{200d}\u{200d}\u{200d}\u{15e}\u{a0}\u{5e9}\u{5c1}\u{5b8}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{15e}
+\u{5e9}\u{5c1}\u{5b8}\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{a9}\u{fe0f}	\u{5e9}\u{5c1}\u{5b8}\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{a9}\u{fe0f}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{301}\u{301}\u{301}\u{182a}\u{180b}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{301}\u{301}\u{301}
+\u{131}\u{628}\u{651}\u{64e}\u{5e9}\u{5c1}\u{5b8}\u{e19}\u{e49}\u{e33}	\u{131}\u{628}\u{651}\u{64e}\u{5e9}\u{5c1}\u{5b8}\u{e19}\u{e49}\u{e33}
+\u{a9}\u{fe0f} \u{645}\u{6cc}\u{200c}\u{feff}	\u{a9}\u{fe0f} \u{645}\u{6cc}
+\u{915}\u{94d}\u{200d}\u{937}\\\u{301}\u{301}\u{301}\u{301}\u{301}\u{feff}	\u{915}\u{94d}\u{200d}\u{937}/\u{301}\u{301}\u{301}\u{301}
+\u{301}1\u{fe0f}\u{20e3}\u{feff}\u{628}\u{651}\u{64e}a	\u{301}1\u{fe0f}\u{20e3}\u{628}\u{651}\u{64e}a
+      Z\u{915}\u{94d}\u{200d}\u{937}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{131}\u{d55c}	Z\u{915}\u{94d}\u{200d}\u{937}\u{94d}\u{94d}\u{94d}\u{94d}\u{131}\u{d55c}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{651}\u{651}\u{651}\u{301}\u{301}\u{301}\u{301}\u{2068}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{15e}9e\u{302}\u{301}\u{1f1f9}\u{1f1f7}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{15e}9
+\u{628}\u{200d}\u{e19}\u{e49}\u{e33}\u{5f20}\u{94d}\u{94d}\u{94d}\u{94d}	\u{628}\u{e19}\u{e49}\u{e33}\u{5f20}\u{94d}\u{94d}\u{94d}\u{94d}
+\u{915}\u{94d}\u{200d}\u{937}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{e19}\u{e49}\u{e33}	\u{915}\u{94d}\u{200d}\u{937}\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{1f469}\u{1f3fd}\u{200d}\u{1f680}\u{e19}\u{e49}\u{e33}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{15e}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{15e}\u{182a}\u{180b}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{200d}\u{2764}\u{fe0f}\u{200d}\u{1f525}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\u{628}\u{651}\u{64e}\u{17a1}\u{17d2}\u{1780}\u{645}\u{6cc}\u{200c}\u{62e}\u{648}\u{628}\u{200d}#\u{e19}	\u{628}\u{651}\u{64e}\u{17a1}\u{17d2}\u{1780}\u{645}\u{6cc}\u{200c}\u{62e}\u{648}\u{628}#\u{e19}
+\u{915}\u{94d}\u{200d}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{645}\u{6cc}\u{200c}\u{62e}\u{648}\u{645}\u{200b}\u{94d}	\u{915}\u{94d}\u{200d}\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{645}\u{6cc}\u{200c}\u{62e}\u{648}\u{645}\u{94d}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{94d}\u{94d}\\\u{94d}\u{94d}\u{94d}\u{200d}\u{200d}\u{200d}1\u{fe0f}\u{200d}\u{200d}\u{200d}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{94d}\u{94d}
+\u{a0}\u{131}\u{628}\u{200d}\u{a0}\u{e19}\u{e49}\u{e33}	\u{131}\u{628} \u{e19}\u{e49}\u{e33}
+\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}\u{5e9}\u{5c1}\u{5b8}\\	\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}\u{5e9}\u{5c1}\u{5b8}/
+\u{9b0}\u{200d}\u{9cd}\u{9af}\u{2068}	\u{9b0}\u{200d}\u{9cd}\u{9af}
+\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{e19}\u{e49}\u{e33}\u{301}\u{200d}\u{200d}\u{200d}\u{200d}\u{2068}\u{628}\u{200d}	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{e19}\u{e49}\u{e33}\u{301}\u{628}
+ \u{651}\u{651}\u{651}\u{651}\u{5f20}a	\u{651}\u{651}\u{651}\u{651}\u{5f20}a
+\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{131}    	\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{131}
+\u{17a1}\u{17d2}\u{1780}      \u{200b}\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}\u{200d}	\u{17a1}\u{17d2}\u{1780}
+\u{e19}\u{e49}\u{e33}\u{1f1f9}\u{1f1f7}\u{feff}\u{301}\u{915}\u{94d}\u{200d}\u{937}\u{651}\u{651}\u{651}	\u{e19}\u{e49}\u{e33}\u{1f1f9}\u{1f1f7}\u{301}\u{915}\u{94d}\u{200d}\u{937}\u{651}\u{651}\u{651}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxe\u{302}\u{301}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{dc1}\u{dca}\u{200d}\u{dbb}\u{dd3}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \u{2068}a\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{dc1}\u{dca}\u{15e}Z\u{301}\u{301}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{5e9}\u{5c1}\u{5b8}\u{a0}\u{1112}\u{1161}\u{11ab}\u{1f1f9}\u{1f1f7}\u{2068}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{5e9}\u{5c1}\u{5b8}
+ e\u{302}	e\u{302}
+\u{a0} \u{915}\u{94d}\u{200d}\u{937} a	\u{915}\u{94d}\u{200d}\u{937} a
+xxxxxxxxxxxxxxxxxxxxxxxxxx#\u{651}\u{651}\u{651}\u{651}\u{200b}\u{a0} \u{a0}	xxxxxxxxxxxxxxxxxxxxxxxxxx#\u{651}\u{651}\u{651}\u{651}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{2068}\u{a0}   \u{200b}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+\\\u{15e}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{1f469}	/\u{15e}\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}\u{94d}\u{94d}\u{94d}\u{94d}\u{1f469}
+9#\u{94d}\u{94d}\u{a9}\u{fe0f}\u{915}\u{94d}\u{301}\u{301}	9#\u{94d}\u{94d}\u{a9}\u{fe0f}\u{915}\u{94d}\u{301}\u{301}
+  \u{915}\u{94d}	\u{915}\u{94d}
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{5f20}\u{1112}\u{1161}\u{11ab}\u{915}\u{94d}\u{200d}\u{131}	xxxxxxxxxxxxxxxxxxxxxxxxxx\u{5f20}\u{1112}\u{1161}\u{11ab}
+xxxxxxxxxxxxxxxxxxxxxxxxxx  \u{d55c}\u{1f1f9}\u{1f1f7} \u{a0}	xxxxxxxxxxxxxxxxxxxxxxxxxx \u{d55c}\u{1f1f9}\u{1f1f7}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u{17a1}\u{17d2}\u{1780}#\u{651}\u{651}\u{651}\u{645}\u{6cc}\u{200c}\u{62e}\u{648}      \u{301}\u{301}\u{301}\u{301}\u{301}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+      \u{a9}\u{fe0f}\u{651}\u{651}\u{651}\u{651}\u{651}\u{651}	\u{a9}\u{fe0f}\u{651}\u{651}\u{651}\u{651}
+\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{5f20}Z\u{645}\u{5f20}	\u{182a}\u{180b}\u{1820}\u{180e}\u{1820}\u{9b0}\u{200d}\u{9cd}\u{9af}\u{5f20}Z\u{645}\u{5f20}
+\u{651}\u{651}\u{651}\u{651}\u{651}\u{651}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{94d}\u{9b0}\u{200d}\u{9cd}a	\u{651}\u{651}\u{651}\u{651}\u{9b0}\u{200d}\u{9cd}a
+xxxxxxxxxxxxxxxxxxxxxxxxxx\u{2764}\u{fe0f}\u{200d}\u{1f525} \u{94d}\u{94d}	xxxxxxxxxxxxxxxxxxxxxxxxxx\u{2764}\u{fe0f}\u{200d}\u{1f525}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx    \u{1f1f9}\u{1f1f7}\u{5f20}\u{5f20}\u{1f469}\u{5e9}\u{5c1}\u{5b8}	xxxxxxxxxxxxxxxxxxxxxxxxxxxxx \u{1f1f9}\u{1f1f7}
+\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}1\u{fe0f}\u{20e3}	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}\u{200d}\u{1f466}1\u{fe0f}\u{20e3}
+I\xfe\xfdl	I\u{fffd}\u{fffd}l
+\xc3(	\u{fffd}(
+\xed\xa0\x80\xc0\xaf\xf4\x90\x80\x80	\u{fffd}\u{fffd}\u{fffd}\u{fffd}
+a\xe0\x80\xafb	a\u{fffd}b
+\xe9\x80A	\u{fffd}A
+\xf0\x9f\x98	\u{fffd}
+\xf0\x9f\x98a	\u{fffd}a
+a\xc5	a\u{fffd}
+\xf5a	\u{fffd}a
+\x80\xbf	\u{fffd}\u{fffd}
+\xc1\x81	\u{fffd}\u{fffd}
+\xe0\x9f\xbf	\u{fffd}
+\xe0\xa0\x80	\u{800}
+\xf0\x8f\xbf\xbf	\u{fffd}
+\xf0\x90\x80\x80	\u{10000}
+\xf4\x8f\xbf\xbdz	\u{10fffd}z
+\xc2\x80a	a
+\xdf\xbf	\u{7ff}
+\xff\xff\xff	\u{fffd}\u{fffd}\u{fffd}
+\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{200d}\u{1f680}	\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{200d}\u{1f680}
+\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{fe0f}	\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{fe0f}
+\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{200d}	\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}
+\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{200d}a	\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}a
+\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{301}\u{200d}\u{1f680}	\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}\u{301}\u{1f680}

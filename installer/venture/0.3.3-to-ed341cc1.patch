@@ -1,0 +1,822 @@
+diff --git a/src/common/download/manager.cpp b/src/common/download/manager.cpp
+index 67c626649ae134b1929c47e4f7d6746643bb1ea4..15c88c85d732f5d938fbb56a53c8037b2cfa19d6 100644
+--- a/src/common/download/manager.cpp
++++ b/src/common/download/manager.cpp
+@@ -806,6 +806,7 @@ void Manager::run(std::stop_token shutdown) {
+         }
+         auto transfer =
+             services_.transfer ? services_.transfer : http::download;
++        const auto pause_for = services_.pause ? services_.pause : download::pause_for;
+         const auto progress = [&](uint64_t done, uint64_t) {
+                    auto now = std::chrono::steady_clock::now();
+                    if (first) {
+@@ -827,11 +828,15 @@ void Manager::run(std::stop_token shutdown) {
+                    }
+                  };
+         const auto target = dir / paths::from_utf8(f.name);
+-        try {
++        unsigned waits = 0; // for the network, in all tries of this file together
++        const auto fetch = [&] {
+           with_network_retry(stop, [&] {
+             first = true;
+             transfer(store.download_url(f), target, f.size, stop, progress);
+-          }, pause_for);
++          }, pause_for, waits);
++        };
++        try {
++          fetch();
+         } catch (const http::NetworkInterrupted &) {
+           throw; // A network outage says nothing about the integrity of the APK.
+         } catch (const std::exception &failure) {
+@@ -849,25 +854,40 @@ void Manager::run(std::stop_token shutdown) {
+           const auto original = f.size;
+           if (stop.stop_requested() || f.kind != "apk" || !stopped_at || stopped_at >= f.size)
+             throw;
++          const auto range = services_.range ? services_.range : http::delivery_range;
++          // A refusal or a lost connection on the way. One try alone doesn't confirm anything after that.
++          std::exception_ptr doubt;
+           bool done = false;
+-          for (auto wait : {std::chrono::milliseconds(3000), std::chrono::milliseconds(10000)}) {
+-            pause_for(wait, stop);
++          for (const bool last : {false, true}) {
++            pause_for(std::chrono::seconds(last ? 10 : 3), stop);
+             if (stop.stop_requested()) throw;
++            // The last try counts only while the server still sends what did arrive. If it doesn't, that is
++            // the error (too many requests, an expired session), and not a missing rest of the file.
++            if (last && !doubt)
++              try {
++                const auto again = std::min<uint64_t>(stopped_at, 64 * 1024);
++                range(store.download_url(f), stopped_at - again, again, stop);
++              } catch (const http::NetworkInterrupted &) {
++                doubt = std::current_exception();
++              }
+             try {
+-              transfer(store.download_url(f), target, f.size, stop, progress);
++              fetch();
+               done = true;
+               break;
+             } catch (const http::NetworkInterrupted &) {
+               throw;
++            } catch (const http::Refused &) {
++              if (stop.stop_requested() || last) throw;
++              doubt = std::current_exception();
+             } catch (const std::exception &) {
+               if (stop.stop_requested() || part_size() != stopped_at) throw;
+             }
+           }
++          if (doubt && !done) std::rethrow_exception(doubt);
+           if (!done) {
+             const auto mb = std::format("{:.1f}", double(stopped_at) / 1e6);
+             log::warn("downloads", "Meta's file server stops {} of {} at byte {} of {} every time: {}", f.name,
+                       e->job.app_id, stopped_at, f.size, failure.what());
+-            const auto range = services_.range ? services_.range : http::delivery_range;
+             const auto signer = other_build_signer(store, plan, dir, range, stop);
+             if (signer.empty())
+               throw std::runtime_error(std::format(
+diff --git a/src/common/download/manager.h b/src/common/download/manager.h
+index 09f2c9f3523b6d70426d2c858cc68fd7382dda9d..719f15af4e2b605cfac8350925a44484b1938ed6 100644
+--- a/src/common/download/manager.h
++++ b/src/common/download/manager.h
+@@ -46,6 +46,8 @@ public:
+         open_source;
+     // Bytes of a delivery file by a range request (http::delivery_range).
+     std::function<std::string(std::string, uint64_t, uint64_t, std::stop_token)> range;
++    // Waits between two tries; the default sleeps until the time is over or the job stops.
++    std::function<void(std::chrono::milliseconds, std::stop_token)> pause;
+   };
+   // Hidden direct-launch supervisors service on-demand assets without reading
+   // or rewriting the visible launcher's persistent install queue.
+diff --git a/src/common/download/network_retry.h b/src/common/download/network_retry.h
+index 17b4a0ad110f27f92abefadba34b79ce4b6e9f8b..55a0cd3261d0720d5851100b883ed7add7a5059a 100644
+--- a/src/common/download/network_retry.h
++++ b/src/common/download/network_retry.h
+@@ -6,16 +6,22 @@
+ namespace venture::download {
+ // Only for repeatable reads and resumable transfers. A headset may lose DNS
+ // and Wi-Fi briefly as it sleeps or wakes. Never retry a rejected request.
++// `waits` counts the waits; calls that share it share the limit of 12 (4.5 minutes).
+ template <class Read, class Wait>
+-decltype(auto) with_network_retry(std::stop_token stop, Read read, Wait wait) {
+-  for (unsigned attempt = 0;; ++attempt) {
++decltype(auto) with_network_retry(std::stop_token stop, Read read, Wait wait, unsigned &waits) {
++  for (;; ++waits) {
+     try {
+       return read();
+     } catch (const http::NetworkInterrupted &) {
+-      if (stop.stop_requested() || attempt >= 12) throw;
+-      wait(std::chrono::seconds(attempt < 4 ? 2 << attempt : 30), stop);
++      if (stop.stop_requested() || waits >= 12) throw;
++      wait(std::chrono::seconds(waits < 4 ? 2 << waits : 30), stop);
+       if (stop.stop_requested()) throw;
+     }
+   }
+ }
++template <class Read, class Wait>
++decltype(auto) with_network_retry(std::stop_token stop, Read read, Wait wait) {
++  unsigned waits = 0;
++  return with_network_retry(stop, read, wait, waits);
++}
+ } // namespace venture::download
+diff --git a/src/common/http/client.cpp b/src/common/http/client.cpp
+index c8a01f71f1bf6b0f9ca8bfff9b0a519e257934cc..d1cf6a125b49c86406da0d14c83c5d9861494dfd 100644
+--- a/src/common/http/client.cpp
++++ b/src/common/http/client.cpp
+@@ -1,6 +1,7 @@
+ #include "common/http/client.h"
+ #include <algorithm>
+ #include <cctype>
++#include <cerrno>
+ #include <cstdlib>
+ #include <curl/curl.h>
+ #include <format>
+@@ -238,20 +239,26 @@ android::Request android_request(std::string_view url, const Fields &extra_heade
+   return request;
+ }
+ #else
+-void check(CURLcode code, std::stop_token stop) {
++void check(CURL *h, CURLcode code, std::stop_token stop) {
+   if (stop.stop_requested())
+     throw std::runtime_error("Transfer paused. Resume when ready.");
+   if (code == CURLE_OPERATION_TIMEDOUT)
+-    throw std::runtime_error(
++    throw NetworkInterrupted(
+         "Connection timed out. Check your connection and retry.");
+   // A connection that works but cannot be verified is not the user's network.
+   if (code == CURLE_PEER_FAILED_VERIFICATION || code == CURLE_SSL_CACERT_BADFILE)
+     throw std::runtime_error(std::format(
+         "The secure connection could not be verified ({}). This system's certificate store may be out of date.",
+         curl_easy_strerror(code)));
+-  if (code != CURLE_OK)
+-    throw std::runtime_error(std::format(
+-        "Network transfer failed ({}). Check your connection and retry.", curl_easy_strerror(code)));
++  if (code == CURLE_OK)
++    return;
++  const auto message = std::format(
++      "Network transfer failed ({}). Check your connection and retry.", curl_easy_strerror(code));
++  long os_error = 0;
++  curl_easy_getinfo(h, CURLINFO_OS_ERRNO, &os_error);
++  if (connection_lost(code, os_error))
++    throw NetworkInterrupted(message);
++  throw std::runtime_error(message);
+ }
+ #endif
+ std::string redirect(std::string_view from, const Response &r,
+@@ -394,7 +401,7 @@ Response memory(std::string_view url, std::string *body, size_t limit,
+   }
+ #endif
+   curl_easy_getinfo(h.get(), CURLINFO_RESPONSE_CODE, &r.status);
+-  check(code, stop);
++  check(h.get(), code, stop);
+   return r;
+ }
+ #endif
+@@ -657,6 +664,8 @@ std::string refusal(long status, bool meta) {
+   if (status == 404)
+     return "Meta won't send this game to this account (HTTP 404), as with apps that came with the headset. "
+            "Get it from the Meta Horizon Store on this account, or download it with an account that owns it.";
++  if (status == 429)
++    return "The file server is limiting requests (HTTP 429). Wait a while, then resume.";
+   return "File server refused the transfer (HTTP " + std::to_string(status) +
+          "). Sign in again, then resume.";
+ }
+@@ -741,9 +750,26 @@ RangeDecision check_range(long status, uint64_t offset, uint64_t expected,
+     throw std::runtime_error("Inconsistent resume range. Retry the transfer.");
+   return {offset, expected ? expected : total};
+ }
++bool connection_lost(int code, long os_error) {
++#ifdef _WIN32
++  const bool broke_off = os_error == WSAECONNRESET || os_error == WSAECONNABORTED;
++#else
++  const bool broke_off = os_error == ECONNRESET || os_error == ECONNABORTED;
++#endif
++  return code == CURLE_COULDNT_RESOLVE_PROXY || code == CURLE_COULDNT_RESOLVE_HOST ||
++         code == CURLE_COULDNT_CONNECT || code == CURLE_SEND_ERROR || code == CURLE_RECV_ERROR ||
++         (code == CURLE_SSL_CONNECT_ERROR && broke_off);
++}
++bool rest_withheld(int code, long status, bool connected) {
++  return status == 206 || (code == CURLE_OPERATION_TIMEDOUT && !status && connected);
++}
+ namespace {
+ void fetch_file(std::string url, const fs::path &dest, uint64_t expected, std::stop_token stop,
+                 const Progress &progress, bool (*allowed)(std::string_view), const char *outside);
++bool loopback(std::string_view url) {
++  const auto u = parse_url(url);
++  return u.scheme == "http" && u.host == "127.0.0.1";
++}
+ }
+ void download(std::string url, const fs::path &dest, uint64_t expected,
+               std::stop_token stop, const Progress &progress) {
+@@ -759,6 +785,11 @@ void download_mod(std::string url, const fs::path &dest, std::stop_token stop) {
+   fetch_file(std::move(url), dest, 0, stop, [](uint64_t, uint64_t) {}, allowed_mod_download,
+              "The mod's download address is not a secure (https) link.");
+ }
++void download_loopback(uint16_t port, std::string_view path, const fs::path &dest, uint64_t expected,
++                       std::stop_token stop, const Progress &progress) {
++  fetch_file("http://127.0.0.1:" + std::to_string(port) + std::string(path), dest, expected, stop, progress,
++             loopback, "Invalid loopback test URL.");
++}
+ std::string get_release_text(std::string url, std::stop_token stop) {
+   for (int i = 0; i < 8; ++i) {
+     if (!allowed_release(url))
+@@ -775,6 +806,11 @@ std::string get_release_text(std::string url, std::stop_token stop) {
+   throw std::runtime_error("Too many redirects. Try again later.");
+ }
+ namespace {
++[[noreturn]] void refuse(long status, bool meta) {
++  if (status == 401 || status == 429)
++    throw Refused(refusal(status, meta));
++  throw std::runtime_error(refusal(status, meta));
++}
+ void fetch_file(std::string url, const fs::path &dest, uint64_t expected, std::stop_token stop,
+                 const Progress &progress, bool (*allowed)(std::string_view), const char *outside) {
+   fs::create_directories(dest.parent_path());
+@@ -815,6 +851,7 @@ void fetch_file(std::string url, const fs::path &dest, uint64_t expected, std::s
+       std::string error;
+       const Progress *progress;
+       bool meta;
++      bool refused = false;
+     } sink{&r, part, {}, offset, expected, 0, 0, false, {}, &progress, allowed == allowed_delivery};
+     auto write = +[](char *b, size_t s, size_t c, void *p) -> size_t {
+           auto &out = *static_cast<Sink *>(p);
+@@ -825,12 +862,12 @@ void fetch_file(std::string url, const fs::path &dest, uint64_t expected, std::s
+             if (!out.opened) {
+               auto &hdr = out.response->headers;
+               if (out.response->status != 200 && out.response->status != 206)
+-                throw std::runtime_error(refusal(out.response->status, out.meta));
++                refuse(out.response->status, out.meta);
+               auto type = lower(hdr["content-type"]);
+               if (type.find("text/html") != type.npos ||
+                   type.find("application/json") != type.npos)
+-                throw std::runtime_error("File server returned an error page. "
+-                                         "Sign in again, then resume.");
++                throw Refused("File server returned an error page. "
++                              "Sign in again, then resume.");
+               auto d = check_range(out.response->status, out.offset,
+                                    out.expected, hdr["content-range"],
+                                    number(Json(hdr["content-length"])));
+@@ -853,6 +890,7 @@ void fetch_file(std::string url, const fs::path &dest, uint64_t expected, std::s
+             return n;
+           } catch (const std::exception &e) {
+             out.error = e.what();
++            out.refused = dynamic_cast<const Refused *>(&e);
+             return 0;
+           }
+         };
+@@ -870,6 +908,8 @@ void fetch_file(std::string url, const fs::path &dest, uint64_t expected, std::s
+     sink.out.close();
+     if (result.status)
+       r.status = result.status;
++    if (sink.refused)
++      throw Refused(sink.error);
+     if (!sink.error.empty())
+       throw std::runtime_error(sink.error);
+     // Android may report a broken download as an unexpected end of stream.
+@@ -897,6 +937,10 @@ void fetch_file(std::string url, const fs::path &dest, uint64_t expected, std::s
+     }
+ #else
+     auto h = handle(url, &stop);
++    if (allowed == loopback) {
++      curl_easy_setopt(h.get(), CURLOPT_PROTOCOLS_STR, "http");
++      curl_easy_setopt(h.get(), CURLOPT_NOPROXY, "*");
++    }
+     if (offset)
+       curl_easy_setopt(h.get(), CURLOPT_RANGE,
+                        (std::to_string(offset) + '-').c_str());
+@@ -907,9 +951,22 @@ void fetch_file(std::string url, const fs::path &dest, uint64_t expected, std::s
+     auto code = curl_easy_perform(h.get());
+     sink.out.close();
+     curl_easy_getinfo(h.get(), CURLINFO_RESPONSE_CODE, &r.status);
++    if (sink.refused)
++      throw Refused(sink.error);
+     if (!sink.error.empty())
+       throw std::runtime_error(sink.error);
+-    check(code, stop);
++    try {
++      check(h.get(), code, stop);
++    } catch (const NetworkInterrupted &e) {
++      // A server that sends none of the rest of an APK may have lost that rest. The download manager
++      // confirms it and rebuilds the APK. The time tells that the connection was up, TLS included, not
++      // that the request got through.
++      curl_off_t connected = 0;
++      curl_easy_getinfo(h.get(), CURLINFO_PRETRANSFER_TIME_T, &connected);
++      if (offset && !sink.opened && rest_withheld(code, r.status, connected) && dest.extension() == ".apk")
++        throw std::runtime_error(e.what());
++      throw;
++    }
+ #endif
+     if (redirected(r.status)) {
+       url = redirect(url, r, allowed);
+@@ -917,7 +974,7 @@ void fetch_file(std::string url, const fs::path &dest, uint64_t expected, std::s
+     }
+     // A refusal with an empty body never reaches the write callback's check.
+     if (r.status != 200 && r.status != 206)
+-      throw std::runtime_error(refusal(r.status, sink.meta));
++      refuse(r.status, sink.meta);
+     if (!sink.opened || !sink.done || (sink.total && sink.done != sink.total) ||
+         sink.out.fail())
+       throw std::runtime_error(
+diff --git a/src/common/http/client.h b/src/common/http/client.h
+index a8230e53f9951c4d2a9127cea702b3aa9bb909bb..8c638d6f88c4b6fc7ac431504a08c80dfa338a3d 100644
+--- a/src/common/http/client.h
++++ b/src/common/http/client.h
+@@ -10,6 +10,12 @@ namespace venture::http {
+ struct NetworkInterrupted : std::runtime_error {
+   using std::runtime_error::runtime_error;
+ };
++// The file server refuses the transfer itself, whatever part of the file it asks for: too many requests
++// (HTTP 429), an expired session (401), or a page instead of the file. HTTP 403 is not among them,
++// because it can also be the answer to a part the server doesn't have.
++struct Refused : std::runtime_error {
++  using std::runtime_error::runtime_error;
++};
+ using Fields = std::vector<std::pair<std::string, std::string>>;
+ struct Response {
+   long status = 0;
+@@ -81,6 +87,15 @@ struct RangeDecision {
+ std::string refusal(long status, bool meta = true);
+ RangeDecision check_range(long status, uint64_t offset, uint64_t expected,
+                           std::string_view content_range, uint64_t length);
++// Whether curl's error `code` says that the connection could not be made or broke off; it may be back in
++// a moment. A TLS handshake broke off if `os_error` (CURLINFO_OS_ERRNO) is a reset or an abort; another
++// number there can be left over from an address of the host that was tried before. Anything else is not
++// the user's network: a server that ends its answer too early but in good order (CURLE_PARTIAL_FILE,
++// CURLE_GOT_NOTHING), a handshake the two sides can't agree on, a refused write.
++bool connection_lost(int code, long os_error);
++// Whether a server asked for the rest of a file sends none of it: no byte follows its 206, or it stays
++// silent although the connection is up. A connection that breaks before any answer doesn't tell.
++bool rest_withheld(int code, long status, bool connected);
+ using Progress = std::function<void(uint64_t done, uint64_t total)>;
+ void download(std::string url, const fs::path &destination, uint64_t expected,
+               std::stop_token stop, const Progress &progress);
+@@ -94,4 +109,7 @@ std::string get_release_text(std::string url, std::stop_token stop = {});
+ // credentials in the URL. No account data is sent.
+ bool allowed_mod_download(std::string_view url);
+ void download_mod(std::string url, const fs::path &destination, std::stop_token stop);
++// download() from a server on the loopback address, for tests.
++void download_loopback(uint16_t port, std::string_view path, const fs::path &destination, uint64_t expected,
++                       std::stop_token stop, const Progress &progress);
+ } // namespace venture::http
+diff --git a/src/launcher/core.cpp b/src/launcher/core.cpp
+index 7502222ad92a685f5091fab19dee4df06a765935..9091320f486f210c66512863d24f3be07122e88d 100644
+--- a/src/launcher/core.cpp
++++ b/src/launcher/core.cpp
+@@ -397,7 +397,7 @@ void Core::reload_accounts() {
+ // authenticate_application + /me the runtime does at launch) and keep them in
+ // the vault.
+ void Core::backfill_identity() {
+-  if (options_.offline || options_.launch_requested)
++  if (options_.offline || options_.launch_requested || (options_.cli && !library_answered_))
+     return;
+   for (const auto &a : accounts_) {
+     if (!a.signed_in || a.needs_reauth || !a.display_name.empty() ||
+@@ -513,7 +513,7 @@ void Core::refresh_accounts() {
+ // which bring most of this, so it fills only what they left out.
+ void Core::fill_metadata() {
+   if (options_.offline || options_.launch_requested || metadata_busy_ ||
+-      refreshing_ || !library_pending_.empty())
++      refreshing_ || !library_pending_.empty() || (options_.cli && !library_answered_))
+     return;
+   // An owner's token reads the listing from Meta's graph like a game page
+   // does; games no signed-in account owns fall back to the public store page.
+@@ -1170,8 +1170,10 @@ void Core::refresh() {
+           save_library();
+           log::info("library", "Refreshed {} Quest titles; complete={}",
+                     snapshot.games.size(), snapshot.complete);
+-          refresh_accounts();
++          library_answered_ = true;
++          // Before the other accounts' libraries, the last thing a command waits for.
+           backfill_identity();
++          refresh_accounts();
+           fill_metadata();
+         });
+       };
+diff --git a/src/launcher/core.h b/src/launcher/core.h
+index f059edb027c993331479f7852b49abf78b6cf87a..83603ca4a94e3b3aa55fb88f183400140ba172a7 100644
+--- a/src/launcher/core.h
++++ b/src/launcher/core.h
+@@ -146,6 +146,10 @@ protected:
+   void fill_metadata();
+   std::set<std::string> metadata_tried_;
+   bool metadata_busy_ = false;
++  // Meta has answered a library refresh. Until then the command line leaves
++  // backfill_identity and fill_metadata out: a command that needs nothing from
++  // Meta would wait behind their requests.
++  bool library_answered_ = false;
+   // Store links (launcher/store_link.h): the Meta listing of a local import
+   // keyed by its package. store_id_of gives the listing a library id names:
+   // the app id itself, an import's link, or empty without a listing.
+diff --git a/tests/dlc_test.cpp b/tests/dlc_test.cpp
+index 22c7f4ff0cc9c72a0c9f2cc336d88025312569f6..95dd510cda0b724541c075e27a05934842b7fb81 100644
+--- a/tests/dlc_test.cpp
++++ b/tests/dlc_test.cpp
+@@ -730,6 +730,85 @@ TEST_CASE("an imported APK survives a catalog refresh and a resumed download") {
+   library::refresh_catalog(directory.root, full);
+   CHECK(apk_entry().size == 4);
+ }
++namespace {
++// Installs the fixture's game, whose APK ("base") has arrived up to its half, without waiting between
++// the tries.
++struct ResumedApk {
++  Directory directory;
++  fs::path dir = paths::game_dir(directory.root, "com.example.dlc", "12");
++  std::atomic<int> build_lists{0};
++  std::vector<std::chrono::milliseconds> pauses;
++  download::Job job;
++  void run(std::function<void(const fs::path &, uint64_t, std::stop_token, const http::Progress &)> transfer) {
++    paths::atomic_write(dir / "com.example.dlc.apk.part", "ba");
++    download::Manager::Services services;
++    services.query = [&, full = queries()](std::string_view url, const http::Fields &fields) {
++      for (auto &[key, value] : fields)
++        if (key == "doc_id" && value == "2885322071572384") ++build_lists;
++      return full(url, fields);
++    };
++    services.transfer = [&](std::string, const fs::path &to, uint64_t size, std::stop_token stop,
++                            const http::Progress &progress) {
++      if (to.extension() == ".apk") transfer(to, size, stop, progress);
++      else paths::atomic_write(to, std::string(size, 'x'));
++    };
++    services.range = [](std::string, uint64_t offset, uint64_t length, std::stop_token) {
++      return std::string("ba").substr(offset, length);
++    };
++    services.pause = [&](std::chrono::milliseconds time, std::stop_token) { pauses.push_back(time); };
++    download::Manager manager(directory.root / "state", [] {}, services);
++    manager.set_account("0123456789ab");
++    manager.enqueue("123456", "Game", directory.root, "fixture");
++    wait_job(manager);
++    job = manager.snapshot()[0];
++  }
++};
++} // namespace
++
++TEST_CASE("a connection reset before any answer does not start the salvage of an APK") {
++  test::Server server;
++  ResumedApk apk;
++  const auto transfer = [&](const fs::path &to, uint64_t size, std::stop_token stop, const http::Progress &progress) {
++    http::download_loopback(server.port, "/apk", to, size, stop, progress);
++  };
++  SUBCASE("the connection comes back") {
++    for (int i = 0; i < 3; ++i) server.push_raw({}, true);
++    server.push_raw("HTTP/1.1 206 Test\r\nContent-Type: application/octet-stream\r\nContent-Length: 2\r\n"
++                    "Content-Range: bytes 2-3/4\r\nConnection: close\r\n\r\nse");
++    apk.run(transfer);
++    CHECK(apk.job.state == download::State::complete);
++    CHECK(paths::read(apk.dir / "com.example.dlc.apk") == "base");
++    CHECK(apk.pauses.size() == 3);
++  }
++  SUBCASE("it does not come back") {
++    for (int i = 0; i < 20; ++i) server.push_raw({}, true);
++    apk.run(transfer);
++    CHECK(apk.job.state == download::State::failed);
++    CHECK(apk.job.error.starts_with("Network transfer failed"));
++    CHECK(apk.pauses.size() == 12);
++    CHECK(paths::read(apk.dir / "com.example.dlc.apk.part") == "ba");
++  }
++  CHECK(apk.build_lists == 0);
++}
++
++TEST_CASE("the tries that confirm a truncated APK share the first one's waits for the network") {
++  ResumedApk apk;
++  int transfers = 0;
++  // The connection breaks five times in each of the three tries, then the server fails.
++  apk.run([&](auto...) {
++    if (++transfers % 6) throw http::NetworkInterrupted("Network transfer failed.");
++    throw std::runtime_error(http::refusal(500));
++  });
++  CHECK(apk.job.state == download::State::failed);
++  CHECK(apk.job.error == "Network transfer failed.");
++  CHECK(apk.build_lists == 0);
++  CHECK(transfers == 6 + 6 + 3);
++  // 4.5 minutes for the network, 3 and 10 seconds before the two tries that confirm it.
++  std::chrono::milliseconds waited{0};
++  for (auto pause : apk.pauses) waited += pause;
++  CHECK(waited == std::chrono::seconds(270 + 3 + 10));
++}
++
+ // Meta fails the whole-library query (HTTP 500 every time) for accounts with
+ // very many games; each app's listing still says whether the account owns it.
+ TEST_CASE("ownership comes from the app's own listing when Meta cannot list the library") {
+@@ -765,3 +844,76 @@ TEST_CASE("ownership comes from the app's own listing when Meta cannot list the
+   meta::Store silent("fixture", {}, queries());
+   CHECK_THROWS(silent.owned_listing("123456"));
+ }
++
++// Some Gear VR era APKs end early on Meta's storage: every request past that point fails. A server
++// that refuses the transfer itself (HTTP 401, 429) or can't be reached is a different matter.
++TEST_CASE("an APK resume the file server refuses is not taken for one whose end Meta lost") {
++  const std::string cut = "File is incomplete.", offline = "Network transfer failed.", lost = "missing on Meta's side",
++                    page = "File server returned an error page. Sign in again, then resume.";
++  // The connection breaks first. Then the answers to the two resumes, and to the request between them for
++  // the part that did arrive: 206 sends what was asked for, 200 is a page, 0 means no connection.
++  struct Case {
++    int second, again, last;
++    std::string error;
++    int asked_again;
++  };
++  test::Server server;
++  for (const auto &[second, again, last, error, asked_again] : std::vector<Case>{
++           {500, 206, 500, lost, 1},
++           {416, 206, 416, lost, 1},
++           {403, 206, 403, lost, 1},
++           {500, 429, 500, http::refusal(429), 1},
++           {500, 401, 500, http::refusal(401), 1},
++           {403, 403, 403, http::refusal(403), 1},
++           {500, 0, 500, offline, 1},
++           {500, 0, 206, "", 1},
++           {500, 206, 429, http::refusal(429), 1},
++           {500, 206, 401, http::refusal(401), 1},
++           {500, 206, 200, page, 1},
++           {429, 206, 500, http::refusal(429), 0},
++           {429, 206, 206, "", 0},
++       }) {
++    INFO(second, " ", again, " ", last);
++    Directory directory;
++    const auto dir = paths::game_dir(directory.root, "com.example.dlc", "12");
++    paths::atomic_write(dir / "com.example.dlc.apk.part", "ba");
++    std::atomic<int> build_lists{0}, transfers{0}, ranges{0};
++    download::Manager::Services services;
++    services.query = [&, full = queries()](std::string_view url, const http::Fields &fields) {
++      for (auto &[key, value] : fields)
++        if (key == "doc_id" && value == "2885322071572384") ++build_lists;
++      return full(url, fields);
++    };
++    services.transfer = [&](std::string, const fs::path &to, uint64_t size, std::stop_token stop,
++                            const http::Progress &progress) {
++      if (to.extension() == ".apk") {
++        if (!transfers++) throw std::runtime_error(cut);
++        const int status = transfers == 2 ? second : last;
++        if (status != 206) {
++          // A refusal comes with a body or without one.
++          server.push(transfers == 2 || status == 200 ? "{}" : "", status);
++          return http::download_loopback(server.port, "/apk", to, size, stop, progress);
++        }
++      }
++      paths::atomic_write(to, std::string(size, 'x'));
++    };
++    services.range = [&](std::string, uint64_t offset, uint64_t length, std::stop_token) {
++      ++ranges;
++      if (!again) throw http::NetworkInterrupted(offline);
++      if (again != 206) throw std::runtime_error(http::refusal(again));
++      return std::string("ba").substr(offset, length);
++    };
++    services.pause = [](auto...) {};
++    download::Manager manager(directory.root / "state", [] {}, services);
++    manager.set_account("0123456789ab");
++    manager.enqueue("123456", "Game", directory.root, "fixture");
++    wait_job(manager);
++    const auto job = manager.snapshot()[0];
++    INFO(job.error);
++    CHECK(job.state == (error.empty() ? download::State::complete : download::State::failed));
++    CHECK((error == lost ? job.error.find(lost) != std::string::npos : job.error == error));
++    CHECK(build_lists == (error == lost ? 1 : 0));
++    CHECK(ranges == asked_again);
++    CHECK((error.empty() || paths::read(dir / "com.example.dlc.apk.part") == "ba"));
++  }
++}
+diff --git a/tests/download_retry_test.cpp b/tests/download_retry_test.cpp
+index bbda78d54b3b615c6e18ea6fb26cd582c57e86b8..726aea0ce5d1ab821983aede1408c7255fffd30f 100644
+--- a/tests/download_retry_test.cpp
++++ b/tests/download_retry_test.cpp
+@@ -1,6 +1,10 @@
+ // SPDX-License-Identifier: GPL-3.0-or-later
+ #include "common/download/network_retry.h"
++#include "http_loopback.h"
++#include <cerrno>
++#include <curl/curl.h>
+ #include <doctest/doctest.h>
++#include <string>
+ 
+ using venture::download::with_network_retry;
+ using venture::http::NetworkInterrupted;
+@@ -30,6 +34,18 @@ TEST_CASE("Downloads resume after DNS loss and back off without retrying permane
+     CHECK(attempts == 13);
+     CHECK(waits.back() == 30);
+   }
++  SUBCASE("calls that share their waits share the limit") {
++    unsigned waited = 0;
++    auto read = [&] {
++      if (++attempts != 6) throw NetworkInterrupted("offline");
++    };
++    with_network_retry(cancel.get_token(), read, wait, waited);
++    CHECK(waits == std::vector<int>{2, 4, 8, 16, 30});
++    CHECK_THROWS_AS(with_network_retry(cancel.get_token(), read, wait, waited), NetworkInterrupted);
++    CHECK(waits.size() == 12);
++    CHECK_THROWS_AS(with_network_retry(cancel.get_token(), read, wait, waited), NetworkInterrupted);
++    CHECK(waits.size() == 12);
++  }
+   SUBCASE("no retry on TLS, disk or ownership errors") {
+     auto read = [&] { ++attempts; throw std::runtime_error("denied"); };
+     CHECK_THROWS_AS(with_network_retry(cancel.get_token(), read, wait), std::runtime_error);
+@@ -37,3 +53,79 @@ TEST_CASE("Downloads resume after DNS loss and back off without retrying permane
+     CHECK(waits.empty());
+   }
+ }
++
++TEST_CASE("a lost connection is told apart from a server that ends its answer early") {
++  std::uint16_t port = 0;
++  const auto failure = [&]() -> std::string {
++    try {
++      venture::http::get_loopback(port, "/file", {});
++    } catch (const NetworkInterrupted &) {
++      return "network";
++    } catch (const std::runtime_error &) {
++      return "other";
++    }
++    return "none";
++  };
++  {
++    venture::test::Server server;
++    port = server.port;
++    server.push_cut("part", 10, true);
++    CHECK(failure() == "network");
++    server.push_cut("part", 10, false);
++    CHECK(failure() == "other");
++  }
++  // Nothing listens on the port anymore.
++  CHECK(failure() == "network");
++}
++
++TEST_CASE("a resume that breaks before any answer is the network's, also for an APK") {
++  namespace fs = venture::fs;
++  venture::test::Server server;
++  const auto root = fs::temp_directory_path() /
++                    ("venture-resume-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
++  fs::create_directories(root);
++  const auto resume = [&](const std::string &name) -> std::string {
++    venture::paths::atomic_write(root / (name + ".part"), "ba");
++    try {
++      venture::http::download_loopback(server.port, "/file", root / name, 4, {}, [](uint64_t, uint64_t) {});
++    } catch (const NetworkInterrupted &) {
++      return "network";
++    } catch (const std::runtime_error &) {
++      return "other";
++    }
++    return venture::paths::read(root / name);
++  };
++  const std::string rest = "HTTP/1.1 206 Test\r\nContent-Type: application/octet-stream\r\nContent-Length: 2\r\n"
++                           "Content-Range: bytes 2-3/4\r\nConnection: close\r\n\r\n";
++  for (const std::string name : {"game.apk", "main.obb"}) {
++    INFO(name);
++    server.push_raw({}, true);
++    REQUIRE(resume(name) == "network");
++    CHECK(server.requests().back().find("Range: bytes=2-") != std::string::npos);
++    // The server answers and sends nothing: Meta may have lost the rest of an APK.
++    server.push_raw(rest, true);
++    CHECK(resume(name) == (name == "game.apk" ? "other" : "network"));
++    server.push_raw(rest + "se");
++    CHECK(resume(name) == "base");
++    fs::remove(root / name);
++  }
++  fs::remove_all(root);
++  // The connection was up each time, also when curl could not send the request.
++  for (int code : {CURLE_SEND_ERROR, CURLE_RECV_ERROR}) {
++    CHECK(venture::http::connection_lost(code, 0));
++    CHECK_FALSE(venture::http::rest_withheld(code, 0, true));
++  }
++  // A TLS handshake that was reset, one that failed, and one that failed after another address of the host
++  // could not be reached.
++#ifdef _WIN32
++  const long reset = WSAECONNRESET, unreachable = WSAENETUNREACH;
++#else
++  const long reset = ECONNRESET, unreachable = ENETUNREACH;
++#endif
++  CHECK(venture::http::connection_lost(CURLE_SSL_CONNECT_ERROR, reset));
++  CHECK_FALSE(venture::http::connection_lost(CURLE_SSL_CONNECT_ERROR, 0));
++  CHECK_FALSE(venture::http::connection_lost(CURLE_SSL_CONNECT_ERROR, unreachable));
++  // Silence counts only once the connection is up.
++  CHECK(venture::http::rest_withheld(CURLE_OPERATION_TIMEDOUT, 0, true));
++  CHECK_FALSE(venture::http::rest_withheld(CURLE_OPERATION_TIMEDOUT, 0, false));
++}
+diff --git a/tests/http_loopback.h b/tests/http_loopback.h
+index 6328bb37c01a50aa0fc9b7248112d4f0e8328232..6bef2649384652e63bcbae30010c928562f82439 100644
+--- a/tests/http_loopback.h
++++ b/tests/http_loopback.h
+@@ -67,7 +67,17 @@ public:
+   }
+   void push(std::string body, int status = 200) {
+     std::lock_guard lock(mutex_);
+-    responses_.emplace_back(status, std::move(body));
++    responses_.push_back({status, std::move(body)});
++  }
++  // Declares `missing` bytes more than it sends, then closes the connection or resets it.
++  void push_cut(std::string body, std::size_t missing, bool reset) {
++    std::lock_guard lock(mutex_);
++    responses_.push_back({200, std::move(body), missing, reset});
++  }
++  // Sends `bytes` as they are, headers included; with `reset`, then resets the connection.
++  void push_raw(std::string bytes, bool reset = false) {
++    std::lock_guard lock(mutex_);
++    responses_.push_back({0, std::move(bytes), 0, reset});
+   }
+   std::vector<std::string> requests() {
+     std::lock_guard lock(mutex_);
+@@ -76,6 +86,12 @@ public:
+   std::uint16_t port = 0;
+ 
+ private:
++  struct Response {
++    int status;
++    std::string body;
++    std::size_t missing = 0;
++    bool reset = false;
++  };
+   void serve(std::stop_token stop) {
+     while (!stop.stop_requested()) {
+       fd_set set;
+@@ -112,7 +128,7 @@ private:
+         if (request.size() >= end + 4 + length)
+           break;
+       }
+-      std::pair<int, std::string> response{500, "{}"};
++      Response response{500, "{}"};
+       {
+         std::lock_guard lock(mutex_);
+         requests_.push_back(request);
+@@ -121,11 +137,11 @@ private:
+           responses_.pop_front();
+         }
+       }
+-      auto bytes =
+-          "HTTP/1.1 " + std::to_string(response.first) +
++      auto bytes = !response.status ? response.body :
++          "HTTP/1.1 " + std::to_string(response.status) +
+           " Test\r\nContent-Type: application/json\r\nContent-Length: " +
+-          std::to_string(response.second.size()) +
+-          "\r\nConnection: close\r\n\r\n" + response.second;
++          std::to_string(response.body.size() + response.missing) +
++          "\r\nConnection: close\r\n\r\n" + response.body;
+       std::size_t sent = 0;
+       while (sent < bytes.size()) {
+         auto n = send(client, bytes.data() + sent,
+@@ -134,12 +150,19 @@ private:
+           break;
+         sent += n;
+       }
++      if (response.reset) {
++        // A reset overtakes what the client has not read yet.
++        if (sent)
++          std::this_thread::sleep_for(std::chrono::milliseconds(500));
++        const linger at_once{1, 0};
++        setsockopt(client, SOL_SOCKET, SO_LINGER, reinterpret_cast<const char *>(&at_once), sizeof(at_once));
++      }
+       close_socket(client);
+     }
+   }
+   Socket socket_ = invalid;
+   std::mutex mutex_;
+-  std::deque<std::pair<int, std::string>> responses_;
++  std::deque<Response> responses_;
+   std::vector<std::string> requests_;
+   std::jthread worker_;
+ };
+diff --git a/tests/launcher_settings_test.py b/tests/launcher_settings_test.py
+index 9735caeeb203355d69aa062b3d0ac3600c3f7103..76c79096889785371abe20070c9dfa18ef5a1409 100644
+--- a/tests/launcher_settings_test.py
++++ b/tests/launcher_settings_test.py
+@@ -3,6 +3,7 @@ import json
+ import os
+ import platform
+ from pathlib import Path
++import socket
+ import subprocess
+ import sys
+ import tempfile
+@@ -131,4 +132,27 @@ with tempfile.TemporaryDirectory(prefix="venture-settings-cli-") as temporary:
+     assert len(copies) == 1 and copies[0].read_text() == "first"
+     run("set", "steam-frame-passthrough", "on")  # legacy command remains usable
+     assert run()["passthrough"] is True
++# A command that needs nothing from Meta looks up no store pages, online too: any connection would come to this proxy.
++with tempfile.TemporaryDirectory(prefix="venture-local-cli-") as temporary, socket.create_server(("127.0.0.1", 0)) as proxy:
++    root = Path(temporary)
++    (root / "settings.json").write_text(json.dumps({"checkForUpdates": False, "addGamesToSteam": False}))
++    install = root / "games" / "org.venture.store" / "1"
++    install.mkdir(parents=True)
++    (install / "fixture.apk").write_bytes(b"base")
++    (install / "plan.json").write_text(json.dumps({
++        "appId": "1000000000000001", "binaryId": "2000000000000001", "package": "org.venture.store", "version": "1",
++        "versionCode": 1, "files": [{"id": "2000000000000001", "name": "fixture.apk", "kind": "apk", "size": 4}],
++    }))
++    env = dict(os.environ, VENTURE_DATA_DIR=temporary, HTTPS_PROXY=f"http://127.0.0.1:{proxy.getsockname()[1]}")
++    result = subprocess.run([binary, "--json", "uninstall", "org.venture.store", "--yes"], env=env,
++                            capture_output=True, text=True, timeout=120)
++    assert result.returncode == 0 and not install.exists(), result.stdout + result.stderr
++    proxy.setblocking(False)
++    try:
++        connection, _ = proxy.accept()
++    except BlockingIOError:
++        pass
++    else:
++        connection.close()
++        raise AssertionError("uninstalling a game connected to the network")
+ print("PASS saved mixed reality, PC audio, performance overlay and texture compression settings and actual launcher-to-child environment")
+diff --git a/tests/test_launcher.cpp b/tests/test_launcher.cpp
+index 3e1bb155403ee7111a0d221a1cff990e51321b3f..f893c26f857b2d123f1cd8dda3f2c2ecd310363c 100644
+--- a/tests/test_launcher.cpp
++++ b/tests/test_launcher.cpp
+@@ -652,6 +652,7 @@ TEST_CASE("resume checks restart on 200 and validate range and total on 206") {
+   CHECK(http::refusal(404).find("came with the headset") != std::string::npos);
+   CHECK(http::refusal(404).find("Sign in again") == std::string::npos);
+   CHECK(http::refusal(401).find("Sign in again") != std::string::npos);
++  CHECK(http::refusal(429).find("Sign in again") == std::string::npos);
+   // A 404 from Venture's releases (the 2D component of a diagnostic build) is not Meta's refusal.
+   CHECK(http::refusal(404, false).find("Meta") == std::string::npos);
+ }

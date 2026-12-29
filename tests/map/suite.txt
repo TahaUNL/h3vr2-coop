@@ -1,0 +1,6 @@
+# The core of the map against made-up levels, over the real registry. The glue needs the game: lab/map.
+src/base
+src/rep
+src/game/map
+-src/game/map/glue
+define COOP_RUNTIME_MUT=1

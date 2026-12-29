@@ -1,0 +1,29 @@
+# The game has some sounds for the ears of its own player only: his shots, his pain, his birth. They come from nowhere and are as loud at a
+# hundred metres as in his own hand. What the others hear when he makes one of them (docs/SOUND.md, section 4).
+#
+# One rule per line: the event, with * and ? as wildcards, what stands in for it, and perhaps the "Intensity" that this gets, for without one the
+# game plays it at its loudest. "-": nobody else hears anything of it. The first line that fits counts. Every event without a place must have a
+# line, every line must be needed, and what stands in must have a place and an end; the tool stops otherwise.
+
+# Which gun sounds like which says the game with the guns of its enemies: pistols and machine pistols have one sound, rifles one, shotguns one, and
+# with a silencer another one each.
+event:/Sfx/Wpn/Fire/Suppressed/*_12ga*    event:/Sfx/Wpn/Bot/Shots/Suppressed/bwpn_Suppressed_Shotgun_Shot
+event:/Sfx/Wpn/Fire/Suppressed/*_308_*    event:/Sfx/Wpn/Bot/Shots/Suppressed/bwpn_Suppressed_FullPowerRifle_Shot
+event:/Sfx/Wpn/Fire/Suppressed/*_223_*    event:/Sfx/Wpn/Bot/Shots/Suppressed/bwpn_Suppressed_IntermediateRifle_Shot
+event:/Sfx/Wpn/Fire/Suppressed/*_762x39_* event:/Sfx/Wpn/Bot/Shots/Suppressed/bwpn_Suppressed_IntermediateRifle_Shot
+event:/Sfx/Wpn/Fire/Suppressed/*          event:/Sfx/Wpn/Bot/Shots/Suppressed/bwpn_Suppressed_Pistol_Shot
+event:/Sfx/Wpn/Fire/Shotgun/*             event:/Sfx/Wpn/Bot/Shots/Shotgun/bwpn_Shotgun_Shot_A
+event:/Sfx/Wpn/Fire/Rifle/*               event:/Sfx/Wpn/Bot/Shots/Rifle/bwpn_RifleIntermediate_Shot_A
+event:/Sfx/Wpn/Fire/*                     event:/Sfx/Wpn/Bot/Shots/Pistol/bwpn_Pistol_Shot_A
+
+# A palm of meat claps the wall. At full strength this is the blow of a club, 8 dB louder.
+event:/Sfx/Player/Foley/pc_HighFive       event:/Sfx/Imp/Sosig/imp_Meat_Dent_Small    0.3
+
+# The bullet or the blow that has met him is heard anyway, the tube that lets him out as well, and how he cries is told in another way.
+event:/Sfx/Player/pc_Damage               -
+event:/Sfx/Player/pc_Death                -
+event:/Sfx/Player/Teleport/pc_Extrude     -
+
+# Every machine makes these for itself.
+event:/Music/*                            -
+event:/Sfx/UI/TAH/*                       -
