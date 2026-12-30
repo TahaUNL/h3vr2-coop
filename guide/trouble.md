@@ -190,6 +190,7 @@ How it works: [Leaderboards](what-is-different.md#leaderboards).
 
 ## What we know already
 
+- When a player walks through a door while it opens or closes, the others can see the door slide along with them for a few steps. It goes back into its place by itself. We know why it happens, and we're repairing it for 0.3.1.
 - When a guest hits an enemy with something that isn't a weapon, the enemy can be hurt without being pushed back. The same goes for a blow with a gun that the guest has taken out of the bag in the middle of a level, mostly until the next level.
 - When a guest holds a rifle in the way of an enemy's club, the club often goes right through and meets the guest. A better parry is [planned](../README.md#roadmap).
 - **If you host, press Save and Quit to Menu before your battery is empty.** If your headset turns itself off at the results, before the run is saved, what you carry is lost, just as when you play alone. The others keep their things.

@@ -182,7 +182,7 @@ We make this in our spare time. So the order can change, nothing here is a promi
 
 **0.3.0: you are here.** The whole campaign together, the daily run, and names in every language.
 
-**0.3.1: high fives.** Clap your hand against another player's. Press the grip button, too, and your hands hold on.
+**0.3.1: high fives.** Clap your hand against another player's. Press the grip button, too, and your hands hold on. And doors stay where they belong.
 
 **0.4: all of you see the same.** What the host sees happen, the others see, too. And a few things that we wished for while we played.
 
