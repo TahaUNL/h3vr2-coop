@@ -15,6 +15,11 @@
   <a href="#roadmap"><b>Roadmap</b></a>
 </p>
 
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=rGKds6HLuEI"><img src="guide/pictures/trailer.png" width="740" alt="The cover of the trailer: Ada holds a smoking pistol, looks away and whistles. Bob has a hole with mustard in it and looks at her. A play mark says that this is a video."></a><br>
+  <a href="https://www.youtube.com/watch?v=rGKds6HLuEI"><b>Watch the trailer</b></a> on YouTube, a minute and a half.
+</p>
+
 ## Why this mod isn't on the newest version of the game
 
 I started this mod when the game had just come out, and back then everything was fine. I didn't want to move to a newer version before the mod was finished. When I finally looked at the newest one, the game didn't let a changed copy go on any more.
@@ -169,8 +174,6 @@ This is **0.3.0**, the first version for everybody. It is made for version 20261
 We make this in our spare time. So the order can change, nothing here is a promise, and nothing has a date on it, not even a best-before.
 
 **0.3.0: you are here.** The whole campaign together, the daily run, and names in every language.
-
-**A trailer is on the way.**
 
 **0.3.1: high fives.** Clap your hand against another player's. Press the grip button, too, and your hands hold on.
 
