@@ -66,7 +66,7 @@ After that comes a walk through the game, place by place. Each line begins with 
 - **Added:** the **mirror** shows everybody who stands before it, with what they hold, the circles of their pockets and what is in them, what hangs on their back, and their backpack.
 
 <p align="center">
-  <img src="pictures/mirror.png" width="820" alt="Two players, seen from behind, before the tall mirror of the hub with its line of light. It shows both from the front, with the guns in their hands and the circles of their pockets, full and empty. Beside it hangs the small panel for the clothes.">
+  <img src="pictures/mirror.png" width="820" alt="Two players, seen from behind, before the large mirror of the hub with its line of light. It shows both from the front, with the guns in their hands and the circles of their pockets, full and empty. Beside it hangs the small panel for the clothes.">
 </p>
 
 - **Changed:** only the host starts a run or chooses another place. A guest who tries reads "The host leads the way."

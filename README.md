@@ -106,38 +106,38 @@ There is no password: whoever can reach the host's headset can join. So play in 
   <b>Every gun, down to the safety.</b> Your friend racks the slide, cocks the hammer or changes the magazine, and you see it happen. Take the gun from them, and it's just as they left it, down to the last round.
 </p>
 
-<table align="left"><tr><td width="340">
-  <a href="guide/what-is-different.md#bodies-names-and-sounds"><img src="guide/pictures/mirror.png" width="340" alt="Two players before the tall mirror of the hub. It shows both with the guns in their hands and the circles of their pockets, full and empty."></a><br>
+<table>
+<tr>
+<td width="50%" valign="top">
+  <a href="guide/what-is-different.md#bodies-names-and-sounds"><img src="guide/pictures/mirror.png" width="400" alt="Two players before the large mirror of the hub. It shows both with the guns in their hands and the circles of their pockets, full and empty."></a><br>
   <b>The others see what you have:</b> what you hold, what you wear and what is in your pockets.
-</td></tr></table>
-<table align="left"><tr><td width="340">
-  <a href="guide/play-together.md#go-on-another-day"><img src="guide/pictures/another-day.png" width="340" alt="One evening a player presses Save and Quit and the other one waves good night. Both sleep. The next evening both come out of tubes in the next level."></a><br>
+</td>
+<td width="50%" valign="top">
+  <a href="guide/play-together.md#go-on-another-day"><img src="guide/pictures/another-day.png" width="400" alt="One evening a player presses Save and Quit and the other one waves good night. Both sleep. The next evening both come out of tubes in the next level."></a><br>
   <b>Go on another day.</b> The host saves the run for all of you. Next time all of you just start the game, and the mod brings you together again.
-</td></tr></table>
-
-<br clear="all">
-
-<table align="left"><tr><td width="340">
-  <a href="guide/what-is-different.md#every-mode"><img src="guide/pictures/modes.png" width="340" alt="Six open doors with signs: Campaign, Free Play, Daily Run, Timed Challenges, Dynamic Shooting, Sandbox. Both players stand in every one of them."></a><br>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+  <a href="guide/what-is-different.md#every-mode"><img src="guide/pictures/modes.png" width="400" alt="Six open doors with signs: Campaign, Free Play, Daily Run, Timed Challenges, Dynamic Shooting, Sandbox. Both players stand in every one of them."></a><br>
   <b>Every mode.</b> Campaign, free play, the daily run, the challenges, the ranges, the sandboxes, without the <a href="guide/what-is-different.md#leaderboards">leaderboards</a>.
-</td></tr></table>
-<table align="left"><tr><td width="340">
-  <a href="guide/what-is-different.md#dying-and-coming-back"><img src="guide/pictures/dying.png" width="340" alt="A player lies on the floor. Three clocks show 10, 20 and 30 seconds, and a tube that hangs above the head lets the same player out again, feet first."></a><br>
+</td>
+<td width="50%" valign="top">
+  <a href="guide/what-is-different.md#dying-and-coming-back"><img src="guide/pictures/dying.png" width="400" alt="A player lies on the floor. Three clocks show 10, 20 and 30 seconds, and a tube that hangs above the head lets the same player out again, feet first."></a><br>
   <b>You come back when you have died.</b> The first time after 10 seconds, then after 20, then after 30. If you die a fourth time in the same level, you watch until the next one. The host can change this in the <a href="guide/options.md#respawns">options</a>.
-</td></tr></table>
-
-<br clear="all">
-
-<table align="left"><tr><td width="340">
-  <a href="guide/what-is-different.md#the-exit-and-the-money"><img src="guide/pictures/exit.png" width="340" alt="Ada and Bob reach into a capsule in the same place. Ada's is full of loot. Bob's own is still empty, and a moth flies out."></a><br>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+  <a href="guide/what-is-different.md#the-exit-and-the-money"><img src="guide/pictures/exit.png" width="400" alt="Ada and Bob reach into a capsule in the same place. Ada's is full of loot. Bob's own is still empty, and a moth flies out."></a><br>
   <b>Your loot is yours.</b> At the exit each of you has a capsule for loot, in the same place. What you put into yours, only you find there.
-</td></tr></table>
-<table align="left"><tr><td width="340">
-  <a href="guide/what-is-different.md#things-and-hands"><img src="guide/pictures/locked.png" width="340" alt="Ada has a pistol in a green holster, and a plate at it says Locked. Bob stretches out an open hand for it, but he can't have it. Ada wags a finger: no."></a><br>
+</td>
+<td width="50%" valign="top">
+  <a href="guide/what-is-different.md#things-and-hands"><img src="guide/pictures/locked.png" width="400" alt="Ada has a pistol in a green holster, and a plate at it says Locked. Bob stretches out an open hand for it, but he can't have it. Ada wags a finger: no."></a><br>
   <b>What you lock is yours alone.</b> Lock a thing to a holster, and nobody else can take it.
-</td></tr></table>
-
-<br clear="all">
+</td>
+</tr>
+</table>
 
 And more: things go from hand to hand, and one map shows all of you. Place by place: [What is different](guide/what-is-different.md).
 
