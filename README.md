@@ -20,6 +20,13 @@
   <a href="https://www.youtube.com/watch?v=rGKds6HLuEI"><b>Watch the trailer</b></a> on YouTube, a minute and a half.
 </p>
 
+> [!NOTE]
+> **We want co-op that you can't tell from the game itself**, as if it had been there from the start. So the mod brings no picture, no sound and no model of its own, and we want to keep it that way as far as we can. Even its menu is made of parts that the game already has.
+>
+> **The drawings are only in this guide, in the installer and in the trailer.** None of them is in the game. Many of the pictures here will be replaced by ones from the game, above all where you see its menus.
+>
+> **AI was used a lot to make this**, for the code and for the pictures. No image or sound generator was used, though. We know that not everybody likes AI all the same. There is also more than a month of our work in it. Give it a try anyway, and [tell us](../../issues) what you think.
+
 ## Why this mod isn't on the newest version of the game
 
 I started this mod when the game had just come out, and back then everything was fine. I didn't want to move to a newer version before the mod was finished. When I finally looked at the newest one, the game didn't let a changed copy go on any more.
