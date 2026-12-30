@@ -70,6 +70,9 @@ The game is made for one. We wanted to play it with a friend. So this is the sam
 
 You need a Quest 3 with your own bought copy of the game installed on it, a PC with Windows 10 or 11, and a USB cable that carries data. Free space: about 4 GB on the headset and 3 GB on the PC.
 
+> [!IMPORTANT]
+> **The mod works only on the headset's main account**, the one that was set up first. That account has to own the game. On a second account the mod doesn't show up.
+
 1. Turn on [developer mode](guide/install.md#developer-mode) for your headset.
 2. [Download](../../releases/latest) `H3VR2-Coop-Installer.exe` and open it. Connect the headset to the PC, put it on and allow USB debugging.
 3. Type the name that the others will see above your head. Then choose where the installer gets the right version of the game: from Meta, or from a folder on your PC. If you take Meta, read about [your Meta account](guide/install.md#your-meta-account) first: Meta can block it for such a download. Then press **Install**.

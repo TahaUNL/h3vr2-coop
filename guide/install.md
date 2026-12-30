@@ -36,7 +36,7 @@ Is the game on your headset, but not the mod? Then just read on. First comes wha
 - **A PC** with Windows 10 or 11, and about 3 GB of free space on it.
 - **A USB cable that carries data.** Some cables only charge.
 - **About 4 GB of free space** on the headset.
-- **The Meta account that bought the game.** You sign in with it when the installer has to download the right version. It can be another account than the one on your headset.
+- **A main account that owns the game.** The main account is the one that was set up first on your headset. The game and the mod go only there. You sign in with it when the installer has to download the right version.
 
 ## The file
 
