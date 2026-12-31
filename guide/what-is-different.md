@@ -1,3 +1,5 @@
+<p align="center"><a href="https://github.com/TahaUNL/h3vr2-coop"><img src="pictures/tab-front.png" width="20%" alt="Front page"></a><a href="install.md"><img src="pictures/tab-install.png" width="24%" alt="How to install"></a><a href="play-together.md"><img src="pictures/tab-play.png" width="24%" alt="Play together"></a><a href="faq.md"><img src="pictures/tab-faq.png" width="14%" alt="FAQ"></a><a href="trouble.md"><img src="pictures/tab-help.png" width="14%" alt="Help"></a></p>
+
 # What is different
 
 <p align="center">
@@ -19,11 +21,24 @@ After that comes a walk through the game, place by place. Each line begins with 
 - **Repaired:** a fault of the game that is gone.
 - **As always:** the mod leaves it alone.
 
-**The walk:** [Bodies, names and sounds](#bodies-names-and-sounds) · [The hub](#the-hub) · [Merchants](#merchants) · [On the way into a level](#on-the-way-into-a-level) · [The level](#the-level) · [Fights](#fights) · [Things and hands](#things-and-hands) · [Dying and coming back](#dying-and-coming-back) · [The exit and the money](#the-exit-and-the-money) · [Another day](#another-day) · [Every mode](#every-mode) · [Sandboxes and ranges](#sandboxes-and-ranges) · [Leaderboards](#leaderboards) · [Alone](#alone)
+**The walk:** [What is shared](#what-is-shared) · [Bodies, names and sounds](#bodies-names-and-sounds) · [The hub](#the-hub) · [Merchants](#merchants) · [On the way into a level](#on-the-way-into-a-level) · [The level](#the-level) · [Fights](#fights) · [Things and hands](#things-and-hands) · [Dying and coming back](#dying-and-coming-back) · [The exit and the money](#the-exit-and-the-money) · [Another day](#another-day) · [Every mode](#every-mode) · [Sandboxes and ranges](#sandboxes-and-ranges) · [Leaderboards](#leaderboards) · [Alone](#alone)
+
+## What is shared
 
 <p align="center">
   <img src="pictures/common.png" width="820" alt="Two plates that overlap. Health, money, quests and the stash are each player's own. In the middle, shared: enemies, loot, meat, metal, mustard and doors.">
 </p>
+
+| The same for everybody | Everybody's own |
+|---|---|
+| The place: where the host goes, all go | Health, experience, quests, the save |
+| Enemies, doors, cards, alarms, power, the map | Your account at the ATM, your talks with merchants |
+| Loot and money that lie around: finders keepers | Your stash, your clothes, and what is in your bag. Shut it: the others can reach into an open one |
+| Meat, metal and mustard in a level: all of you fill one stock and spend from it | Meat, metal and mustard in the hub: each of you has their own |
+| The merchants and their goods, the vending machine, and what one of you unlocks by uploading a CHIP | Your upgrades and work orders |
+| Everything that is dropped, thrown or handed over | What you have locked to a holster, and your capsule in the loot tube at the exit |
+
+The host can switch [friendly fire](options.md#friendly-fire) off and choose [how often you come back](options.md#respawns). Scores that you make together aren't sent to any [leaderboard](#leaderboards).
 
 ## Bodies, names and sounds
 
@@ -35,7 +50,7 @@ After that comes a walk through the game, place by place. Each line begins with 
 
 - **Added:** the others have one, too. A body bends as its player bends, and it wears what the player wears.
 - **Added: you see what the others have:** what they hold, the circles of their pockets, full or empty, and what is in them. You don't see the belt itself. An open bag, in their hand or hung up in the air, looks to you as it looks to them, with everything in it.
-- **Added:** the name and the health of a player stand above the head. A name can be [in any language](play-together.md#your-name). With three or four players each name has a light tint, the colour that this player has [on the map](#the-level).
+- **Added:** the name and the health of a player stand above the head. A name can be [in any language](play-together-details.md#your-name). With three or four players each name has a light tint, the colour that this player has [on the map](#the-level).
 - **Added: everybody sees your wounds.** When you are hit, the wound stays on your body, exactly where the hit was. You see it yourself, too: when you look down, in the mirror of the hub, and on the small figure under **Kit** in your wrist menu. A bullet leaves a hole, a blade a cut, another player's fist or club only a dent, and an explosion marks the side that was turned to it. Mustard runs out. The wounds disappear when you have full health again, or when you come back after dying. The bite in the picture is a joke. Nobody eats you.
 
 <p align="center">
@@ -249,7 +264,7 @@ At the exit each of you fills a capsule with loot. In the picture one player has
 - **As always: before you go home, put everything that you want to keep into the loot tube.** In levels 1, 2, 4 and 5 there is a gate at the exit, and on the way home it takes all that you still carry: what is in your hands and pockets, your bag with everything in it, and also your helmet, eye protection, vest and belt. Only your gloves and your outfit stay. In these levels you lose the same things if the grinder has fetched you, or if you were watching. **Level 3 has no such gate:** if you go home from there, you keep everything, also when you play alone. On the way to the next level you keep what you carry.
 - **Changed:** money goes to whoever takes it, and a coin that is thrown into an ATM goes to the account of the one who has thrown it.
 - **Added:** a player who is dead or watches when the level ends is woken up and comes along.
-- **Changed:** each reads their own result on the scoreboard. The time in it counts from the beginning of the level for everybody, also for whoever came later. The host chooses how it goes on. If you are a guest and quit there, you go to your own hub. In a run of the campaign you keep everything that you carry, and you can [come back into the run](play-together.md#go-on-another-day) as long as it goes on.
+- **Changed:** each reads their own result on the scoreboard. The time in it counts from the beginning of the level for everybody, also for whoever came later. The host chooses how it goes on. If you are a guest and quit there, you go to your own hub. In a run of the campaign you keep everything that you carry, and you can [come back into the run](play-together-details.md#go-on-another-day) as long as it goes on.
 - **Changed: if the host presses "Return To Hub" in the game's pause menu in the middle of a level, the run is over, and all of you are in the hub.** In the campaign everybody loses what they carry then, helmet, vest, belt and bag included, just as when you play alone. This also goes for you if you are still loading the level, or if your connection has just been lost. What a guest has put into the loot tube is safe, sent off or not: it is in that guest's stash. What the host has put into it is lost, too.
 - **As always:** each player's own save keeps their own progress, also what they have done together with others.
 
@@ -266,7 +281,7 @@ At the exit each of you fills a capsule with loot. In the picture one player has
 - **Added: a guest can go on without the host**, with **Go on alone** in the panel. The run is the guest's own from then on.
 - **As always:** only a run of the campaign can be saved, at the results of a level.
 
-How it goes, step by step: [Go on another day](play-together.md#go-on-another-day).
+How it goes, step by step: [Go on another day](play-together-details.md#go-on-another-day).
 
 ## Every mode
 
@@ -342,6 +357,6 @@ When nobody else is there, you choose what the mod does: [**Mod when alone**](op
 
 **A run that you have [begun together](#another-day) goes on with all of you, even if you have chosen Off.** Everything of the mod is on for it then. If you have hosted the run and press "Continue", your game is open for the others by itself, and the level is as large as for all of you. **Leave** in the panel closes your game again. If you were a guest, the mod takes you to the host when the run goes on.
 
-If you want the mod gone altogether, use **Restore original game** in the [installer](install.md#the-original-game-again).
+If you want the mod gone altogether, use **Restore original game** in the [installer](install-details.md#the-original-game-again).
 
-[Back to the guide](README.md)
+[All pages of this guide](README.md)

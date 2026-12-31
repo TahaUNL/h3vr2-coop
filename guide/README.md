@@ -1,38 +1,43 @@
-# The guide
+<p align="center"><a href="https://github.com/TahaUNL/h3vr2-coop"><img src="pictures/tab-front.png" width="20%" alt="Front page"></a><a href="install.md"><img src="pictures/tab-install.png" width="24%" alt="How to install"></a><a href="play-together.md"><img src="pictures/tab-play.png" width="24%" alt="Play together"></a><a href="faq.md"><img src="pictures/tab-faq.png" width="14%" alt="FAQ"></a><a href="trouble.md"><img src="pictures/tab-help.png" width="14%" alt="Help"></a></p>
+
+# All pages of this guide
 
 <p align="center">
   <img src="pictures/cover.png" width="820" alt="Two sausages share one bun, a pale one with a blue cap and a coral one with green glasses. They go in back to back, and two enemies in helmets wait for them.">
 </p>
 
-This guide is for H3VR2 co-op **0.3.0**. In another version of the mod some things can look different.
+This guide is for H3VR2 co-op **0.3.0**.
+
+## Start here
 
 <table>
   <tr>
     <td width="40%"><a href="install.md"><img src="pictures/install-steps.png" alt="Developer mode, cable, Install."></a></td>
-    <td><a href="install.md"><b>Installing</b></a><br>Developer mode, the cable, and every step of the installer. How you get the right version of the game, how you update, and how you go back to the game without the mod.</td>
+    <td><b>1. <a href="install.md">How to install</a></b><br>Eight steps, with pictures.</td>
   </tr>
   <tr>
     <td><a href="play-together.md"><img src="pictures/connect.png" alt="Two homes, connected."></a></td>
-    <td><a href="play-together.md"><b>Playing together</b></a><br>Tailscale, hosting, joining. Saving a run and going on with it another day. What it means that there is no password.</td>
-  </tr>
-  <tr>
-    <td><a href="what-is-different.md"><img src="pictures/own-body.png" alt="You look down and see your own body."></a></td>
-    <td><a href="what-is-different.md"><b>What is different</b></a><br>The whole game together, a body of your own, every mode. A walk through the game, place by place: what the mod adds, what it changes, what it leaves alone.</td>
-  </tr>
-  <tr>
-    <td><a href="options.md"><img src="pictures/panel-options.png" alt="The page Options of the co-op panel."></a></td>
-    <td><a href="options.md"><b>The panel and its options</b></a><br>Every page and every button of the co-op panel in your wrist menu: friendly fire, respawns, streamer mode, the mod when you are alone.</td>
+    <td><b>2. <a href="play-together.md">How to play together</a></b><br>In the same Wi-Fi, or from two homes.</td>
   </tr>
   <tr>
     <td><a href="trouble.md"><img src="pictures/trouble.png" alt="A sausage, a hand at the head, before a cable that has come out."></a></td>
-    <td><a href="trouble.md"><b>When something goes wrong</b></a><br>What you see, why, and what to do. Logs, and how to report a fault.</td>
-  </tr>
-  <tr>
-    <td><a href="changes.md"><img src="pictures/changes.png" alt="A hot dog with a flag in it: 0.3.0."></a></td>
-    <td><a href="changes.md"><b>What is new</b></a><br>0.3.0 is the first version for everybody. What it brings, and what the test version before it had already.</td>
+    <td><b><a href="trouble.md">Help: when something goes wrong</a></b><br>Find what you see, and do what stands beside it.</td>
   </tr>
 </table>
 
-Do you want to build the mod yourself? [docs/BUILDING.md](../docs/BUILDING.md)
+<p align="center">
+  <a href="faq.md"><img src="pictures/button-faq.png" width="98%" alt="Open the page: FAQ, short answers to what people ask most"></a>
+</p>
 
-[Back to the first page](../README.md)
+## Everything in detail
+
+| Page | What is in it |
+|---|---|
+| [What is different](what-is-different.md) | A walk through the game: what the mod adds, what it changes, what it leaves alone |
+| [The panel and its options](options.md) | Every button of the co-op panel: friendly fire, respawns, streamer mode |
+| [Install: all the details](install-details.md) | Your Meta account, going back to the normal game, installing by hand, what the installer changes |
+| [Play together: all the details](play-together-details.md) | Who hosts, lost connections, going on another day, what it means that there is no password |
+| [What is new](changes.md) | What each version has brought |
+| [What comes next](roadmap.md) | The roadmap |
+| [About this mod](about.md) | Why it needs an older version of the game, how we made it, your safety, the licence |
+| [Building it yourself](../docs/BUILDING.md) | For programmers |

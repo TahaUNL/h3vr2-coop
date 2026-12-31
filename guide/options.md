@@ -1,3 +1,5 @@
+<p align="center"><a href="https://github.com/TahaUNL/h3vr2-coop"><img src="pictures/tab-front.png" width="20%" alt="Front page"></a><a href="install.md"><img src="pictures/tab-install.png" width="24%" alt="How to install"></a><a href="play-together.md"><img src="pictures/tab-play.png" width="24%" alt="Play together"></a><a href="faq.md"><img src="pictures/tab-faq.png" width="14%" alt="FAQ"></a><a href="trouble.md"><img src="pictures/tab-help.png" width="14%" alt="Help"></a></p>
+
 # The panel and its options
 
 <p align="center">
@@ -45,7 +47,7 @@ At the top it says how things are, or why the last try has not worked: "Nobody a
 
 ## Your run
 
-It is there as long as you have a run that was [begun together](play-together.md#go-on-another-day) and isn't over.
+It is there as long as you have a run that was [begun together](play-together-details.md#go-on-another-day) and isn't over.
 
 | What stands there | What it does |
 |---|---|
@@ -67,7 +69,7 @@ At the results and in the main menu there is no wrist menu, so there is no panel
 | What stands there | What it means |
 |---|---|
 | **Leave** | you leave. If others are there it asks first. For the host it reads "End the game for everybody?" |
-| **Stop waiting** | you leave the game and go to your own hub. While the host is away this button is there instead of **Leave**. Above it stands how long you still wait, [five minutes at most](play-together.md#leaving-and-lost-connections). If it was a run of the campaign, the mod still takes you back when the host is there again |
+| **Stop waiting** | you leave the game and go to your own hub. While the host is away this button is there instead of **Leave**. Above it stands how long you still wait, [five minutes at most](play-together-details.md#leaving-and-lost-connections). If it was a run of the campaign, the mod still takes you back when the host is there again |
 | Players, 3 of 4 | who is there |
 | host, you | who is the host, and which one is you |
 | 38 ms | how long a message takes there and back. Small is good |
@@ -92,7 +94,7 @@ Type the numbers with the dots, and press **Join**. The last address stands ther
 "Games near you" lists the hosts in your Wi-Fi, with the number of players.
 
 - "full": four are in it. **Join** is there all the same, because a player who was in it and has crashed gets their place back.
-- "mod 0.2.1, you 0.3.0": the host has one version of the mod, and you have another. Whoever has the lower number has to [update](install.md#a-new-version). With "other game version" one of you needs [the right version of the game](install.md#another-version-of-the-game). Until then there is no **Join**.
+- "mod 0.2.1, you 0.3.0": the host has one version of the mod, and you have another. Whoever has the lower number has to [update](install-details.md#a-new-version). With "other game version" one of you needs [the right version of the game](install-details.md#another-version-of-the-game). Until then there is no **Join**.
 
 ## Options
 
@@ -140,7 +142,7 @@ What happens to a player who dies in a level. **Only the host decides.** A guest
 - **On:** you have your body, the mirror shows what you carry, your hand hurts somebody only when you really strike, and some faults of the game are gone. [All of it](what-is-different.md#alone)
 - **Off:** this is for you if you want your scores on the [leaderboards](what-is-different.md#leaderboards). The game is then exactly the one from the store. Only the button in your wrist menu and this panel are still there.
 - **With others everything is on**, whatever you have chosen here. That begins when you press **Host**, even if nobody has come yet.
-- **You can go on with a run that you have [begun together](play-together.md#go-on-another-day), even if this is off.** The mod then switches everything on for it. If you have hosted the run, "Continue" opens your game for the others. If you were a guest, the mod takes you to the host.
+- **You can go on with a run that you have [begun together](play-together-details.md#go-on-another-day), even if this is off.** The mod then switches everything on for it. If you have hosted the run, "Continue" opens your game for the others. If you were a guest, the mod takes you to the host.
 - When you switch it on or off, that works at once. There is one exception: if others have been with you in the place where you are now, it goes off only when you go to another place. The panel says so then.
 - If you are in the middle of an attempt that counts for a leaderboard, the panel asks before you host, join or switch the mod on: "Your score will not count any more".
 
@@ -184,7 +186,7 @@ If it says "crashed, still on", the part has crashed the game once, but only aft
 
 The others see it above your head. Press **Options**, **Name**, **Change**, and you get the keys. A name can have up to 20 characters. Each word gets a capital at the beginning by itself. If you want it the other way round for one letter, press **Shift** first. When you press **Save**, the others see the new name at once, also in a running game.
 
-The keys have the English letters, the digits, `-`, `_` and `.`. **A name with letters of another language can be typed in the [installer](install.md#the-window-step-by-step)**, and it can be longer there, up to 32 characters. Everybody reads it as you have typed it. If you change such a name here in the game, you only have these keys for it. For the other letters you need the installer again.
+The keys have the English letters, the digits, `-`, `_` and `.`. **A name with letters of another language can be typed in the [installer](install-details.md#the-window-step-by-step)**, and it can be longer there, up to 32 characters. Everybody reads it as you have typed it. If you change such a name here in the game, you only have these keys for it. For the other letters you need the installer again.
 
 Does your name have kanji or Chinese characters in it? Japan and China draw some of them in different ways. In the installer you find two small buttons beside your name, JP and CN: press the one that is right for you. Depending on the languages of your Windows you can also see TW or HK there instead of CN, and KR as a third one.
 
@@ -198,11 +200,11 @@ Everything that you change here goes into `coop.cfg` on the headset, in `ModData
 
 | Line | What it does |
 |---|---|
-| `name_shapes=japan` | how the kanji or Chinese characters in your name are drawn: as in `japan`, `korea`, `china`, `taiwan` or `hongkong`. The [installer](install.md#the-window-step-by-step) writes it |
+| `name_shapes=japan` | how the kanji or Chinese characters in your name are drawn: as in `japan`, `korea`, `china`, `taiwan` or `hongkong`. The [installer](install-details.md#the-window-step-by-step) writes it |
 | `port=47777` | the port of a game that you host. Change it only when this one is taken |
 | `off=sound,enemies` | parts of the mod that stay off, with commas between them |
 | `log=debug` | longer log files, with more details and with how busy the headset is. Good to have when you are looking for a fault. The file has the line `log=info` at its end: change that one. With `info` the log files are short |
 
 The mod reads the file when the game starts.
 
-[Back to the guide](README.md)
+[All pages of this guide](README.md)

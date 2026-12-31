@@ -1,10 +1,12 @@
-# When something goes wrong
+<p align="center"><a href="https://github.com/TahaUNL/h3vr2-coop"><img src="pictures/tab-front.png" width="20%" alt="Front page"></a><a href="install.md"><img src="pictures/tab-install.png" width="24%" alt="How to install"></a><a href="play-together.md"><img src="pictures/tab-play.png" width="24%" alt="Play together"></a><a href="faq.md"><img src="pictures/tab-faq.png" width="14%" alt="FAQ"></a><a href="trouble.md"><img src="pictures/tab-help-here.png" width="14%" alt="Help, you are here"></a></p>
+
+# Help: when something goes wrong
 
 <p align="center">
   <img src="pictures/trouble.png" width="820" alt="A sausage wonders, a hand at the head. The cable in front of it has come out of the headset.">
 </p>
 
-Find what you see, and do what stands beside it.
+Find what you see, and do what stands beside it. **You can't find it, or you still need support? Write to us:** [h3vr2coop@gmail.com](mailto:h3vr2coop@gmail.com), or [open an issue on GitHub](../../../issues/new). [What helps us most](#report-a-fault)
 
 **On this page:** [The installer](#the-installer) · [The right version of the game](#the-right-version-of-the-game) · [In the headset](#in-the-headset) · [Hosting and joining](#hosting-and-joining) · [Going on with a run](#going-on-with-a-run) · [In the game](#in-the-game) · [Leaderboards](#leaderboards) · [What we know already](#what-we-know-already) · [Save the logs](#save-the-logs) · [Report a fault](#report-a-fault)
 
@@ -12,14 +14,14 @@ Find what you see, and do what stands beside it.
 
 | What you see | What to do |
 |---|---|
-| **Windows says that it has protected your PC** | Windows doesn't know who has made this program. Press "More info", then "Run anyway". [Check the file](install.md#check-the-file) first if you like |
+| **Windows says that it has protected your PC** | Windows doesn't know who has made this program. Press "More info", then "Run anyway". [Check the file](install-details.md#check-the-file) first if you like |
 | **Windows blocks it, and there is no "Run anyway"** | Smart App Control blocks it. That is a part of Windows Security, and you can't allow a single program there. Use another PC |
 | "This program needs Microsoft Edge WebView2" | Windows 11 has it, most of Windows 10 too. Get it from [Microsoft's page](https://developer.microsoft.com/microsoft-edge/webview2/) |
 | "Connect your headset", and it is connected | Wake the headset. Try another cable: some only charge. Try another port. Is [developer mode](install.md#developer-mode) on? Then restart the headset |
 | "Allow this PC in the headset" | Put the headset on. The question about USB debugging waits there. Tick "Always allow from this computer" |
 | "The connection to headsets can't be started on this PC" | Close other programs that talk to the headset, such as SideQuest |
 | "More than one headset is connected" | Unplug the ones you don't mean |
-| "This isn't the store's copy of the game" | The installer works only with the game from the store, so you have to uninstall the one that you have. **That deletes your save, too.** So press **Copy my save** first. Then uninstall the game, get it from your library, open it once and quit it. After that you can [put your save back](install.md#an-earlier-save) |
+| "This isn't the store's copy of the game" | The installer works only with the game from the store, so you have to uninstall the one that you have. **That deletes your save, too.** So press **Copy my save** first. Then uninstall the game, get it from your library, open it once and quit it. After that you can [put your save back](install-details.md#an-earlier-save) |
 | "Another account on this headset has the game" | There can't be two versions of the game on one headset. So the person with that account has to uninstall it there first, and **loses their save by that**. Ask them before you do anything |
 | "The headset needs … of free space" | Delete something on the headset and try again |
 | "The last installation was cut off" | Nothing is lost. **Continue** goes on where it was. Don't open the game before it is finished |
@@ -29,7 +31,7 @@ Find what you see, and do what stands beside it.
 
 ## The right version of the game
 
-The mod needs version 20261115D. How the installer gets it: [The window, step by step](install.md#the-window-step-by-step). Where it says "the files" below, both files of this version are meant, the APK and the data (OBB).
+The mod needs version 20261115D. How the installer gets it: [The window, step by step](install-details.md#the-window-step-by-step). Where it says "the files" below, both files of this version are meant, the APK and the data (OBB).
 
 **Until you have answered "Exchange the game now?" nothing on your headset has changed.** If it stops before that, you can close the window and begin again another time. It can also stop after that. If the installer says that the game isn't ready yet, don't open the game: connect the headset and press **Continue**.
 
@@ -37,7 +39,7 @@ The mod needs version 20261115D. How the installer gets it: [The window, step by
 
 | What you see | What to do |
 |---|---|
-| "Your game is version … This mod is made for version 20261115D" | Choose where the right version comes from: Meta, or a folder on this PC. Read what that means for [your Meta account](install.md#your-meta-account) and for [your save](install.md#your-save-when-the-version-changes). Then press **Install** |
+| "Your game is version … This mod is made for version 20261115D" | Choose where the right version comes from: Meta, or a folder on this PC. Read what that means for [your Meta account](install-details.md#your-meta-account) and for [your save](install.md#your-save-when-the-version-changes). Then press **Install** |
 | "The game in this folder is version …", or "The game's APK is there, but not its data …" | For **Create files only** that is enough: the installer can get the right version from Meta. For **Install on this headset** the folder needs both files of version 20261115D, the APK and the data (OBB). Choose another folder, or choose **Meta** |
 | "The APK in this folder isn't the copy from the store: somebody else has signed it.", "The APK in this folder is modded already.", or it is damaged | The installer takes only the game as it comes from the store, as its makers have signed it. Choose another folder. For **Create files only** you can also connect the headset that has the game |
 | "This needs … of free space on drive …" | Your PC is too full. Make about 3 GB free on that drive. Then press **Continue** |
@@ -48,7 +50,7 @@ The mod needs version 20261115D. How the installer gets it: [The window, step by
 |---|---|
 | The browser doesn't ask whether it may open the installer, or "Nothing has come back from Meta's page" | Allow it to open apps, or take another browser. Close Meta's own PC app. Then press **Open the page again**, or **Continue** if it has stopped |
 | "This page has expired. Open it again." | You have nine minutes to sign in. Press **Open the page again** |
-| "Meta doesn't list this game for the account that you have used" | It was the wrong account, and your browser can still be signed in with it. Sign out at [meta.com](https://www.meta.com) first. Then press **Continue** and sign in with the account that bought the game. Has somebody else bought it and shares it with you? Then that person has to sign in here, and sign out in the browser afterwards |
+| "Meta doesn't list this game for the account that you have used" | It was the wrong account, and your browser can still be signed in with it. Sign out at [meta.com](https://www.meta.com) first. Then press **Continue** and sign in with the account that bought the game. Did somebody else buy it? The mod works only if the main account of this headset has bought the game. If that is the other person's account, that person signs in here, and signs out in the browser afterwards |
 | "Another program on this PC takes Meta's answer for itself each time." | Close Meta's own PC app. Then press **Continue** |
 | "Windows opens Meta's answer with another program on this PC" | The sign-in can't work on this PC. Use another one, or "a folder on this PC" if you have the files |
 | "Meta didn't accept the sign-in" | Leave it alone until tomorrow. What Meta said is under **Details**. If you have the files, "a folder on this PC" works without Meta |
@@ -78,20 +80,20 @@ The mod needs version 20261115D. How the installer gets it: [The window, step by
 |---|---|
 | "You start from the beginning.", and "This version can't open your save." | A newer version has written it. Your save stays on the headset and on your PC, and you can have it back with the newest version. [More about that](install.md#your-save-when-the-version-changes) |
 | "The run that you have saved will be lost." | Only the newer version can go on with it. If you want to keep it, press **Cancel** and finish it first |
-| Things are missing from your stash after the change, or they aren't as they were | The older version doesn't know the items that only the newer one has, so they are lost here. Others can look different, because the newer version saves them in another way. The installer has kept your newer save as it was, on the headset and on your PC. If you go back [to the newest version](install.md#the-original-game-again), you can have it back, but what you have played with the mod since then isn't in it |
+| Things are missing from your stash after the change, or they aren't as they were | The older version doesn't know the items that only the newer one has, so they are lost here. Others can look different, because the newer version saves them in another way. The installer has kept your newer save as it was, on the headset and on your PC. If you go back [to the newest version](install-details.md#the-original-game-again), you can have it back, but what you have played with the mod since then isn't in it |
 | "You are asked before anything of your save is deleted." | The installer can't copy all of your save. You can press **Install**: it tells you what it can't copy, and asks you before it deletes anything |
 | "A part of your save will be deleted.", "Parts of your save will be deleted.", or "Your save will be deleted." | The headset lets no other program open these parts, not even the installer. So the installer can't copy them, and they are deleted together with the game. It names the parts, for example "save slot 3". If it says "Your save", that is all of it. If you can do without it, tick the box and go on. If not, press **Cancel**. Then press **More**, **Save logs**, and [send us the file](#report-a-fault) |
-| "The save of the other account will be deleted.", or "The saves of the other accounts will be deleted." | Somebody else has the game on this headset, with an account of their own. They lose the game and their saves, and nothing can copy those. If you don't want that, press **Cancel**. [More about that](install.md#exchange-the-game-now) |
+| "The save of the other account will be deleted.", or "The saves of the other accounts will be deleted." | Somebody else has the game on this headset, with an account of their own. They lose the game and their saves, and nothing can copy those. If you don't want that, press **Cancel**. [More about that](install-details.md#exchange-the-game-now) |
 
 ## In the headset
 
 | What you see | What to do |
 |---|---|
 | The game isn't in the library | It can be under **Unknown Sources**. That name is in the filter of the library, or at the end of the list of your apps |
-| "This isn't the original app", or the store offers an update | **Choose No or Cancel**, and please [tell us about it](#the-question-about-the-original-app). A yes deletes the modded game and everything that you have saved in it since the installation. To change back, use **Restore original game** in the installer. Has it happened already? Install the mod again. After that [put an earlier save back](install.md#an-earlier-save): the copies are on your PC |
-| Your save slots are empty after the installation | Was there no save on your headset before? Then that is right, and you start from the beginning. Has the installer told you that this version can't open your save? Then you start from the beginning, too, and [your save is safe](install.md#your-save-when-the-version-changes). In every other case don't save anything. Quit the game and [put an earlier save back](install.md#an-earlier-save): your save is on your PC. If that doesn't help, [tell us](#report-a-fault) |
-| "Your save could not be put back: …" | Nothing is lost: the copy is still on the headset and on your PC. Don't play yet. Quit the game and open it again, because it tries once more at every start. If it stays like that, [put an earlier save back](install.md#an-earlier-save) and [tell us](#report-a-fault) |
-| The game doesn't start any more | Connect the headset, open the installer and [save the logs](#save-the-logs) first. Then press **Install again**. If that doesn't help, **Restore original game** at the bottom [brings the game back without the mod](install.md#the-original-game-again). You keep your save, and your name and your settings stay for the next time. Then [tell us](#report-a-fault) |
+| "This isn't the original app", or the store offers an update | **Choose No or Cancel**, and please [tell us about it](#the-question-about-the-original-app). A yes deletes the modded game and everything that you have saved in it since the installation. To change back, use **Restore original game** in the installer. Has it happened already? Install the mod again. After that [put an earlier save back](install-details.md#an-earlier-save): the copies are on your PC |
+| Your save slots are empty after the installation | Was there no save on your headset before? Then that is right, and you start from the beginning. Has the installer told you that this version can't open your save? Then you start from the beginning, too, and [your save is safe](install.md#your-save-when-the-version-changes). In every other case don't save anything. Quit the game and [put an earlier save back](install-details.md#an-earlier-save): your save is on your PC. If that doesn't help, [tell us](#report-a-fault) |
+| "Your save could not be put back: …" | Nothing is lost: the copy is still on the headset and on your PC. Don't play yet. Quit the game and open it again, because it tries once more at every start. If it stays like that, [put an earlier save back](install-details.md#an-earlier-save) and [tell us](#report-a-fault) |
+| The game doesn't start any more | Connect the headset, open the installer and [save the logs](#save-the-logs) first. Then press **Install again**. If that doesn't help, **Restore original game** at the bottom [brings the game back without the mod](install-details.md#the-original-game-again). You keep your save, and your name and your settings stay for the next time. Then [tell us](#report-a-fault) |
 | The game stays at its logo and doesn't go on | Has the main account of this headset bought the game? A copy from another headset doesn't work without that. Every headset needs its own bought copy |
 | The button with three people is missing on a second account | The mod works only on the headset's main account, the one that was set up first. Play with that one |
 | There is no button with three people | The mod is turned off, or it doesn't fit this build of the game. Connect the headset and open the installer. If it says that the mod is turned off, press **Turn it on** |
@@ -103,25 +105,26 @@ What the panel says stands in quotation marks.
 
 | What you see | What to do |
 |---|---|
-| "Nobody answers at that address." | Has the host pressed **Host**? Is it the right address: **My address** in the same Wi-Fi, **Tailscale 100.…** from another home? Is Tailscale on in both headsets, and no other VPN? Has the host [shared the headset](play-together.md#from-two-homes) with you, and have you opened the link? |
+| "Nobody answers at that address." | Has the host pressed **Host**? Is it the right address: **My address** in the same Wi-Fi, **Tailscale 100.…** from another home? Is Tailscale on in both headsets, and no other VPN? Has the host [shared the headset](play-together-details.md#from-two-homes) with you, and have you opened the link? |
+| The list under **Search** is empty | **Search** finds only games in your own Wi-Fi. In different homes press **Join by address** instead, and type the Tailscale address of the host. Are you in the same Wi-Fi? Then look whether the host has pressed **Host**. If it stays empty, press **Join by address** and type the address beside **My address** on the host's panel |
 | It still doesn't answer over Tailscale | Look into your own Tailscale app. If another address stands beside the host's headset there, type that one |
 | Dots stand in the place of an address | [Streamer mode](options.md#streamer-mode) is on. Press **Show** at the top of the page, and you see the addresses for 10 seconds. Or switch it off under **Options** |
 | "There is no network." or "No Wi-Fi" | The headset isn't connected |
-| "Use the same mod version. Host: …, you: …" | Whoever has the lower number has to [update](install.md#a-new-version) |
-| "The host has version … of the game, you have …" | Every headset needs version 20261115D, build 200522. Whoever has another one opens the installer: it [gets the right version](install.md#another-version-of-the-game) |
+| "Use the same mod version. Host: …, you: …" | Whoever has the lower number has to [update](install-details.md#a-new-version) |
+| "The host has version … of the game, you have …" | Every headset needs version 20261115D, build 200522. Whoever has another one opens the installer: it [gets the right version](install-details.md#another-version-of-the-game) |
 | "The game is full" | Four are the most |
 | "Finish the introduction of the game first" | Play it to the end, alone |
 | "The host is at the results. You join at the next level." | Wait. You are taken along when the host goes on |
-| "The host is away. In the co-op panel you can stop waiting." | The host has taken the headset off or has no network, or the connection between you is broken. You wait [five minutes at most](play-together.md#leaving-and-lost-connections), and nothing vanishes meanwhile. **Stop waiting** in the panel ends it sooner. At the results there is no panel: press **Save and Quit to Menu** or **Quit to Menu** there |
+| "The host is away. In the co-op panel you can stop waiting." | The host has taken the headset off or has no network, or the connection between you is broken. You wait [five minutes at most](play-together-details.md#leaving-and-lost-connections), and nothing vanishes meanwhile. **Stop waiting** in the panel ends it sooner. At the results there is no panel: press **Save and Quit to Menu** or **Quit to Menu** there |
 | "You have no network. In the co-op panel you can stop waiting." | It is your own network. Look at your Wi-Fi. If it is back within a minute, you go on where you were. If it takes longer, up to five minutes, you come in again by yourself, and the level is loaded once more for you |
 | "You have no network. The others wait for you." | You are the host, and it is your network. The others wait five minutes at most |
 | "The host is lost. Trying to get back in." | Wait. The mod tries for a minute to get back in, also when the host has opened the game anew |
-| "The connection to the host is lost." | The mod has stopped trying. Look at your Wi-Fi, then press **Join** beside the host's name under **Recent**. You come back into the game as it is at that moment. In a run of the campaign you don't even have to press **Join**: the mod [takes you back](play-together.md#go-on-another-day) as soon as it can reach the host |
+| "The connection to the host is lost." | The mod has stopped trying. Look at your Wi-Fi, then press **Join** beside the host's name under **Recent**. You come back into the game as it is at that moment. In a run of the campaign you don't even have to press **Join**: the mod [takes you back](play-together-details.md#go-on-another-day) as soon as it can reach the host |
 | "The host has ended the game." | The host has left, and with that it is over for all. In the hub and in a run of the campaign you keep what you have on you |
 | "The host has removed you from the game." or "… from this game." | The host has kicked you, and you can't come back into this game |
 | "This comes from a pack that you do not have." | The host has an extra pack of the game, from a pre-order for example, and has gone to a place that comes from it. Your game doesn't have that place, so you are out of the host's game now. Join again when the host is somewhere else |
-| "The other players do not see what you have out of your extra pack of the game." | You have an extra pack of the game, from a pre-order for example. The others don't have these things in their game, so they can't see them. We don't have them either and couldn't try them: better [leave them in your stash](play-together.md#before-the-first-evening) while you play together |
-| "Your level differs from the host's." or "Your game lacks something.", and then "You both need the same version." | Each of you opens the installer. It says so when your game isn't version 20261115D, build 200522, and can [get the right one](install.md#another-version-of-the-game). If all of you have it already, [tell us](#report-a-fault) |
+| "The other players do not see what you have out of your extra pack of the game." | You have an extra pack of the game, from a pre-order for example. The others don't have these things in their game, so they can't see them. We don't have them either and couldn't try them: better [leave them in your stash](play-together-details.md#before-the-first-evening) while you play together |
+| "Your level differs from the host's." or "Your game lacks something.", and then "You both need the same version." | Each of you opens the installer. It says so when your game isn't version 20261115D, build 200522, and can [get the right one](install-details.md#another-version-of-the-game). If all of you have it already, [tell us](#report-a-fault) |
 | "The host has another build of mod …, or other game content.", or only "other version" beside a host under **Search** | The number is the same, but the files are not. All of you: get the installer from this page and install again. Does one of you have extra items from a pre-order? They shouldn't be the reason, but we couldn't try it, because we don't have them. If installing again doesn't help, [tell us](#report-a-fault) |
 | "This is not an address." | An address is four numbers with dots between them, as on the host's panel: 100.64.0.7, for example |
 | "Port … is in use on this headset." | You want to host, and something holds the port. Restart the headset. If it stays like that, take [another port](options.md#the-file-behind-it) |
@@ -130,7 +133,7 @@ What the panel says stands in quotation marks.
 
 ## Going on with a run
 
-How it is meant: [Go on another day](play-together.md#go-on-another-day).
+How it is meant: [Go on another day](play-together-details.md#go-on-another-day).
 
 | What you see | What it means, and what to do |
 |---|---|
@@ -138,7 +141,7 @@ How it is meant: [Go on another day](play-together.md#go-on-another-day).
 | "*Host's name* is there, but not in your run." | The host plays something else. You stay where you are. To join all the same, press **Join** beside the name under **Recent** |
 | "The host has begun something else." | The host went somewhere else at that very moment. The mod takes you along when your run goes on |
 | The host has gone on with your run, and the mod doesn't take you along | Is Tailscale on in both headsets? If you are in a run of your own, or in an attempt on a range that counts for a leaderboard, the mod takes you along after it. If you quit by yourself the last time, or if it has failed three times, the mod has stopped trying. Press **Wait for *host's name*** in the panel, or start the game anew |
-| You read that the versions don't fit | One of you has [updated](install.md#a-new-version) and the other one hasn't |
+| You read that the versions don't fit | One of you has [updated](install-details.md#a-new-version) and the other one hasn't |
 | "Your run with *guest's name* was cut off. The co-op panel goes on with it." | The host's game has ended before the run was saved. Open the panel, **Your run**, **Go on** |
 | "Your game is open. *Guest's name* can come back into your run.", and [Mod when alone](options.md#mod-when-alone) is off | You go on with a run that you have hosted for others. [That opens your game](what-is-different.md#alone). **Leave** in the panel closes it |
 | You don't want to come along | Open the panel. Under **Your run** press **Stop waiting**, or **Stop** if the five seconds have begun already. **Forget it** ends it for good. While the host is away in the middle of a game there is another button called **Stop waiting**: with that one you go to your own hub, but the mod still takes you back when the host is there again |
@@ -194,9 +197,9 @@ How it works: [Leaderboards](what-is-different.md#leaderboards).
 
 - When a player walks through a door while it opens or closes, the others can see the door slide along with them for a few steps. It goes back into its place by itself. We know why it happens, and we're repairing it for 0.3.1.
 - When a guest hits an enemy with something that isn't a weapon, the enemy can be hurt without being pushed back. The same goes for a blow with a gun that the guest has taken out of the bag in the middle of a level, mostly until the next level.
-- When a guest holds a rifle in the way of an enemy's club, the club often goes right through and meets the guest. A better parry is [planned](../README.md#roadmap).
+- When a guest holds a rifle in the way of an enemy's club, the club often goes right through and meets the guest. A better parry is [planned](roadmap.md).
 - **If you host, press Save and Quit to Menu before your battery is empty.** If your headset turns itself off at the results, before the run is saved, what you carry is lost, just as when you play alone. The others keep their things.
-- We have gone back to the original game, with the save, on only one real headset so far. So something can still go wrong there. A copy of your save stays on your PC. [More](install.md#the-original-game-again)
+- We have gone back to the original game, with the save, on only one real headset so far. So something can still go wrong there. A copy of your save stays on your PC. [More](install-details.md#the-original-game-again)
 - Two of us have played the campaign a lot, up to level 3. Everything else has only been through our tests on a PC so far, and so has joining with a Quest 3 instead of hosting. These tests run the game's own code, but nobody wears a headset in them.
 - Three and four players have only been tried on a PC, because we have run out of friends with a headset. It may stutter, above all for the host, whose headset thinks for all the enemies. If you have more friends than we do, [tell us](#report-a-fault) how it went.
 - Extra items from a pre-order are untried, because we don't have them. The others can't see them. Leave them in your stash while you play together.
@@ -225,6 +228,8 @@ Write it into the [Issues](../../../issues) of this page. You need a GitHub acco
 - what **each** of you saw;
 - the file from **Save logs**, from **each** of you: drag it into the text field of the Issue. Everybody can open it there, so have a look into it first. [How you get it](#save-the-logs)
 
+**You don't have a GitHub account?** Then send us the same by mail, with the file attached: [h3vr2coop@gmail.com](mailto:h3vr2coop@gmail.com). Only we can read it then.
+
 Don't ask RUST LTD about faults while this mod is installed. They have nothing to do with it.
 
 ### The question about the original app
@@ -235,4 +240,4 @@ On some headsets the system asks at the start of the modded game whether you wan
 - the version of your headset's software (in the headset: **Settings**, **About**);
 - whether you have seen it once or at every start.
 
-[Back to the guide](README.md)
+[All pages of this guide](README.md)

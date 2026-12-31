@@ -1,3 +1,5 @@
+<p align="center"><a href="https://github.com/TahaUNL/h3vr2-coop"><img src="pictures/tab-front.png" width="20%" alt="Front page"></a><a href="install.md"><img src="pictures/tab-install.png" width="24%" alt="How to install"></a><a href="play-together.md"><img src="pictures/tab-play.png" width="24%" alt="Play together"></a><a href="faq.md"><img src="pictures/tab-faq.png" width="14%" alt="FAQ"></a><a href="trouble.md"><img src="pictures/tab-help.png" width="14%" alt="Help"></a></p>
+
 # What is new
 
 <p align="center">
@@ -10,7 +12,7 @@
 
 All that the mod does is in [What is different](what-is-different.md). This page says what has come since 0.2.1, first what you notice at once.
 
-**All of you need 0.3.0.** It doesn't play together with a test version. [How to update](install.md#a-new-version)
+**All of you need 0.3.0.** It doesn't play together with a test version. [How to update](install-details.md#a-new-version)
 
 ### What you notice at once
 
@@ -23,12 +25,12 @@ All that the mod does is in [What is different](what-is-different.md). This page
 - **A guest now hits as hard as the host**, with bullets, blades, clubs and fists. Before, the enemies hardly moved when a guest hit them.
 - **Your hand hurts somebody only when you really strike.** Before, two players who walked past each other could hurt each other. [More](what-is-different.md#fights)
 - **You hear it when another player is hurt or dies**, from where they are.
-- **Names in every language:** Arabic, Japanese, Chinese, Thai, emoji. Everybody reads your name as you have typed it in the installer. Before, many letters were empty boxes. [More](play-together.md#your-name)
+- **Names in every language:** Arabic, Japanese, Chinese, Thai, emoji. Everybody reads your name as you have typed it in the installer. Before, many letters were empty boxes. [More](play-together-details.md#your-name)
 - **If your name has kanji or Chinese characters in it**, you can choose in the installer how they are drawn, as in Japan or as in China. [More](options.md#name)
 
 ### What you can do now
 
-- **Save, and go on together another day.** The host saves the run, and everybody's things are saved with it. Next time all of you just start the game, and the mod brings you together again. [More](play-together.md#go-on-another-day)
+- **Save, and go on together another day.** The host saves the run, and everybody's things are saved with it. Next time all of you just start the game, and the mod brings you together again. [More](play-together-details.md#go-on-another-day)
 - **Play every mode together:** the daily run and the courses of Dynamic Shooting, too. [More](what-is-different.md#every-mode)
 - **Choose how often you come back**, if you host: Respawns, with None, Strict and Relaxed. [More](options.md#respawns)
 - **Upload for everybody.** When one of you uploads a CHIP in the hub, all of you have what was on it, each in your own save. And a CHIP that one of you plugs into the Vend-O works for everybody. [More](what-is-different.md#the-hub)
@@ -40,8 +42,8 @@ All that the mod does is in [What is different](what-is-different.md). This page
 ### What goes another way now
 
 - **An ammunition terminal that a friend has used fills your magazine, too.** Before, it could happen that it did nothing for you until the level ended.
-- **You wait for the host.** When the host's headset goes off or has no network, everything stands still for up to five minutes. When the host is back, you play on. Before, the host was gone after one minute, and the level was empty. [More](play-together.md#leaving-and-lost-connections)
-- **If a guest loses the connection in the campaign, they keep what they have sent off in the loot tube**, and their points, too. Before, both were lost. [More](play-together.md#leaving-and-lost-connections)
+- **You wait for the host.** When the host's headset goes off or has no network, everything stands still for up to five minutes. When the host is back, you play on. Before, the host was gone after one minute, and the level was empty. [More](play-together-details.md#leaving-and-lost-connections)
+- **If a guest loses the connection in the campaign, they keep what they have sent off in the loot tube**, and their points, too. Before, both were lost. [More](play-together-details.md#leaving-and-lost-connections)
 - **The run isn't lost when the last living player leaves.** All the dead get up instead. It is lost when the last one dies.
 - **Dying again costs more points:** 500, then 1000, 1500 and 2000. Before, it was 500 every time.
 - **Your figure in the mirror and in the wrist menu has the wounds of your body.** A friend's fist or club leaves a dent there, and no hole. Before, every blow was a hole. [More](what-is-different.md#bodies-names-and-sounds)
@@ -69,4 +71,4 @@ All that the mod does is in [What is different](what-is-different.md). This page
 
 *0.2.1 was 0.2.0 with a few faults repaired.*
 
-[Back to the guide](README.md)
+[All pages of this guide](README.md)
