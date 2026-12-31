@@ -12,6 +12,7 @@ Two to four players. One is the **host**: it is the host's game, and the others,
 
 - **All of you need the same version** of the mod and of the game. If yours are different, the mod tells you when you try to join.
 - All of you have to finish the introduction of the game first. Before that nobody can host or join. If you have started from the beginning after installing the mod, because the older version couldn't open your save, you have to play it once more.
+- **Do you want a save only for co-op?** The game has three save slots. Begin a new save in an empty one, and use it when you play together. What you do there doesn't change the money, level and stash in your other slot. In the new one you have to play the introduction once more.
 - Open the game once alone. Is your save there? Then go on. If not: [what to do](trouble.md#in-the-headset).
 - **The mod has no voice chat.** From each other you hear steps, shots and cries of pain. For everything else call each other first, on the phone or with whatever you use.
 - **Do you still have extra items from a pre-order?** Leave them in your stash while you play together. We don't have them, so we have never tried them, and the others can't see them.

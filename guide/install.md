@@ -130,18 +130,31 @@ Read this before you press Install.
 
 ### Your save, when the version changes
 
-Read this before you press Install, too. The installer puts an older version of the game in the place of your newer one, and an older game doesn't understand everything in a newer save.
+**The installer copies your save first.** The copy stays on your headset and on your PC. Then you go on with your save in the older version of the game that the mod needs. An older game doesn't understand everything in a newer save.
 
-- **You keep nearly everything**: money, level, stash, merchants and statistics.
-- **Items that only the newer version has are lost**, such as new guns in your stash: the older version doesn't know them. The extra items that you got for pre-ordering the game are lost, too: they are in a file of their own, and the installer gets only the game itself.
-- **If you have saved a run of the campaign, you can't go on with it in the older version.** Finish it first, and you keep what you bring home from it.
-- Some of your other things can look different afterwards, or be missing, if the newer version has saved them in a new way. The installer tells you if your save has such things.
-- In the worst case the older version can't open your save at all. **Then you start from the beginning.**
-- **In all these cases the installer keeps your newer save as it was**, on the headset and on your PC. If you go back to the newest version later, you can have that save back, with everything that was in it. But what you have played with the mod since then isn't in it. So you have to choose then: that save, or the one that you have played with the mod. The other one stays on your PC. The way there: [Restore original game](#the-original-game-again).
+| In your save | In the older version |
+|---|---|
+| Money, level, stash, merchants and statistics | Still there |
+| Items that only the newer version has, such as new guns | Lost. Your copy still has them, for the newest version |
+| Extra items from a pre-order | Lost, too |
+| A run of the campaign that you have saved | You can't go on with it. Finish it before you press Install, and you keep what you bring home from it |
+| Things that the newer version saves in a new way | They can look different or be missing |
+| A save that the older version can't open at all | You start from the beginning. The copy of your save stays |
 
 The installer tells you which of these apply to your save, at the latest when it asks you ["Exchange the game now?"](#exchange-the-game-now).
 
-Have you used this installer on this PC before, to play in the older version? Then this PC still has your save from that time. The installer asks you which of the two you want to go on with, and says beside each from which version it is. Both stay on your PC.
+**Do you want to go back to the newest version later?** Press [Restore original game](#the-original-game-again). The installer asks which save you want to keep playing:
+
+- **The earlier save** is the one from before the mod, with everything that was in it. What you have played with the mod isn't in it.
+- **The save in the game now** is the one that you have played with the mod.
+
+You can't put the two together. The one that you don't take stays on your PC.
+
+**Do you want a save only for co-op?** The game has three save slots. Begin a new save in an empty one, and use it when you play together. What you do there doesn't change the money, level and stash in your other slot. Before you can host or join, you have to play the introduction there once more.
+
+The installer always takes all three slots together. So the table above is for each of them. And if you take **The earlier save** when you go back, your co-op save isn't in the game any more. It stays on your PC.
+
+**Have you used this installer on this PC before?** Then this PC can still have your save from the older version of the game. If that version can open both saves, the installer asks which one you want to go on with: that one, or the save in the game now. Both stay on your PC.
 
 ### The sign-in and the download
 
