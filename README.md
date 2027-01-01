@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://www.youtube.com/watch?v=rGKds6HLuEI"><img src="guide/pictures/trailer.png" width="740" alt="The cover of the trailer: Ada holds a smoking pistol, looks away and whistles. Bob has a hole with mustard in it and looks at her. A play mark says that this is a video."></a><br>
   <a href="https://www.youtube.com/watch?v=rGKds6HLuEI"><b>Watch the trailer</b></a>
 </p>
 
