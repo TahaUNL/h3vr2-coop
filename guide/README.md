@@ -1,4 +1,4 @@
-<p align="center"><a href="https://github.com/TahaUNL/h3vr2-coop"><img src="pictures/tab-front.png" width="20%" alt="Front page"></a><a href="install.md"><img src="pictures/tab-install.png" width="24%" alt="How to install"></a><a href="play-together.md"><img src="pictures/tab-play.png" width="24%" alt="Play together"></a><a href="faq.md"><img src="pictures/tab-faq.png" width="14%" alt="FAQ"></a><a href="trouble.md"><img src="pictures/tab-help.png" width="14%" alt="Help"></a></p>
+<p align="center"><a href="https://github.com/TahaUNL/sausage-coop"><img src="pictures/tab-front.png" width="20%" alt="Front page"></a><a href="install.md"><img src="pictures/tab-install.png" width="24%" alt="How to install"></a><a href="play-together.md"><img src="pictures/tab-play.png" width="24%" alt="Play together"></a><a href="faq.md"><img src="pictures/tab-faq.png" width="14%" alt="FAQ"></a><a href="trouble.md"><img src="pictures/tab-help.png" width="14%" alt="Help"></a></p>
 
 # All pages of this guide
 
@@ -6,7 +6,7 @@
   <img src="pictures/cover.png" width="820" alt="Two sausages share one bun, a pale one with a blue cap and a coral one with green glasses. They go in back to back, and two enemies in helmets wait for them.">
 </p>
 
-This guide is for H3VR2 co-op **0.3.0**.
+This guide is for Sausage Co-op **0.3.0**.
 
 ## Start here
 

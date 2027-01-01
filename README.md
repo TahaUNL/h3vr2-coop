@@ -1,7 +1,12 @@
 <p align="center"><a href="#readme"><img src="guide/pictures/tab-front-here.png" width="20%" alt="Front page, you are here"></a><a href="guide/install.md"><img src="guide/pictures/tab-install.png" width="24%" alt="How to install"></a><a href="guide/play-together.md"><img src="guide/pictures/tab-play.png" width="24%" alt="Play together"></a><a href="guide/faq.md"><img src="guide/pictures/tab-faq.png" width="14%" alt="FAQ"></a><a href="guide/trouble.md"><img src="guide/pictures/tab-help.png" width="14%" alt="Help"></a></p>
 
 <p align="center">
-  <img src="logo/logo.svg" width="640" alt="H3VR2 Co-op. Two sausages share one bun, and one line of mustard runs over both and writes co-op.">
+  <img src="logo/logo.svg" width="640" alt="Sausage Co-op. Two sausages share one bun, and one line of mustard runs over both and writes co-op.">
+</p>
+
+<p align="center">
+  <b>We are now Sausage Co-op.</b><br>
+  It is the same mod, by the same two people. The installer still shows our old name for now.
 </p>
 
 <p align="center">
@@ -10,7 +15,6 @@
 </p>
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=rGKds6HLuEI"><img src="guide/pictures/trailer.png" width="740" alt="The cover of the trailer: Ada holds a smoking pistol, looks away and whistles. Bob has a hole with mustard in it and looks at her. A play mark says that this is a video."></a><br>
   <a href="https://www.youtube.com/watch?v=rGKds6HLuEI"><b>Watch the trailer</b></a>
 </p>
 
