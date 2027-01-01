@@ -2,7 +2,7 @@
 
 # FAQ
 
-Short answers to what people ask most. Something doesn't work? Then open [Help](trouble.md). Your question isn't here? Write to us: [h3vr2coop@gmail.com](mailto:h3vr2coop@gmail.com), or [open an issue on GitHub](../../../issues/new).
+Short answers to what people ask most. Something doesn't work? Then open [Help](trouble.md). Your question isn't here? [Open an issue on GitHub](../../../issues/new).
 
 ## Before you install
 
@@ -10,7 +10,7 @@ Short answers to what people ask most. Something doesn't work? Then open [Help](
 |---|---|
 | **Is it free?** | The mod is. The game isn't: every headset needs its own bought copy, and you can't get the game here |
 | **Does every player need the mod?** | Yes. Everybody installs it on their own headset, and all of you need the same version |
-| **Which headset do I need?** | A Quest 3. A Quest 3S should work, too, but we haven't had the chance to try one. If you try it, please tell us: [h3vr2coop@gmail.com](mailto:h3vr2coop@gmail.com), or [open an issue on GitHub](../../../issues/new) |
+| **Which headset do I need?** | A Quest 3. A Quest 3S should work, too, but we haven't had the chance to try one. If you try it, please tell us: [open an issue on GitHub](../../../issues/new) |
 | **Do I need a PC?** | Yes, with Windows 10 or 11, to install and update the mod. You don't need it to play |
 | **Does it work on a second account?** | No, only on the headset's main account, the one that was set up first. If a second account has the game there, too, it loses the game and its save. [More](install-details.md#exchange-the-game-now) |
 | **Why does it need an older version of the game?** | The newest version checks whether the game has been changed, and the mod doesn't run there. We don't go round that check. [More](about.md#why-this-mod-isnt-on-the-newest-version-of-the-game) |

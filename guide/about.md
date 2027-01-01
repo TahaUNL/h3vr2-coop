@@ -23,7 +23,7 @@ I started this mod when the game had just come out, and back then everything was
 - **Show a warning.** Say at the start that this copy has been changed and that you don't support it, and let the player go on.
 - **Give us a way of your own to load mods**, however small it is. Then nobody has to change the package any more.
 
-I will gladly try it out, and change the mod where it gets in your way. You can write to me at **h3vr2coop@gmail.com**.
+I will gladly try it out, and change the mod where it gets in your way. You can reach me in the [Issues](../../../issues) of this page.
 
 ## How we made it
 

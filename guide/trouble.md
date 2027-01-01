@@ -6,7 +6,7 @@
   <img src="pictures/trouble.png" width="820" alt="A sausage wonders, a hand at the head. The cable in front of it has come out of the headset.">
 </p>
 
-Find what you see, and do what stands beside it. **You can't find it, or you still need support? Write to us:** [h3vr2coop@gmail.com](mailto:h3vr2coop@gmail.com), or [open an issue on GitHub](../../../issues/new). [What helps us most](#report-a-fault)
+Find what you see, and do what stands beside it. **You can't find it, or you still need support?** [Open an issue on GitHub](../../../issues/new). [What helps us most](#report-a-fault)
 
 **On this page:** [The installer](#the-installer) · [The right version of the game](#the-right-version-of-the-game) · [In the headset](#in-the-headset) · [Hosting and joining](#hosting-and-joining) · [Going on with a run](#going-on-with-a-run) · [In the game](#in-the-game) · [Leaderboards](#leaderboards) · [What we know already](#what-we-know-already) · [Save the logs](#save-the-logs) · [Report a fault](#report-a-fault)
 
@@ -227,8 +227,6 @@ Write it into the [Issues](../../../issues) of this page. You need a GitHub acco
 - what you did;
 - what **each** of you saw;
 - the file from **Save logs**, from **each** of you: drag it into the text field of the Issue. Everybody can open it there, so have a look into it first. [How you get it](#save-the-logs)
-
-**You don't have a GitHub account?** Then send us the same by mail, with the file attached: [h3vr2coop@gmail.com](mailto:h3vr2coop@gmail.com). Only we can read it then.
 
 Don't ask RUST LTD about faults while this mod is installed. They have nothing to do with it.
 

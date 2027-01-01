@@ -33,7 +33,7 @@ Is the game on your headset, but not the mod? Then just read on. First comes wha
 
 ## What you need
 
-- **A Quest 3.** A Quest 3S should work, too, but we haven't had the chance to try one. If you try it, please tell us: [h3vr2coop@gmail.com](mailto:h3vr2coop@gmail.com), or [open an issue on GitHub](../../../issues/new)
+- **A Quest 3.** A Quest 3S should work, too, but we haven't had the chance to try one. If you try it, please tell us: [open an issue on GitHub](../../../issues/new)
 - **Your own bought copy of the game, installed on the headset.** Every player needs their own. Quit the game from its own menu before you begin, so that it saves.
 - **A PC** with Windows 10 or 11, and about 3 GB of free space on it.
 - **A USB cable that carries data.** Some cables only charge.

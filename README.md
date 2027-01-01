@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <b>Need support?</b> Write to us: <a href="mailto:h3vr2coop@gmail.com">h3vr2coop@gmail.com</a>, or <a href="../../issues/new">open an issue on GitHub</a>
+  <b>Need support?</b> <a href="../../issues/new">Open an issue on GitHub</a>
 </p>
 
 This guide has several pages. The buttons at the top of every page take you from one to the other.
