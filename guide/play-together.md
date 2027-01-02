@@ -74,4 +74,4 @@ This works in the campaign, after a level. If you stop in the middle of one, you
 - [Joining in the middle of a level](play-together-details.md#joining-in-the-middle)
 - [Leaving](play-together-details.md#leaving-and-lost-connections): what you lose when you press **Leave** in a level, and what happens when the connection is lost
 
-[All pages of this guide](README.md)
+Back to the [start of the guide](README.md)

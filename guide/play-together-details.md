@@ -152,4 +152,4 @@ There is no password: whoever can reach the host's headset can join, strangers t
 - **Never open that port in your router.**
 - Don't play in the Wi-Fi of a café or a hotel.
 
-[All pages of this guide](README.md)
+Back to [Details for nerds](details.md)

@@ -188,7 +188,9 @@ The others see it above your head. Press **Options**, **Name**, **Change**, and 
 
 The keys have the English letters, the digits, `-`, `_` and `.`. **A name with letters of another language can be typed in the [installer](install-details.md#the-window-step-by-step)**, and it can be longer there, up to 32 characters. Everybody reads it as you have typed it. If you change such a name here in the game, you only have these keys for it. For the other letters you need the installer again.
 
-Does your name have kanji or Chinese characters in it? Japan and China draw some of them in different ways. In the installer you find two small buttons beside your name, JP and CN: press the one that is right for you. Depending on the languages of your Windows you can also see TW or HK there instead of CN, and KR as a third one.
+**Does your name have kanji or Chinese characters in it?** Some of them are drawn differently from country to country. The installer then shows small buttons beside your name, such as **JP** for Japan and **CN** for China. Press yours.
+
+Your Windows languages decide which buttons you see. Taiwan (**TW**), Hong Kong (**HK**) and Korea (**KR**) are there, too.
 
 <p align="center">
   <img src="pictures/installer-name.png" width="560" alt="The field for your name in the installer, twice, with the same name in it: Ada and a kanji. JP and CN stand at the end of the field. Above, JP has a ring of blue pen around it, and below, CN. Beside each field the character stands by itself and large. With JP a stroke comes down on its left and turns the corner; with CN it stands on one long bar.">
@@ -207,4 +209,4 @@ Everything that you change here goes into `coop.cfg` on the headset, in `ModData
 
 The mod reads the file when the game starts.
 
-[All pages of this guide](README.md)
+Back to [Details for nerds](details.md)

@@ -2,7 +2,7 @@
 
 One native library, loaded by Scotland2 into the game. What players see is in `COOP-RULES.md`; this file says how the code is cut and why.
 
-"Map 05, 7.5" or `maps/07, 4.1`, in these files and in comments, points to private notes about how the game works, and paths below `../local` lead to those notes, to the owner's copy of the game or to the lab. The lab is a program that runs the game's own code on a PC; its tests (`lab/...` in these files and in comments) are private like the program itself. None of that is part of the public repository; what the code makes of it stands here. "The old mod" was a private forerunner of this one, which is not here either.
+"Map 05, 7.5" or `maps/07, 4.1`, in these files and in comments, points to private notes about how the game works, and paths below `../local` lead to those notes, to the owner's copy of the game or to the lab. The lab runs the game on a PC for our tests; its tests (`lab/...` in these files and in comments) are private like the program itself. None of that is part of the public repository; what the code makes of it stands here. "The old mod" was a private forerunner of this one, which is not here either.
 
 ```
 src/mod      entry points, frame, settings, panel glue, crash journal
@@ -18,7 +18,7 @@ A layer knows only the layers below it. Features do not call each other's intern
 
 **1. The registry is the truth, the scene is a picture of it.** A feature never thinks "player 2 has thrown the gun, so I do X". It asks: what does the registry say about this entity, what stands in my scene, and what is the smallest step from here to there? Late join, a lost packet, a refused grab, a scene that loads slowly and a bug that we have not found all end in the same place: the next look repairs the difference. Callbacks and hooks only say "look again".
 
-**2. One machine simulates a thing, the others show it.** The owner runs the game's own code and physics. Everybody else has a representation without a will: a body whose brain is off, an item on rails, a picture of a gun. Nothing is simulated twice.
+**2. One machine simulates a thing, the others show it.** The owner runs the game and its physics. Everybody else has a representation without a will: a body whose brain is off, an item on rails, a picture of a gun. Nothing is simulated twice.
 
 **3. Few mechanisms, used everywhere.** One kind of picture for everything that somebody else holds, player or enemy. One kind of passive sosig for remote players and for enemies. One way to show a shot, whoever fired. One way to find, claim and rebuild an item. A mechanism that is used all the time is one that works.
 
@@ -100,7 +100,7 @@ Whoever plays alone and has switched the mod off for that has the plain game, to
 - `game/puppet/puppet.hpp`: the passive sosig.
 
 ## Whole evenings (`lab/evening`)
-Every feature has suites of its own, with made-up friends at the other end. `lab/evening` looks for what is wrong between the features: up to four whole headsets in one program, each with the game's own code, content, scripts and physics and the finished library with everything switched on, and a network of memory between them.
+Every feature has suites of its own, with made-up friends at the other end. `lab/evening` looks for what is wrong between the features: up to four whole headsets in one program, each with the game, its content, scripts and physics, and the finished library with everything switched on, and a network of memory between them.
 
 - **Players** (`deeds`, `panel`, `party`): what a player does is done with his hands, where a player would do it: he bends down for what lies on the floor, holds the card into the slot, opens the menu on his wrist and presses what stands there. Only where the lab has no way for a hand the function of the game behind it is called.
 - **The watch** (`watch`): after every frame of all machines it compares them. It asks the scene and the game as well as the mod (`machine`, a small library beside the mod in `guest_probe`), so that the mod is not compared with itself. Its rules: the session and who is in it, the same world, each shared thing seen once, live at one and where it is, nothing that only one knows, enemies with the same limbs in the same place, doors, buttons, slots, fuse boxes, ammunition terminals and alarms in the same state, the same meat, metal and mustard in the vending machines of a level, the same rooms and halls open on the map, every player shown where he is with one body and two hands, the same speed of time, no sound that the game has for one's own ears only but from what makes it for one's own player, no line in a log and no exception that nobody can explain. A finding needs a duration, because a message takes its time.

@@ -26,7 +26,7 @@ All that the mod does is in [What is different](what-is-different.md). This page
 - **Your hand hurts somebody only when you really strike.** Before, two players who walked past each other could hurt each other. [More](what-is-different.md#fights)
 - **You hear it when another player is hurt or dies**, from where they are.
 - **Names in every language:** Arabic, Japanese, Chinese, Thai, emoji. Everybody reads your name as you have typed it in the installer. Before, many letters were empty boxes. [More](play-together-details.md#your-name)
-- **If your name has kanji or Chinese characters in it**, you can choose in the installer how they are drawn, as in Japan or as in China. [More](options.md#name)
+- **If your name has kanji or Chinese characters in it**, you can choose in the installer that they are drawn as in your country. [More](options.md#name)
 
 ### What you can do now
 
@@ -71,4 +71,4 @@ All that the mod does is in [What is different](what-is-different.md). This page
 
 *0.2.1 was 0.2.0 with a few faults repaired.*
 
-[All pages of this guide](README.md)
+Back to [Details for nerds](details.md)

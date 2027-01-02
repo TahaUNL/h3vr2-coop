@@ -1,14 +1,12 @@
 <p align="center"><a href="https://github.com/TahaUNL/sausage-coop"><img src="pictures/tab-front.png" width="20%" alt="Front page"></a><a href="install.md"><img src="pictures/tab-install.png" width="24%" alt="How to install"></a><a href="play-together.md"><img src="pictures/tab-play.png" width="24%" alt="Play together"></a><a href="faq.md"><img src="pictures/tab-faq.png" width="14%" alt="FAQ"></a><a href="trouble.md"><img src="pictures/tab-help.png" width="14%" alt="Help"></a></p>
 
-# All pages of this guide
+# Start of the guide
 
 <p align="center">
   <img src="pictures/cover.png" width="820" alt="Two sausages share one bun, a pale one with a blue cap and a coral one with green glasses. They go in back to back, and two enemies in helmets wait for them.">
 </p>
 
 This guide is for Sausage Co-op **0.3.0**.
-
-## Start here
 
 <table>
   <tr>
@@ -26,18 +24,7 @@ This guide is for Sausage Co-op **0.3.0**.
 </table>
 
 <p align="center">
-  <a href="faq.md"><img src="pictures/button-faq.png" width="98%" alt="Open the page: FAQ, short answers to what people ask most"></a>
+  <a href="faq.md"><img src="pictures/button-faq.png" width="49%" alt="Open the page: FAQ, short answers to what people ask most"></a><a href="details.md"><img src="pictures/button-details.png" width="49%" alt="Open the page: Details for nerds, with what is new, the roadmap, and how it works"></a>
 </p>
 
-## Everything in detail
-
-| Page | What is in it |
-|---|---|
-| [What is different](what-is-different.md) | A walk through the game: what the mod adds, what it changes, what it leaves alone |
-| [The panel and its options](options.md) | Every button of the co-op panel: friendly fire, respawns, streamer mode |
-| [Install: all the details](install-details.md) | Your Meta account, going back to the normal game, installing by hand, what the installer changes |
-| [Play together: all the details](play-together-details.md) | Who hosts, lost connections, going on another day, what it means that there is no password |
-| [What is new](changes.md) | What each version has brought |
-| [What comes next](roadmap.md) | The roadmap |
-| [About this mod](about.md) | Why it needs an older version of the game, how we made it, your safety, the licence |
-| [Building it yourself](../docs/BUILDING.md) | For programmers |
+**Details for nerds** leads to all the other pages: what is new, the roadmap, and everything in detail.

@@ -170,7 +170,7 @@ How it is meant: [Go on another day](play-together-details.md#go-on-another-day)
 | The page on the vending machine changes by itself | Somebody else has opened another app there. **Back** brings you to where you were |
 | "Uploaded", and a number of new things | Another player has uploaded CHIPs in the hub, and you have what was on them, too |
 | "What you have sent off by tube is in your stash." | You are out of a level before it has ended, because the host was gone, for example. Your loot isn't lost |
-| The kanji or Chinese characters in your name are drawn as in another country | Connect the headset, open the installer, press **JP** or **CN** [beside your name](options.md#name) and then **Install again** |
+| The kanji or Chinese characters in your name are drawn as in another country | Connect the headset, open the installer, press the button of your country, such as **JP** or **CN**, [beside your name](options.md#name) and then **Install again** |
 | There are empty boxes in a name | Your headset has no letters for that language. [Tell us](#report-a-fault) which name it is |
 | "Could Not Connect To Server" at the daily run | The host's headset has to reach the server of the game. The others don't need it |
 | Nobody gets hurt any more | [Friendly fire](options.md#friendly-fire) is off. Enemies still hurt you |
@@ -200,7 +200,7 @@ How it works: [Leaderboards](what-is-different.md#leaderboards).
 - When a guest holds a rifle in the way of an enemy's club, the club often goes right through and meets the guest. A better parry is [planned](roadmap.md).
 - **If you host, press Save and Quit to Menu before your battery is empty.** If your headset turns itself off at the results, before the run is saved, what you carry is lost, just as when you play alone. The others keep their things.
 - We have gone back to the original game, with the save, on only one real headset so far. So something can still go wrong there. A copy of your save stays on your PC. [More](install-details.md#the-original-game-again)
-- Two of us have played the campaign a lot, up to level 3. Everything else has only been through our tests on a PC so far, and so has joining with a Quest 3 instead of hosting. These tests run the game's own code, but nobody wears a headset in them.
+- Two of us have played the campaign a lot, up to level 3. Everything else has only been through our tests on a PC so far, and so has joining with a Quest 3 instead of hosting. These tests run inside the game, but nobody wears a headset in them.
 - Three and four players have only been tried on a PC, because we have run out of friends with a headset. It may stutter, above all for the host, whose headset thinks for all the enemies. If you have more friends than we do, [tell us](#report-a-fault) how it went.
 - Extra items from a pre-order are untried, because we don't have them. The others can't see them. Leave them in your stash while you play together.
 
@@ -238,4 +238,4 @@ On some headsets the system asks at the start of the modded game whether you wan
 - the version of your headset's software (in the headset: **Settings**, **About**);
 - whether you have seen it once or at every start.
 
-[All pages of this guide](README.md)
+Back to the [start of the guide](README.md)

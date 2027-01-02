@@ -58,7 +58,7 @@ The installer finds the headset by itself. It doesn't? [What to do](trouble.md#t
   <img src="pictures/installer-version.png" width="820" alt="The window of the installer. The pad says: Your game is version 20261221A. This mod is made for version 20261115D, so your headset needs that one. Below Install on this headset it says: Items that only the newer version has will be lost. A copy of your save stays on this PC. Then comes the choice where version 20261115D is taken from, Meta or a folder on this PC. A white slip on the right is about your Meta account.">
 </p>
 
-1. Type your name. The others see it above your head.
+1. Type your name. The others see it above your head.<br><sub>It can be in any language, and emoji work, too. The keyboard in the game doesn't have them, but the mod shows them all the same.</sub>
 2. Leave everything else as it is, and press **Install** at the bottom right.
 
 **Does it show large red letters now?** They say what you lose, mostly just the newest items. If that is all right, press **Go on**. If not, press **Cancel**. Look at the buttons: sometimes the big red one is **Cancel**.
@@ -144,4 +144,4 @@ A save only for co-op, and what happens if you have used the installer before: [
 
 Everything about installing, and what the installer changes on your headset and your PC: [Install: all the details](install-details.md)
 
-[All pages of this guide](README.md)
+Back to the [start of the guide](README.md)

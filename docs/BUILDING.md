@@ -31,7 +31,7 @@ You need Windows, PowerShell 7, and the Visual Studio Build Tools with C++ (MSVC
 
 The first lines of `build-host.ps1` say what else it can do.
 
-**The lab**, of which the texts in this folder speak (`lab/...`), are tests against the game's own code. They need a program that runs the game's library on a PC. Both are private and not part of this repository.
+**The lab**, of which the texts in this folder speak (`lab/...`), are tests that run inside the game, on a PC. They are private and not part of this repository.
 
 ## The mod
 
@@ -81,4 +81,4 @@ The mod is free and stays free. Whoever sends a change agrees that it is publish
 - Nothing of the game goes into the repository, and nothing that touches its check of the licence.
 - A rule with a number gets a test that fails without it.
 
-[Back to the first page](../README.md)
+Back to [Details for nerds](../guide/details.md) · [Front page](../README.md)

@@ -359,4 +359,4 @@ When nobody else is there, you choose what the mod does: [**Mod when alone**](op
 
 If you want the mod gone altogether, use **Restore original game** in the [installer](install-details.md#the-original-game-again).
 
-[All pages of this guide](README.md)
+Back to [Details for nerds](details.md)

@@ -22,14 +22,14 @@
 <p align="center">
   <a href="../../releases/latest/download/H3VR2-Coop-Installer.exe"><img src="guide/pictures/button-download.png" width="49%" alt="Download: the installer for your PC"></a><a href="guide/install.md"><img src="guide/pictures/button-install.png" width="49%" alt="Open the page: How to install, 8 steps with pictures"></a>
   <a href="guide/play-together.md"><img src="guide/pictures/button-play.png" width="49%" alt="Open the page: How to play together, in the same Wi-Fi or online"></a><a href="guide/trouble.md"><img src="guide/pictures/button-help.png" width="49%" alt="Something doesn't work? Open the help page"></a>
-  <a href="guide/faq.md"><img src="guide/pictures/button-faq.png" width="98%" alt="Open the page: FAQ, short answers to what people ask most"></a>
+  <a href="guide/faq.md"><img src="guide/pictures/button-faq.png" width="49%" alt="Open the page: FAQ, short answers to what people ask most"></a><a href="guide/details.md"><img src="guide/pictures/button-details.png" width="49%" alt="Open the page: Details for nerds, with what is new, the roadmap, and how it works"></a>
 </p>
 
 <p align="center">
   <b>Need support?</b> <a href="../../issues/new">Open an issue on GitHub</a>
 </p>
 
-This guide has several pages. The buttons at the top of every page take you from one to the other.
+This guide has several pages. The buttons at the top of every page take you to the main ones. Everything else is behind [Details for nerds](guide/details.md).
 
 > [!NOTE]
 > **AI was used a lot to make this**, for the code and for the pictures. No image or sound generator was used, though. We know that not everybody likes AI all the same. There is also more than a month of our work in it. Give it a try anyway, and [tell us](../../issues) what you think. [How we made it](guide/about.md#how-we-made-it)
@@ -119,7 +119,11 @@ There is no password: whoever can reach the host's headset can join, strangers t
 </tr>
 </table>
 
-Everything else is on the page [What is different](guide/what-is-different.md). There is also a list of [all pages of this guide](guide/README.md).
+<p align="center">
+  <a href="guide/what-is-different.md"><img src="guide/pictures/go-different.png" width="560" alt="Open the page: Everything that is different"></a>
+</p>
+
+What is new, what comes next, and how it all works: [Details for nerds](guide/details.md)
 
 ## Small print
 

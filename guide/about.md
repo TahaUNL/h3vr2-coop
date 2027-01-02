@@ -31,13 +31,13 @@ The game is made for one. We wanted to play it with a friend. So this is the sam
 
 **We want co-op that you can't tell from the game itself**, as if it had been there from the start. So the mod brings no picture, no sound and no model of its own, and we want to keep it that way as far as we can. Even its menu is made of parts that the game already has.
 
-**The drawings are only in this guide, in the installer and in the trailer.** None of them is in the game. Many of the pictures here will be replaced by ones from the game, above all where you see its menus.
+**The drawings are only in this guide, in the installer and in the trailer.** None of them is in the game.
 
 **AI was used a lot to make this**, for the code and for the pictures. No image or sound generator was used, though. We know that not everybody likes AI all the same. There is also more than a month of our work in it. Give it a try anyway, and [tell us](../../../issues) what you think.
 
 ## How far it is
 
-Two of us have played the campaign a lot, in two homes, up to level 3. We would have gone further, but the enemies were against it. Everything else has only been through our tests on a PC so far, and so has joining with a Quest 3 instead of hosting. Before a version comes out, it goes through more than 4,000 of these tests. In more than 1,500 of them the game's own code runs, with up to four players. If you find a fault, [tell us about it](trouble.md#report-a-fault).
+Two of us have played the campaign a lot, in two homes, up to level 3. We would have gone further, but the enemies were against it. Everything else has only been through our tests on a PC so far, and so has joining with a Quest 3 instead of hosting. Before a version comes out, it goes through more than 4,000 of these tests. More than 1,500 of them run inside the game, with up to four players. If you find a fault, [tell us about it](trouble.md#report-a-fault).
 
 Three and four players have only been tried on a PC, because we have run out of friends with a headset. It may stutter, above all for the host, whose headset thinks for all the enemies. If you have more friends than we do, tell us how it went.
 
@@ -66,4 +66,4 @@ The mod and the installer also have parts that other people have made. These par
 
 *Hot Dogs, Horseshoes & Hand Grenades 2* and its contents belong to RUST LTD, Quest and Meta to Meta Platforms, Tailscale to Tailscale Inc.
 
-[All pages of this guide](README.md)
+Back to [Details for nerds](details.md)

@@ -91,7 +91,7 @@ The installer finds the headset by itself. If it doesn't, see [When something go
 
 This is the window when your headset has the right version of the game. With another version you see a few things more: [Another version of the game](#another-version-of-the-game).
 
-1. **Type your name.** The others see it above your head. If it has letters like é, ñ or ß, type it here: the keys in the game have only the English ones. It can have up to 32 characters. If you leave it empty you are called "Player" and a number. You can change your name in the game at any time. Does it have kanji or Chinese characters in it? Then you can choose here [how they are drawn](options.md#name), as in Japan or as in China.
+1. **Type your name.** The others see it above your head. It can have letters like é, ñ or ß, and emoji, too: press the Windows key and the full stop, and you get them all. Type such a name here, because the keys in the game have only the English letters. It can have up to 32 characters. If you leave it empty you are called "Player" and a number. You can change your name in the game at any time. Does it have kanji or Chinese characters in it? Then you can choose here that they are [drawn as in your country](options.md#name).
 2. **Leave "Install on this headset" as it is.** The smaller box below it, **Install Tailscale too**, is ticked already. Leave it like that if you want to play from two homes: [Tailscale](#tailscale) is an app that connects your headsets then. If you only play in the same Wi-Fi, you can take the tick away.
 3. **Look at the top of the green notepad.** What does it say?
    - **"The game is there. The co-op mod isn't installed yet."** You have the right version. Press **Install**, the red label at the bottom right, and go on with [step 8](#exchange-the-game-now).
@@ -313,4 +313,4 @@ This is in the folder then:
 - While you sign in, Meta's page sends its answer through a kind of link that otherwise opens Meta's own PC app. The installer borrows these links for that time and gives them back afterwards. If you don't have that app, you don't notice anything.
 - On your PC it keeps two folders. In `Documents\H3VR2 Co-op` are the copies of your save and the logs that you save. In `%LOCALAPPDATA%\H3VR2 Co-op` are the installer's own logs and the key that signs your copy of the game. Don't delete that folder: without the key the installer can't put another copy over the game on your headset, and has to remove the game once more first.
 
-[All pages of this guide](README.md)
+Back to [Details for nerds](details.md)

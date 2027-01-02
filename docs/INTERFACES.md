@@ -62,7 +62,7 @@ The hand of a guest in the host's game (COMBAT.md, 14). On a guest's machine and
 - `attacker(peer)`: the damage source that stands for a player on this machine: AI entity and name (entity from enemies, name from the session).
 - `Scope`: tag for projectiles made while it lives.
 - `show_shot`, `show_blast` for other features (enemy guns, turrets).
-- `touches_me(a, b, radius, box)`: an enemy's weapon strikes by the game's own code: which box of my player is to stand for what it touches, his body or a box itself.
+- `touches_me(a, b, radius, box)`: an enemy's weapon strikes by the game itself: which box of my player is to stand for what it touches, his body or a box itself.
 - `who_did(source)`: the player behind a damage, my own too, also behind a fist. `bare_hand(player)`: the source of what somebody else does with his bare hand; for the game that is nobody, and `who_did` knows him.
 - `whose_deed()`, on the host: whose deed it is what the game does in this moment, where combat knows it better than the source that is written there: explosions, what goes on pulling and fragments (in whose hand the grenade has been last), a drone that somebody has shot, a claim that is repeated. `kNoPeer`: it does not.
 - `credit_kill(enemy, killer, body, definition)`: a death seen on a client; counts when my player did it, once per enemy.

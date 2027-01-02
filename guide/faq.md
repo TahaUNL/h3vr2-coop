@@ -43,4 +43,4 @@ Short answers to what people ask most. Something doesn't work? Then open [Help](
 | **Do our scores count for the leaderboards?** | No. Your own scores count when you play alone and switch the mod off for that. [More](what-is-different.md#leaderboards) |
 | **Can I play alone with the mod?** | Yes. You can also switch it off for that: [Mod when alone](options.md#mod-when-alone) |
 
-[All pages of this guide](README.md)
+Back to the [start of the guide](README.md)
