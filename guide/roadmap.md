@@ -13,7 +13,7 @@ We make this in our spare time. So the order can change, nothing here is a promi
 **0.3.1: next, with high fives.** Clap your hand against another player's. Press the grip button, too, and your hands hold on. And doors stay where they belong.
 
 - **Whoever has lost the connection is a hologram** until they are back. So you see at once who isn't covering your back any more.
-- **Each player has one colour, the same for everybody:** blue, pink, yellow or black. You see it on the map, in a hologram, and, when there are three or four of you, in the names above the heads. On the map, black is drawn as white, or nobody would ever find that mark. So far you are light blue on your own map, and violet or rose, for example, on those of the others.
+- **Each player has one colour, the same for everybody:** blue, pink, yellow or black (CMYK: if you know, you know). You see it on the map, in a hologram, and, when there are three or four of you, in the names above the heads. On the map, black is drawn as white, or nobody would ever find that mark. So far you are light blue on your own map, and violet or rose, for example, on those of the others.
 
 **0.4: all of you see the same.** What the host sees happen, the others see, too. And a few things that we wished for while we played.
 
